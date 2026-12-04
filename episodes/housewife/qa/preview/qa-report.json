@@ -1,0 +1,1196 @@
+{
+  "episode": "housewife",
+  "preset": "preview",
+  "video": "episodes/housewife/exports/housewife_preview.mp4",
+  "videoSha256": "d7d970b7e801357c16cc8f82daad869888a223972829cbe956bb3fc0edd593eb",
+  "render": {
+    "episode": "housewife",
+    "preset": "preview",
+    "output": "episodes/housewife/exports/housewife_preview.mp4",
+    "manifest": "episodes/housewife/build/manifest.preview.json",
+    "musicSha256": "a73628b24df0579b3d87c1f6665c2d174adac95d758725ce2034ad9c93d7d511",
+    "audioSha256": "80a0b356f45704c527ca6d37dce0eac5682528199ac2c5a119b8e14129db2d5b",
+    "videoSeconds": 51.8,
+    "muxSeconds": 2.2,
+    "frames": 1949,
+    "fps": 30,
+    "size": [
+      540,
+      960
+    ],
+    "log": "logs/render_housewife_preview.log"
+  },
+  "overall": "PASS",
+  "counts": {
+    "PASS": 40,
+    "WARNING": 0,
+    "FAIL": 0,
+    "NOT TESTED": 5
+  },
+  "checks": [
+    {
+      "id": "container.resolution",
+      "name": "Resolution",
+      "status": "PASS",
+      "value": "540x960",
+      "threshold": "540x960",
+      "detail": ""
+    },
+    {
+      "id": "container.fps",
+      "name": "Frame rate",
+      "status": "PASS",
+      "value": 30.0,
+      "threshold": 30,
+      "detail": ""
+    },
+    {
+      "id": "container.frames",
+      "name": "Frame count",
+      "status": "PASS",
+      "value": 1949,
+      "threshold": 1949,
+      "detail": ""
+    },
+    {
+      "id": "container.codec",
+      "name": "Video codec / pixel format",
+      "status": "PASS",
+      "value": "h264 yuv420p High",
+      "threshold": "h264 yuv420p",
+      "detail": ""
+    },
+    {
+      "id": "container.duration",
+      "name": "Video duration vs. audio length",
+      "status": "PASS",
+      "value": 64.9667,
+      "threshold": "64.9624 s ± 1 frame",
+      "detail": ""
+    },
+    {
+      "id": "container.length",
+      "name": "Length in format window 61–70 s (target 66 s)",
+      "status": "PASS",
+      "value": 64.97,
+      "threshold": "61–70 s",
+      "detail": ""
+    },
+    {
+      "id": "container.audio",
+      "name": "Audio codec",
+      "status": "PASS",
+      "value": "aac 48000 Hz 2 ch 160 kb/s",
+      "threshold": "aac 48000 Hz 2 ch",
+      "detail": ""
+    },
+    {
+      "id": "container.audio_duration",
+      "name": "Audio duration",
+      "status": "PASS",
+      "value": 64.966,
+      "threshold": "64.9624 s ± 50 ms",
+      "detail": ""
+    },
+    {
+      "id": "container.aspect",
+      "name": "Aspect ratio 9:16, square pixels",
+      "status": "PASS",
+      "value": "540:960 SAR 1:1",
+      "threshold": "9:16, SAR 1:1",
+      "detail": ""
+    },
+    {
+      "id": "container.color",
+      "name": "Colour tagging (BT.709, TV range)",
+      "status": "PASS",
+      "value": "bt709 / tv",
+      "threshold": "bt709 / tv",
+      "detail": "untagged or full-range video can shift colours on phones"
+    },
+    {
+      "id": "container.faststart",
+      "name": "moov atom before mdat (fast start)",
+      "status": "PASS",
+      "value": null,
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "container.integrity",
+      "name": "Full decode without errors (ffmpeg)",
+      "status": "PASS",
+      "value": 0,
+      "threshold": "0 decoder errors",
+      "detail": ""
+    },
+    {
+      "id": "music.validation",
+      "name": "music.json schema + semantic validation (names, octaves, bass, inversions, voices)",
+      "status": "PASS",
+      "value": 0,
+      "threshold": "0 errors",
+      "detail": ""
+    },
+    {
+      "id": "music.render_source",
+      "name": "Video was rendered from the current music.json",
+      "status": "PASS",
+      "value": "a73628b24df0",
+      "threshold": "a73628b24df0",
+      "detail": ""
+    },
+    {
+      "id": "music.manifest_match",
+      "name": "Chord names + timestamps in the video = music.json",
+      "status": "PASS",
+      "value": 32,
+      "threshold": "32 identical events",
+      "detail": ""
+    },
+    {
+      "id": "music.approval",
+      "name": "Analysis approved and unchanged since approval",
+      "status": "PASS",
+      "value": null,
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "quiz.validation",
+      "name": "Quiz rules (2–4 options, one correct, reveal 10–15 s, no melody, no scoring, banned phrasing)",
+      "status": "PASS",
+      "value": 0,
+      "threshold": "0 errors",
+      "detail": ""
+    },
+    {
+      "id": "quiz.no_melody",
+      "name": "No melody voice in the Guess-the-Song audio",
+      "status": "PASS",
+      "value": 0,
+      "threshold": "0",
+      "detail": ""
+    },
+    {
+      "id": "quiz.facts",
+      "name": "Song title / artist spelling, release year, plausibility of wrong answers",
+      "status": "NOT TESTED",
+      "value": null,
+      "threshold": null,
+      "detail": "needs a human check against reliable sources"
+    },
+    {
+      "id": "music.explanations",
+      "name": "Correctness of on-screen explanations",
+      "status": "NOT TESTED",
+      "value": null,
+      "threshold": null,
+      "detail": "captions are generated from the chord functions; wording needs human review"
+    },
+    {
+      "id": "audio_match.offset",
+      "name": "MP4 audio offset vs. approved WAV",
+      "status": "PASS",
+      "value": 0.0,
+      "threshold": "|offset| ≤ 2 ms",
+      "detail": "cross-correlation, first 12 s"
+    },
+    {
+      "id": "audio_match.similarity",
+      "name": "MP4 audio is the approved reconstruction",
+      "status": "PASS",
+      "value": 0.9995,
+      "threshold": "> 0.98 normalised correlation",
+      "detail": ""
+    },
+    {
+      "id": "audio_master.loudness",
+      "name": "Integrated loudness after AAC",
+      "status": "PASS",
+      "value": -14.04,
+      "threshold": "-14 ± 1 LUFS",
+      "detail": ""
+    },
+    {
+      "id": "audio_master.true_peak",
+      "name": "True peak after AAC",
+      "status": "PASS",
+      "value": -2.96,
+      "threshold": "≤ -1.0 dBTP",
+      "detail": "AAC encoding can raise inter-sample peaks above the WAV master"
+    },
+    {
+      "id": "av_sync.label_frames",
+      "name": "Chord label switch frame vs. expected frame",
+      "status": "PASS",
+      "value": {
+        "measured": 29,
+        "exact": 29,
+        "maxErrorFrames": 0
+      },
+      "threshold": "0 frames",
+      "detail": "1 changes not measurable (label moves with a layout morph, is hidden, or changes too little); the label logic itself is unit-tested (visual/tests/time.test.ts)"
+    },
+    {
+      "id": "av_sync.onset_frames",
+      "name": "Note-onset flash at playhead vs. expected frame",
+      "status": "PASS",
+      "value": {
+        "measured": 28,
+        "exact": 24,
+        "maxErrorFrames": 1
+      },
+      "threshold": "≤ 1 frame (dot snap animation spans several frames)",
+      "detail": "2 changes excluded: within 0.7 s of a layout morph (stage moves) or too little contrast"
+    },
+    {
+      "id": "av_sync.combined",
+      "name": "Worst-case A/V offset (frame quantisation + label error + MP4 audio offset)",
+      "status": "PASS",
+      "value": 31.33,
+      "threshold": "≤ 1 frame (33.3 ms) + 2 ms; WARNING ≤ 45 ms",
+      "detail": "visuals appear on the first frame at or after the audio event (≤ 1 frame late by design); 45 ms = audio-lead detectability in ITU-R BT.1359"
+    },
+    {
+      "id": "black_frames",
+      "name": "Visually empty frames (all frames)",
+      "status": "PASS",
+      "value": 0,
+      "threshold": "0",
+      "detail": "min content ratio 0.0045"
+    },
+    {
+      "id": "frozen_frames",
+      "name": "Frozen video ≥ 1 s (no pixel changes > 3 levels)",
+      "status": "PASS",
+      "value": 0,
+      "threshold": "0",
+      "detail": "the stage scrolls continuously"
+    },
+    {
+      "id": "loop_seam",
+      "name": "Last → first frame difference",
+      "status": "PASS",
+      "value": 1.092,
+      "threshold": "≤ 1.5 × median difference at chord changes (2.531)",
+      "detail": "the seam is a chord change (F# → Emaj7)"
+    },
+    {
+      "id": "safe_zone.bottom",
+      "name": "Bright content in bottom UI band",
+      "status": "PASS",
+      "value": 0.0,
+      "threshold": "< 0.2 % of band pixels",
+      "detail": "heuristic, not a platform preview"
+    },
+    {
+      "id": "safe_zone.top",
+      "name": "Bright content in top UI band",
+      "status": "PASS",
+      "value": 0.0,
+      "threshold": "< 0.2 % of band pixels",
+      "detail": "heuristic"
+    },
+    {
+      "id": "audio_wav.clipping",
+      "name": "WAV master: clipping",
+      "status": "PASS",
+      "value": {
+        "samplePeakDb": -2.93,
+        "clippedSamples": 0
+      },
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "audio_wav.truePeak",
+      "name": "WAV master: truePeak",
+      "status": "PASS",
+      "value": {
+        "dbTP": -2.91,
+        "limit": -1.0
+      },
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "audio_wav.loudness",
+      "name": "WAV master: loudness",
+      "status": "PASS",
+      "value": {
+        "integratedLufs": -14.0,
+        "target": -14.0
+      },
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "audio_wav.dcOffset",
+      "name": "WAV master: dcOffset",
+      "status": "PASS",
+      "value": {
+        "value": 3.8e-05
+      },
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "audio_wav.monoCompatibility",
+      "name": "WAV master: monoCompatibility",
+      "status": "PASS",
+      "value": {
+        "lrCorrelation": 0.845,
+        "monoLoudnessDeltaDb": -0.48
+      },
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "audio_wav.frequencyBalance",
+      "name": "WAV master: frequencyBalance",
+      "status": "PASS",
+      "value": {
+        "sub_20_60": 0.2109,
+        "bass_60_250": 0.498,
+        "lowmid_250_1k": 0.2499,
+        "mid_1k_4k": 0.0398,
+        "high_4k_16k": 0.0014
+      },
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "audio_wav.clicks",
+      "name": "WAV master: clicks",
+      "status": "PASS",
+      "value": {
+        "count": 0
+      },
+      "threshold": null,
+      "detail": "heuristic HF-burst detector; confirm by listening"
+    },
+    {
+      "id": "audio_wav.immediateStart",
+      "name": "WAV master: immediateStart",
+      "status": "PASS",
+      "value": {
+        "firstSignalSec": 0.0
+      },
+      "threshold": null,
+      "detail": ""
+    },
+    {
+      "id": "audio_wav.loopSeam",
+      "name": "WAV master: loopSeam",
+      "status": "PASS",
+      "value": {
+        "seamLevelDeltaDb": 0.55,
+        "seamMaxStep": 0.0715,
+        "interiorRange": [
+          0.02,
+          38.78
+        ],
+        "interiorMaxStep": 0.112
+      },
+      "threshold": null,
+      "detail": "seam level change within interior range ± 1 dB; seam max sample step ≤ 1.25 × interior max"
+    },
+    {
+      "id": "audio_wav.phoneSpeaker",
+      "name": "WAV master: phoneSpeaker",
+      "status": "PASS",
+      "value": {
+        "bassDeficitDb": 14.87,
+        "threshold": 18.0
+      },
+      "threshold": null,
+      "detail": "simulated phone speaker (HPF 250 Hz / LPF 9 kHz); confirm on a real phone"
+    },
+    {
+      "id": "visual_review",
+      "name": "Human visual review of contact sheets and moving video",
+      "status": "NOT TESTED",
+      "value": null,
+      "threshold": null,
+      "detail": "automated checks cannot judge design quality; review the sheets and the MP4"
+    },
+    {
+      "id": "platform_preview",
+      "name": "Upload preview on TikTok / Reels / Shorts",
+      "status": "NOT TESTED",
+      "value": null,
+      "threshold": null,
+      "detail": "requires the user's accounts"
+    },
+    {
+      "id": "device_playback",
+      "name": "Playback on a real phone",
+      "status": "NOT TESTED",
+      "value": null,
+      "threshold": null,
+      "detail": "no device attached to this session"
+    }
+  ],
+  "avSyncDetail": {
+    "label": [
+      {
+        "chord": "G#m7",
+        "start": 1.804511,
+        "expectedFrame": 55,
+        "measuredFrame": 55,
+        "errorFrames": 0,
+        "quantisationMs": 28.82,
+        "peak": 16.455,
+        "contrast": 64.6,
+        "region": 1,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 3.609022,
+        "expectedFrame": 109,
+        "measuredFrame": 109,
+        "errorFrames": 0,
+        "quantisationMs": 24.31,
+        "peak": 13.858,
+        "contrast": 55.1,
+        "region": 1,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "D#7",
+        "start": 6.315789,
+        "expectedFrame": 190,
+        "measuredFrame": 190,
+        "errorFrames": 0,
+        "quantisationMs": 17.54,
+        "peak": 9.429,
+        "contrast": 36.9,
+        "region": 1,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 7.218045,
+        "expectedFrame": 217,
+        "measuredFrame": 217,
+        "errorFrames": 0,
+        "quantisationMs": 15.29,
+        "peak": 15.555,
+        "contrast": 62.1,
+        "region": 1,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 9.022556,
+        "expectedFrame": 271,
+        "measuredFrame": 271,
+        "errorFrames": 0,
+        "quantisationMs": 10.78,
+        "peak": 15.324,
+        "contrast": 59.9,
+        "region": 1,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 10.827067,
+        "expectedFrame": 325,
+        "measuredFrame": 325,
+        "errorFrames": 0,
+        "quantisationMs": 6.27,
+        "peak": 11.932,
+        "contrast": 46.8,
+        "region": 1,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 14.43609,
+        "expectedFrame": 434,
+        "measuredFrame": 439,
+        "errorFrames": 5,
+        "quantisationMs": 30.58,
+        "peak": 21.4,
+        "contrast": 5.1,
+        "region": 1,
+        "layoutMorph": true,
+        "labelMoves": true
+      },
+      {
+        "chord": "C#m7",
+        "start": 16.240601,
+        "expectedFrame": 488,
+        "measuredFrame": 488,
+        "errorFrames": 0,
+        "quantisationMs": 26.07,
+        "peak": 30.583,
+        "contrast": 118.8,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 18.045113,
+        "expectedFrame": 542,
+        "measuredFrame": 542,
+        "errorFrames": 0,
+        "quantisationMs": 21.55,
+        "peak": 15.848,
+        "contrast": 60.0,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 19.849624,
+        "expectedFrame": 596,
+        "measuredFrame": 596,
+        "errorFrames": 0,
+        "quantisationMs": 17.04,
+        "peak": 25.844,
+        "contrast": 93.2,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 21.654135,
+        "expectedFrame": 650,
+        "measuredFrame": 650,
+        "errorFrames": 0,
+        "quantisationMs": 12.53,
+        "peak": 25.854,
+        "contrast": 99.2,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 23.458646,
+        "expectedFrame": 704,
+        "measuredFrame": 704,
+        "errorFrames": 0,
+        "quantisationMs": 8.02,
+        "peak": 28.051,
+        "contrast": 95.1,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 25.263158,
+        "expectedFrame": 758,
+        "measuredFrame": 758,
+        "errorFrames": 0,
+        "quantisationMs": 3.51,
+        "peak": 22.978,
+        "contrast": 78.0,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 28.872181,
+        "expectedFrame": 867,
+        "measuredFrame": 867,
+        "errorFrames": 0,
+        "quantisationMs": 27.82,
+        "peak": 26.495,
+        "contrast": 97.7,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 30.676692,
+        "expectedFrame": 921,
+        "measuredFrame": 921,
+        "errorFrames": 0,
+        "quantisationMs": 23.31,
+        "peak": 29.889,
+        "contrast": 103.8,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 32.481203,
+        "expectedFrame": 975,
+        "measuredFrame": 975,
+        "errorFrames": 0,
+        "quantisationMs": 18.8,
+        "peak": 25.422,
+        "contrast": 93.6,
+        "region": 0,
+        "layoutMorph": true,
+        "labelMoves": false
+      },
+      {
+        "chord": "D#7",
+        "start": 35.18797,
+        "expectedFrame": 1056,
+        "measuredFrame": 1056,
+        "errorFrames": 0,
+        "quantisationMs": 12.03,
+        "peak": 15.557,
+        "contrast": 62.1,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 36.090226,
+        "expectedFrame": 1083,
+        "measuredFrame": 1083,
+        "errorFrames": 0,
+        "quantisationMs": 9.77,
+        "peak": 26.288,
+        "contrast": 87.7,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 37.894737,
+        "expectedFrame": 1137,
+        "measuredFrame": 1137,
+        "errorFrames": 0,
+        "quantisationMs": 5.26,
+        "peak": 25.355,
+        "contrast": 96.6,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 39.699248,
+        "expectedFrame": 1191,
+        "measuredFrame": 1191,
+        "errorFrames": 0,
+        "quantisationMs": 0.75,
+        "peak": 21.458,
+        "contrast": 80.1,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 43.308271,
+        "expectedFrame": 1300,
+        "measuredFrame": 1300,
+        "errorFrames": 0,
+        "quantisationMs": 25.06,
+        "peak": 27.047,
+        "contrast": 104.8,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "C#m7",
+        "start": 45.112782,
+        "expectedFrame": 1354,
+        "measuredFrame": 1354,
+        "errorFrames": 0,
+        "quantisationMs": 20.55,
+        "peak": 28.006,
+        "contrast": 105.3,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 46.917294,
+        "expectedFrame": 1408,
+        "measuredFrame": 1408,
+        "errorFrames": 0,
+        "quantisationMs": 16.04,
+        "peak": 15.674,
+        "contrast": 58.8,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 48.721805,
+        "expectedFrame": 1462,
+        "measuredFrame": 1462,
+        "errorFrames": 0,
+        "quantisationMs": 11.53,
+        "peak": 23.393,
+        "contrast": 87.5,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 50.526316,
+        "expectedFrame": 1516,
+        "measuredFrame": 1516,
+        "errorFrames": 0,
+        "quantisationMs": 7.02,
+        "peak": 24.37,
+        "contrast": 74.9,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 52.330827,
+        "expectedFrame": 1570,
+        "measuredFrame": 1570,
+        "errorFrames": 0,
+        "quantisationMs": 2.51,
+        "peak": 26.252,
+        "contrast": 98.7,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 54.135339,
+        "expectedFrame": 1625,
+        "measuredFrame": 1625,
+        "errorFrames": 0,
+        "quantisationMs": 31.33,
+        "peak": 26.677,
+        "contrast": 85.5,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 57.744361,
+        "expectedFrame": 1733,
+        "measuredFrame": 1733,
+        "errorFrames": 0,
+        "quantisationMs": 22.31,
+        "peak": 25.658,
+        "contrast": 84.7,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 59.548872,
+        "expectedFrame": 1787,
+        "measuredFrame": 1787,
+        "errorFrames": 0,
+        "quantisationMs": 17.79,
+        "peak": 29.905,
+        "contrast": 109.8,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      },
+      {
+        "chord": "F#",
+        "start": 61.353384,
+        "expectedFrame": 1841,
+        "measuredFrame": 1841,
+        "errorFrames": 0,
+        "quantisationMs": 13.28,
+        "peak": 24.729,
+        "contrast": 85.2,
+        "region": 0,
+        "layoutMorph": false,
+        "labelMoves": false
+      }
+    ],
+    "onset": [
+      {
+        "chord": "G#m7",
+        "start": 1.804511,
+        "expectedFrame": 55,
+        "measuredFrame": 55,
+        "errorFrames": 0,
+        "quantisationMs": 28.82,
+        "peak": 7.775,
+        "contrast": 9.1,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 3.609022,
+        "expectedFrame": 109,
+        "measuredFrame": 109,
+        "errorFrames": 0,
+        "quantisationMs": 24.31,
+        "peak": 9.777,
+        "contrast": 8.9,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "D#7",
+        "start": 6.315789,
+        "expectedFrame": 190,
+        "measuredFrame": 190,
+        "errorFrames": 0,
+        "quantisationMs": 17.54,
+        "peak": 6.665,
+        "contrast": 8.3,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 7.218045,
+        "expectedFrame": 217,
+        "measuredFrame": 217,
+        "errorFrames": 0,
+        "quantisationMs": 15.29,
+        "peak": 13.086,
+        "contrast": 14.2,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 9.022556,
+        "expectedFrame": 271,
+        "measuredFrame": 271,
+        "errorFrames": 0,
+        "quantisationMs": 10.78,
+        "peak": 6.762,
+        "contrast": 7.8,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 10.827067,
+        "expectedFrame": 325,
+        "measuredFrame": 325,
+        "errorFrames": 0,
+        "quantisationMs": 6.27,
+        "peak": 7.733,
+        "contrast": 9.3,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 14.43609,
+        "expectedFrame": 434,
+        "measuredFrame": 434,
+        "errorFrames": 0,
+        "quantisationMs": 30.58,
+        "peak": 17.268,
+        "contrast": 7.3,
+        "region": 0,
+        "layoutMorph": true
+      },
+      {
+        "chord": "C#m7",
+        "start": 16.240601,
+        "expectedFrame": 488,
+        "measuredFrame": 488,
+        "errorFrames": 0,
+        "quantisationMs": 26.07,
+        "peak": 7.031,
+        "contrast": 5.1,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 18.045113,
+        "expectedFrame": 542,
+        "measuredFrame": 542,
+        "errorFrames": 0,
+        "quantisationMs": 21.55,
+        "peak": 9.344,
+        "contrast": 4.5,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 19.849624,
+        "expectedFrame": 596,
+        "measuredFrame": 596,
+        "errorFrames": 0,
+        "quantisationMs": 17.04,
+        "peak": 9.267,
+        "contrast": 6.6,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 21.654135,
+        "expectedFrame": 650,
+        "measuredFrame": 650,
+        "errorFrames": 0,
+        "quantisationMs": 12.53,
+        "peak": 10.504,
+        "contrast": 6.8,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 23.458646,
+        "expectedFrame": 704,
+        "measuredFrame": 705,
+        "errorFrames": 1,
+        "quantisationMs": 8.02,
+        "peak": 5.292,
+        "contrast": 3.5,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 25.263158,
+        "expectedFrame": 758,
+        "measuredFrame": 758,
+        "errorFrames": 0,
+        "quantisationMs": 3.51,
+        "peak": 8.199,
+        "contrast": 6.2,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 28.872181,
+        "expectedFrame": 867,
+        "measuredFrame": 867,
+        "errorFrames": 0,
+        "quantisationMs": 27.82,
+        "peak": 19.133,
+        "contrast": 16.9,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 30.676692,
+        "expectedFrame": 921,
+        "measuredFrame": 921,
+        "errorFrames": 0,
+        "quantisationMs": 23.31,
+        "peak": 6.474,
+        "contrast": 4.4,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 32.481203,
+        "expectedFrame": 975,
+        "measuredFrame": 975,
+        "errorFrames": 0,
+        "quantisationMs": 18.8,
+        "peak": 9.733,
+        "contrast": 4.7,
+        "region": 0,
+        "layoutMorph": true
+      },
+      {
+        "chord": "D#7",
+        "start": 35.18797,
+        "expectedFrame": 1056,
+        "measuredFrame": 1056,
+        "errorFrames": 0,
+        "quantisationMs": 12.03,
+        "peak": 7.509,
+        "contrast": 4.5,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 36.090226,
+        "expectedFrame": 1083,
+        "measuredFrame": 1083,
+        "errorFrames": 0,
+        "quantisationMs": 9.77,
+        "peak": 8.915,
+        "contrast": 4.6,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 37.894737,
+        "expectedFrame": 1137,
+        "measuredFrame": 1138,
+        "errorFrames": 1,
+        "quantisationMs": 5.26,
+        "peak": 7.022,
+        "contrast": 3.8,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 39.699248,
+        "expectedFrame": 1191,
+        "measuredFrame": 1192,
+        "errorFrames": 1,
+        "quantisationMs": 0.75,
+        "peak": 8.594,
+        "contrast": 4.6,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 43.308271,
+        "expectedFrame": 1300,
+        "measuredFrame": 1300,
+        "errorFrames": 0,
+        "quantisationMs": 25.06,
+        "peak": 13.621,
+        "contrast": 6.4,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "C#m7",
+        "start": 45.112782,
+        "expectedFrame": 1354,
+        "measuredFrame": 1354,
+        "errorFrames": 0,
+        "quantisationMs": 20.55,
+        "peak": 7.336,
+        "contrast": 4.6,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 46.917294,
+        "expectedFrame": 1408,
+        "measuredFrame": 1408,
+        "errorFrames": 0,
+        "quantisationMs": 16.04,
+        "peak": 9.846,
+        "contrast": 3.7,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 48.721805,
+        "expectedFrame": 1462,
+        "measuredFrame": 1462,
+        "errorFrames": 0,
+        "quantisationMs": 11.53,
+        "peak": 9.436,
+        "contrast": 5.9,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 50.526316,
+        "expectedFrame": 1516,
+        "measuredFrame": 1516,
+        "errorFrames": 0,
+        "quantisationMs": 7.02,
+        "peak": 9.766,
+        "contrast": 6.9,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 52.330827,
+        "expectedFrame": 1570,
+        "measuredFrame": 1571,
+        "errorFrames": 1,
+        "quantisationMs": 2.51,
+        "peak": 5.496,
+        "contrast": 3.8,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 54.135339,
+        "expectedFrame": 1625,
+        "measuredFrame": 1625,
+        "errorFrames": 0,
+        "quantisationMs": 31.33,
+        "peak": 10.292,
+        "contrast": 8.7,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "Emaj7",
+        "start": 57.744361,
+        "expectedFrame": 1733,
+        "measuredFrame": 1733,
+        "errorFrames": 0,
+        "quantisationMs": 22.31,
+        "peak": 17.308,
+        "contrast": 20.1,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "G#m7",
+        "start": 59.548872,
+        "expectedFrame": 1787,
+        "measuredFrame": 1787,
+        "errorFrames": 0,
+        "quantisationMs": 17.79,
+        "peak": 7.237,
+        "contrast": 5.1,
+        "region": 0,
+        "layoutMorph": false
+      },
+      {
+        "chord": "F#",
+        "start": 61.353384,
+        "expectedFrame": 1841,
+        "measuredFrame": 1841,
+        "errorFrames": 0,
+        "quantisationMs": 13.28,
+        "peak": 8.857,
+        "contrast": 5.9,
+        "region": 0,
+        "layoutMorph": false
+      }
+    ]
+  },
+  "contactSheets": [
+    "episodes/housewife/qa/preview/contact_sheet_1.png",
+    "episodes/housewife/qa/preview/contact_sheet_2.png",
+    "episodes/housewife/qa/preview/contact_sheet_3.png"
+  ]
+}
