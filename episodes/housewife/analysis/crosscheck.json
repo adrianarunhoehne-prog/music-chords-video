@@ -368,5 +368,18 @@
   "mode": "major",
   "level": "medium",
   "basis": "chord app shows key B and Roman numerals IV-vi-V; Essentia: Ab minor (= G# minor, the relative key); every cross-checked chord is diatonic to B major / G# minor; Krumhansl-Schmuckler C# minor (0.19) rejected"
- }
+ },
+ "ownerDecisions": [
+  {
+   "date": "2026-12-04",
+   "quote": "Die app ist richtig",
+   "context": "answer to the table of 6 conflicts (app vs audio) and the weakly supported app chords",
+   "appliesTo": [
+    "conflict",
+    "low",
+    "medium"
+   ],
+   "effect": "the app's chord is used and marked approved by the owner; the measured agreement level stays as measured"
+  }
+ ]
 }

@@ -49,3 +49,6 @@ Each external chord is scored against the audio of its bar (bass by CQT chroma a
 Summary: 39 chord spans – high 22, medium 1, low 10, conflict 6.
 Excerpt bars without external data (automatic result kept): [17].
 
+Near-silent bars without reference (no chord, automatic detections dropped): 28.94–30.74 s.
+
+Owner decision 2026-12-04: "Die app ist richtig" – the app's chord is used and marked approved by the owner; the measured agreement level stays as measured (applies to levels: conflict, low, medium).

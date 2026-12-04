@@ -36,7 +36,7 @@ from ..theory import parse_chord
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 HOP = 512
 SR = 22050
-EVIDENCE_VERSION = 2
+EVIDENCE_VERSION = 3
 
 
 def audio_features(wav_path) -> dict:
@@ -54,8 +54,9 @@ def audio_features(wav_path) -> dict:
     b, a = ss.butter(6, 140 / (sr / 2))
     f0, voiced, _ = librosa.pyin(ss.filtfilt(b, a, yh), fmin=28, fmax=140, sr=sr, hop_length=HOP, frame_length=8192)
     midi = np.where(voiced, librosa.hz_to_midi(np.nan_to_num(f0, nan=1.0)), np.nan)
+    rms = librosa.feature.rms(y=y, hop_length=HOP)[0][:C.shape[1]]
     return {"times": librosa.frames_to_time(np.arange(C.shape[1]), sr=sr, hop_length=HOP),
-            "bass": bass, "treble": treble, "bassMidi": midi}
+            "bass": bass, "treble": treble, "bassMidi": midi, "rms": rms}
 
 
 def span_evidence(feat: dict, a: float, b: float) -> dict:
@@ -138,7 +139,26 @@ def external_spans(xc: dict, *, bpm: float, offset: float, dur: float) -> list[d
     return spans
 
 
-def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str) -> dict:
+def quiet_spans(feat: dict, *, bpm: float, offset: float, dur: float, below_median_db: float = 18.0) -> list[tuple[float, float]]:
+    """Bars whose level is far below the excerpt's median (a stop / break): automatic chords
+    there are detections in near-silence and are not kept when no reference covers them."""
+    t, rms = feat["times"], feat["rms"]
+    db = 20 * np.log10(np.maximum(rms, 1e-9))
+    med = float(np.median(db))
+    bar = 240.0 / bpm
+    out = []
+    a = offset
+    while a < dur - 1e-6:
+        sel = (t >= a) & (t < min(a + bar, dur))
+        # median frame level: "most of the bar is near-silent" (a loud pickup does not hide a stop)
+        if sel.any() and float(np.median(db[sel])) < med - below_median_db:
+            out.append((round(max(a, 0.0), 6), round(min(a + bar, dur), 6)))
+        a += bar
+    return out
+
+
+def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str,
+                   quiet: list[tuple[float, float]] | None = None) -> dict:
     """Excerpt music.json with the cross-checked chords in place of the automatic ones."""
     auto = segments_from_music(music)
     src_ref = {"type": "external_reference", "method": "owner screenshots", "description": xc["source"]["kind"]}
@@ -148,21 +168,28 @@ def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str) -> d
         lvl = sc["level"]
         cls = "detected_chord" if lvl in ("high", "medium") else "unverified_hypothesis"
         status = {"high": "verified", "medium": "needs_review", "low": "needs_review", "conflict": "conflict"}[lvl]
+        decision = next((d for d in xc.get("ownerDecisions", []) if lvl in d.get("appliesTo", [])), None)
+        note = f"app bar {s['appBar']} ({s['screenshot']}) vs audio"
+        if decision:
+            # the owner's explicit choice: the chord is the reference's detection, confirmed by the
+            # owner; the measured audio agreement is NOT raised by this
+            cls, status = "detected_chord", "approved"
+            note += f"; owner decision {decision['date']}: \"{decision['quote']}\" (audio agreement: {lvl})"
         alts = []
-        if lvl == "conflict":
+        if lvl == "conflict":   # kept even after an owner decision: the record shows what the audio said
             alts = [{"symbol": f"(bass {NAMES[p]})", "basis": "audio bass pitch class, not a chord tone of the external chord"}
                     for p in dict.fromkeys(sc["audioBass"])]
         ext_segs.append(Segment(
             symbol=s["chord"], start=s["start"], end=s["end"], classification=cls,
             confidence={"level": "low" if lvl == "conflict" else lvl, "basis": "cross-check: " + sc["basis"],
                         "score": None, "calibrated": False},
-            verification={"status": status, "notes": f"app bar {s['appBar']} ({s['screenshot']}) vs audio"},
+            verification={"status": status, "notes": note},
             sources=[{**src_ref, "appBar": s["appBar"], "screenshot": s["screenshot"]},
                      {"type": "audio_evidence", "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
                       "audioBass": [NAMES[p] for p in sc["audioBass"]], "topTreble": sc["topTreble"]}],
             alternatives=alts))
     # automatic segments survive only where no external chord covers the time
-    covered = sorted((e.start, e.end) for e in ext_segs)
+    covered = sorted([(e.start, e.end) for e in ext_segs] + list(quiet or []))
     kept = []
     for sg in auto:
         pieces = [(sg.start, sg.end)]
@@ -201,7 +228,9 @@ def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str) -> d
         "history": list(music.get("history", [])) + [{
             "revision": rev, "date": date, "author": "lbe.crosscheck",
             "change": f"{len(ext_segs)} chord spans from the external reference, each scored against the audio; "
-                      "automatic chords kept where the reference has no data"}],
+                      "automatic chords kept where the reference has no data, except in near-silent bars "
+                      f"({', '.join(f'{a:.2f}-{b:.2f} s' for a, b in (quiet or [])) or 'none'}: no chord)"
+                      + ("; owner decisions applied" if xc.get("ownerDecisions") else "")}],
     }
     meta = {k: v for k, v in meta.items() if v is not None}
     return build_from_segments(segs, meta=meta, loop=False)

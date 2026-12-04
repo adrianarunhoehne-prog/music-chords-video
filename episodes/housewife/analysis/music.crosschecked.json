@@ -323,7 +323,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -356,8 +356,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 81 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 81 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
@@ -466,7 +466,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -504,8 +504,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "conflict",
-        "notes": "app bar 82 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 82 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
       },
       "notes": ""
     },
@@ -614,7 +614,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -646,8 +646,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 83 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 83 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
@@ -712,17 +712,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -730,10 +741,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -741,22 +752,11 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -789,8 +789,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 83 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 83 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
@@ -862,7 +862,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -2
         },
         {
           "voiceId": "v2",
@@ -873,7 +873,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 3
         },
         {
           "voiceId": "v3",
@@ -884,7 +884,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 2
         },
         {
           "voiceId": "v4",
@@ -895,11 +895,11 @@
           "role": "fifth",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -931,8 +931,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 84 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 84 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
@@ -1041,7 +1041,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -1074,8 +1074,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 85 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 85 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
@@ -1140,17 +1140,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -1158,10 +1169,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -1169,22 +1180,11 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -1222,8 +1222,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "conflict",
-        "notes": "app bar 86 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 86 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
       },
       "notes": ""
     },
@@ -1288,17 +1288,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
         },
         {
           "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -1309,7 +1320,7 @@
           "movement": 0
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -1318,21 +1329,10 @@
           "velocity": 84,
           "commonTone": true,
           "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -1374,8 +1374,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "conflict",
-        "notes": "app bar 87 (IMG_0509) vs audio"
+        "status": "approved",
+        "notes": "app bar 87 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
       },
       "notes": ""
     },
@@ -1447,7 +1447,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -2
         },
         {
           "voiceId": "v2",
@@ -1458,7 +1458,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 3
         },
         {
           "voiceId": "v3",
@@ -1469,7 +1469,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 2
         },
         {
           "voiceId": "v4",
@@ -1480,7 +1480,7 @@
           "role": "fifth",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -1726,17 +1726,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -1744,10 +1755,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -1755,18 +1766,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -1869,17 +1869,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
         },
         {
           "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -1890,23 +1901,12 @@
           "movement": 0
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
           "octave": 4,
           "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
@@ -2019,7 +2019,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -2
         },
         {
           "voiceId": "v2",
@@ -2030,7 +2030,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 3
         },
         {
           "voiceId": "v3",
@@ -2041,7 +2041,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 2
         },
         {
           "voiceId": "v4",
@@ -2052,7 +2052,7 @@
           "role": "fifth",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -2298,17 +2298,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -2316,10 +2327,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -2327,18 +2338,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -2441,17 +2441,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
         },
         {
           "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -2462,23 +2473,12 @@
           "movement": 0
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
           "octave": 4,
           "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
@@ -2591,7 +2591,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -2
         },
         {
           "voiceId": "v2",
@@ -2602,7 +2602,7 @@
           "role": "fifth",
           "velocity": 84,
           "commonTone": false,
-          "movement": -3
+          "movement": 2
         },
         {
           "voiceId": "v3",
@@ -2613,7 +2613,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 2
         },
         {
           "voiceId": "v4",
@@ -2624,11 +2624,11 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -2661,357 +2661,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 95 (IMG_0510) vs audio"
+        "status": "approved",
+        "notes": "app bar 95 (IMG_0510) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
     {
       "id": "c019",
-      "start": 28.94018,
-      "end": 29.616872,
-      "startBeat": 64.0,
-      "endBeat": 65.5,
-      "bar": 16,
-      "beatInBar": 5.0,
-      "symbol": "Bmaj7",
-      "display": "Bmaj7",
-      "root": "B",
-      "bass": "B",
-      "quality": "maj7",
-      "qualityName": "major seventh",
-      "inversion": 0,
-      "pitchClasses": [
-        11,
-        3,
-        6,
-        10
-      ],
-      "tones": [
-        {
-          "interval": "1",
-          "role": "root",
-          "name": "B"
-        },
-        {
-          "interval": "3",
-          "role": "third",
-          "name": "D#"
-        },
-        {
-          "interval": "5",
-          "role": "fifth",
-          "name": "F#"
-        },
-        {
-          "interval": "7",
-          "role": "seventh",
-          "name": "A#"
-        }
-      ],
-      "function": {
-        "roman": "Imaj7",
-        "function": "tonic",
-        "diatonic": true,
-        "borrowed": false,
-        "borrowedFrom": null,
-        "secondaryDominant": null,
-        "status": "diatonic",
-        "inversionName": "root position"
-      },
-      "voicing": [
-        {
-          "voiceId": "bass",
-          "midi": 47,
-          "name": "B2",
-          "display": "B2",
-          "octave": 2,
-          "role": "root",
-          "velocity": 96,
-          "commonTone": false,
-          "movement": 3
-        },
-        {
-          "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
-          "octave": 3,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": -2
-        },
-        {
-          "voiceId": "v2",
-          "midi": 66,
-          "name": "F#4",
-          "display": "F♯4",
-          "octave": 4,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 3
-        },
-        {
-          "voiceId": "v3",
-          "midi": 70,
-          "name": "A#4",
-          "display": "A♯4",
-          "octave": 4,
-          "role": "seventh",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 75,
-          "name": "D#5",
-          "display": "D♯5",
-          "octave": 5,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 4
-        }
-      ],
-      "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
-      "sources": [
-        {
-          "method": "lbe.template_hmm",
-          "symbol": "Bmaj7",
-          "score": 0.6396,
-          "margin": 0.011
-        },
-        {
-          "method": "essentia.ChordsDetection",
-          "symbol": "Abm",
-          "strength": 0.696,
-          "sameRoot": false,
-          "sameFamily": false
-        },
-        {
-          "method": "bass(chroma+pyin)",
-          "pcChroma": 6,
-          "chromaShare": 0.327,
-          "midi": 47,
-          "pcF0": 11,
-          "voicedRatio": 0.608,
-          "agreement": false,
-          "pc": 11
-        }
-      ],
-      "alternatives": [
-        {
-          "symbol": "Abm9",
-          "score": 0.6286
-        },
-        {
-          "symbol": "Bmaj9",
-          "score": 0.6183
-        },
-        {
-          "symbol": "Gmaj9",
-          "score": 0.5948
-        },
-        {
-          "symbol": "Bbsus2",
-          "score": 0.5821
-        }
-      ],
-      "confidence": {
-        "level": "low",
-        "rootLevel": "medium",
-        "qualityLevel": "low",
-        "basis": "template score 0.6396, margin to next label 0.011; Essentia: Abm (strength 0.696); bass: B (root; bass pitch class equals chord root); transcribed pitch classes [6, 8, 10, 11], chord-tone coverage 0.75, outside share 0.069; root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)",
-        "score": 0.011,
-        "calibrated": false
-      },
-      "verification": {
-        "status": "needs_review",
-        "notes": "automatic cross-check; requires human analysis approval"
-      },
-      "notes": ""
-    },
-    {
-      "id": "c020",
-      "start": 30.293564,
-      "end": 30.744692,
-      "startBeat": 67.0,
-      "endBeat": 68.0,
-      "bar": 17,
-      "beatInBar": 4.0,
-      "symbol": "Cmaj9",
-      "display": "Cmaj9",
-      "root": "C",
-      "bass": "C",
-      "quality": "maj9",
-      "qualityName": "major ninth",
-      "inversion": 0,
-      "pitchClasses": [
-        0,
-        4,
-        7,
-        11,
-        2
-      ],
-      "tones": [
-        {
-          "interval": "1",
-          "role": "root",
-          "name": "C"
-        },
-        {
-          "interval": "3",
-          "role": "third",
-          "name": "E"
-        },
-        {
-          "interval": "5",
-          "role": "fifth",
-          "name": "G"
-        },
-        {
-          "interval": "7",
-          "role": "seventh",
-          "name": "B"
-        },
-        {
-          "interval": "9",
-          "role": "ninth",
-          "name": "D"
-        }
-      ],
-      "function": {
-        "roman": "bIImaj9",
-        "function": "chromatic",
-        "diatonic": false,
-        "borrowed": false,
-        "borrowedFrom": null,
-        "secondaryDominant": null,
-        "status": "chromatic",
-        "inversionName": "root position"
-      },
-      "voicing": [
-        {
-          "voiceId": "bass",
-          "midi": 48,
-          "name": "C3",
-          "display": "C3",
-          "octave": 3,
-          "role": "root",
-          "velocity": 96,
-          "commonTone": false,
-          "movement": 1
-        },
-        {
-          "voiceId": "v1",
-          "midi": 55,
-          "name": "G3",
-          "display": "G3",
-          "octave": 3,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 1
-        },
-        {
-          "voiceId": "v2",
-          "midi": 64,
-          "name": "E4",
-          "display": "E4",
-          "octave": 4,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": -2
-        },
-        {
-          "voiceId": "v3",
-          "midi": 71,
-          "name": "B4",
-          "display": "B4",
-          "octave": 4,
-          "role": "seventh",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 1
-        },
-        {
-          "voiceId": "v4",
-          "midi": 74,
-          "name": "D5",
-          "display": "D5",
-          "octave": 5,
-          "role": "ninth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": -1
-        }
-      ],
-      "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
-      "sources": [
-        {
-          "method": "lbe.template_hmm",
-          "symbol": "Cmaj9",
-          "score": 0.6015,
-          "margin": 0.0035
-        },
-        {
-          "method": "essentia.ChordsDetection",
-          "symbol": "C#m",
-          "strength": 0.599,
-          "sameRoot": false,
-          "sameFamily": false
-        },
-        {
-          "method": "bass(chroma+pyin)",
-          "pcChroma": 1,
-          "chromaShare": 0.225,
-          "midi": 49,
-          "pcF0": 1,
-          "voicedRatio": 0.562,
-          "agreement": true,
-          "pc": 1
-        }
-      ],
-      "alternatives": [
-        {
-          "symbol": "Dbm9",
-          "score": 0.598
-        },
-        {
-          "symbol": "Cm9",
-          "score": 0.5906
-        },
-        {
-          "symbol": "Dbm7",
-          "score": 0.582
-        },
-        {
-          "symbol": "Dbmaj9",
-          "score": 0.5809
-        }
-      ],
-      "confidence": {
-        "level": "low",
-        "rootLevel": "low",
-        "qualityLevel": "low",
-        "basis": "template score 0.6015, margin to next label 0.0035; Essentia: C#m (strength 0.599); bass: C# (non_chord_bass; bass pitch class not in chord (share 0.225): passing tone, pedal or misdetection); transcribed pitch classes [1], chord-tone coverage 0.0, outside share 1.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
-        "score": 0.0035,
-        "calibrated": false
-      },
-      "verification": {
-        "status": "conflict",
-        "notes": "automatic cross-check; requires human analysis approval"
-      },
-      "notes": ""
-    },
-    {
-      "id": "c021",
       "start": 30.744692,
       "end": 32.549203,
       "startBeat": 68.0,
@@ -3066,8 +2722,8 @@
           "octave": 2,
           "role": "root",
           "velocity": 96,
-          "commonTone": false,
-          "movement": -4
+          "commonTone": true,
+          "movement": 0
         },
         {
           "voiceId": "v1",
@@ -3077,8 +2733,8 @@
           "octave": 3,
           "role": "root",
           "velocity": 84,
-          "commonTone": false,
-          "movement": 1
+          "commonTone": true,
+          "movement": 0
         },
         {
           "voiceId": "v2",
@@ -3088,8 +2744,8 @@
           "octave": 4,
           "role": "fifth",
           "velocity": 84,
-          "commonTone": false,
-          "movement": -1
+          "commonTone": true,
+          "movement": 0
         },
         {
           "voiceId": "v3",
@@ -3099,8 +2755,8 @@
           "octave": 4,
           "role": "root",
           "velocity": 84,
-          "commonTone": false,
-          "movement": -3
+          "commonTone": true,
+          "movement": 0
         },
         {
           "voiceId": "v4",
@@ -3110,12 +2766,12 @@
           "octave": 4,
           "role": "third",
           "velocity": 84,
-          "commonTone": false,
-          "movement": -3
+          "commonTone": true,
+          "movement": 0
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -3157,13 +2813,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "conflict",
-        "notes": "app bar 97 (IMG_0506) vs audio"
+        "status": "approved",
+        "notes": "app bar 97 (IMG_0506) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
       },
       "notes": ""
     },
     {
-      "id": "c022",
+      "id": "c020",
       "start": 32.549203,
       "end": 34.353714,
       "startBeat": 72.0,
@@ -3267,7 +2923,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -3309,13 +2965,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "conflict",
-        "notes": "app bar 98 (IMG_0506) vs audio"
+        "status": "approved",
+        "notes": "app bar 98 (IMG_0506) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
       },
       "notes": ""
     },
     {
-      "id": "c023",
+      "id": "c021",
       "start": 34.353714,
       "end": 36.158226,
       "startBeat": 76.0,
@@ -3375,17 +3031,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -3393,10 +3060,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -3404,18 +3071,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -3458,7 +3114,7 @@
       "notes": ""
     },
     {
-      "id": "c024",
+      "id": "c022",
       "start": 36.158226,
       "end": 37.962737,
       "startBeat": 80.0,
@@ -3518,17 +3174,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
         },
         {
           "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -3539,23 +3206,12 @@
           "movement": 0
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
           "octave": 4,
           "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
@@ -3601,7 +3257,7 @@
       "notes": ""
     },
     {
-      "id": "c025",
+      "id": "c023",
       "start": 37.962737,
       "end": 39.767248,
       "startBeat": 84.0,
@@ -3668,7 +3324,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -2
         },
         {
           "voiceId": "v2",
@@ -3679,7 +3335,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 3
         },
         {
           "voiceId": "v3",
@@ -3690,7 +3346,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 2
         },
         {
           "voiceId": "v4",
@@ -3701,7 +3357,7 @@
           "role": "fifth",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -3744,7 +3400,7 @@
       "notes": ""
     },
     {
-      "id": "c026",
+      "id": "c024",
       "start": 39.767248,
       "end": 41.571759,
       "startBeat": 88.0,
@@ -3887,7 +3543,7 @@
       "notes": ""
     },
     {
-      "id": "c027",
+      "id": "c025",
       "start": 41.571759,
       "end": 43.376271,
       "startBeat": 92.0,
@@ -3947,17 +3603,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -3965,10 +3632,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -3976,18 +3643,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -4030,7 +3686,7 @@
       "notes": ""
     },
     {
-      "id": "c028",
+      "id": "c026",
       "start": 43.376271,
       "end": 45.180782,
       "startBeat": 96.0,
@@ -4090,17 +3746,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
         },
         {
           "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -4111,23 +3778,12 @@
           "movement": 0
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
           "octave": 4,
           "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
@@ -4173,7 +3829,7 @@
       "notes": ""
     },
     {
-      "id": "c029",
+      "id": "c027",
       "start": 45.180782,
       "end": 46.985293,
       "startBeat": 100.0,
@@ -4240,7 +3896,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -2
         },
         {
           "voiceId": "v2",
@@ -4251,7 +3907,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 3
         },
         {
           "voiceId": "v3",
@@ -4262,7 +3918,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 2
         },
         {
           "voiceId": "v4",
@@ -4273,7 +3929,7 @@
           "role": "fifth",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -4316,7 +3972,7 @@
       "notes": ""
     },
     {
-      "id": "c030",
+      "id": "c028",
       "start": 46.985293,
       "end": 48.789805,
       "startBeat": 104.0,
@@ -4420,7 +4076,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -4462,13 +4118,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "conflict",
-        "notes": "app bar 106 (IMG_0507) vs audio"
+        "status": "approved",
+        "notes": "app bar 106 (IMG_0507) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
       },
       "notes": ""
     },
     {
-      "id": "c031",
+      "id": "c029",
       "start": 48.789805,
       "end": 50.594316,
       "startBeat": 108.0,
@@ -4611,7 +4267,7 @@
       "notes": ""
     },
     {
-      "id": "c032",
+      "id": "c030",
       "start": 50.594316,
       "end": 52.398827,
       "startBeat": 112.0,
@@ -4671,17 +4327,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -4689,10 +4356,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -4700,18 +4367,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -4754,7 +4410,7 @@
       "notes": ""
     },
     {
-      "id": "c033",
+      "id": "c031",
       "start": 52.398827,
       "end": 54.203338,
       "startBeat": 116.0,
@@ -4821,7 +4477,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -2
         },
         {
           "voiceId": "v2",
@@ -4832,7 +4488,7 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 3
         },
         {
           "voiceId": "v3",
@@ -4843,7 +4499,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 2
         },
         {
           "voiceId": "v4",
@@ -4854,7 +4510,7 @@
           "role": "fifth",
           "velocity": 84,
           "commonTone": false,
-          "movement": -2
+          "movement": 1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -4897,7 +4553,7 @@
       "notes": ""
     },
     {
-      "id": "c034",
+      "id": "c032",
       "start": 54.203338,
       "end": 56.00785,
       "startBeat": 120.0,
@@ -5040,7 +4696,7 @@
       "notes": ""
     },
     {
-      "id": "c035",
+      "id": "c033",
       "start": 56.00785,
       "end": 57.812361,
       "startBeat": 124.0,
@@ -5100,17 +4756,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": false,
           "movement": -2
         },
         {
-          "voiceId": "v2",
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -5118,10 +4785,10 @@
           "role": "root",
           "velocity": 84,
           "commonTone": false,
-          "movement": 3
+          "movement": -2
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
@@ -5129,18 +4796,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "movement": -1
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -5183,7 +4839,7 @@
       "notes": ""
     },
     {
-      "id": "c036",
+      "id": "c034",
       "start": 57.812361,
       "end": 59.616872,
       "startBeat": 128.0,
@@ -5243,17 +4899,28 @@
         },
         {
           "voiceId": "v1",
-          "midi": 54,
-          "name": "F#3",
-          "display": "F♯3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
-          "role": "root",
+          "role": "third",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
         },
         {
           "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -5264,23 +4931,12 @@
           "movement": 0
         },
         {
-          "voiceId": "v3",
+          "voiceId": "v4",
           "midi": 70,
           "name": "A#4",
           "display": "A♯4",
           "octave": 4,
           "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "fifth",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
@@ -5326,7 +4982,7 @@
       "notes": ""
     },
     {
-      "id": "c037",
+      "id": "c035",
       "start": 59.616872,
       "end": 61.421383,
       "startBeat": 132.0,
@@ -5399,21 +5055,32 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v2",
-          "midi": 64,
-          "name": "E4",
-          "display": "E4",
-          "octave": 4,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": false,
           "movement": -2
         },
         {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
           "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
           "midi": 71,
           "name": "B4",
           "display": "B4",
@@ -5422,17 +5089,6 @@
           "velocity": 84,
           "commonTone": false,
           "movement": 1
-        },
-        {
-          "voiceId": "v4",
-          "midi": 75,
-          "name": "D#5",
-          "display": "D♯5",
-          "octave": 5,
-          "role": "seventh",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -5469,13 +5125,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 113 (IMG_0508) vs audio"
+        "status": "approved",
+        "notes": "app bar 113 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: medium)"
       },
       "notes": ""
     },
     {
-      "id": "c038",
+      "id": "c036",
       "start": 61.421383,
       "end": 62.774767,
       "startBeat": 136.0,
@@ -5552,8 +5208,8 @@
           "octave": 4,
           "role": "fifth",
           "velocity": 84,
-          "commonTone": false,
-          "movement": -1
+          "commonTone": true,
+          "movement": 0
         },
         {
           "voiceId": "v3",
@@ -5563,8 +5219,8 @@
           "octave": 4,
           "role": "root",
           "velocity": 84,
-          "commonTone": false,
-          "movement": -3
+          "commonTone": true,
+          "movement": 0
         },
         {
           "voiceId": "v4",
@@ -5574,12 +5230,12 @@
           "octave": 4,
           "role": "third",
           "velocity": 84,
-          "commonTone": false,
-          "movement": -4
+          "commonTone": true,
+          "movement": 0
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -5612,13 +5268,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 114 (IMG_0508) vs audio"
+        "status": "approved",
+        "notes": "app bar 114 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
     {
-      "id": "c039",
+      "id": "c037",
       "start": 62.774767,
       "end": 63.225895,
       "startBeat": 139.0,
@@ -5706,29 +5362,29 @@
         },
         {
           "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
           "midi": 71,
           "name": "B4",
           "display": "B4",
           "octave": 4,
           "role": "seventh",
           "velocity": 84,
-          "commonTone": false,
-          "movement": 3
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
+          "commonTone": true,
+          "movement": 0
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -5761,13 +5417,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 114 (IMG_0508) vs audio"
+        "status": "approved",
+        "notes": "app bar 114 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
     {
-      "id": "c040",
+      "id": "c038",
       "start": 63.225895,
       "end": 65.030406,
       "startBeat": 140.0,
@@ -5855,6 +5511,17 @@
         },
         {
           "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
           "midi": 71,
           "name": "B4",
           "display": "B4",
@@ -5863,21 +5530,10 @@
           "velocity": 84,
           "commonTone": true,
           "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 75,
-          "name": "D#5",
-          "display": "D♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -5910,13 +5566,13 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 115 (IMG_0508) vs audio"
+        "status": "approved",
+        "notes": "app bar 115 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     },
     {
-      "id": "c041",
+      "id": "c039",
       "start": 65.030406,
       "end": 66.767007,
       "startBeat": 144.0,
@@ -6004,6 +5660,17 @@
         },
         {
           "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
           "midi": 71,
           "name": "B4",
           "display": "B4",
@@ -6012,21 +5679,10 @@
           "velocity": 84,
           "commonTone": true,
           "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 75,
-          "name": "D#5",
-          "display": "D♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -6059,8 +5715,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "app bar 116 (IMG_0508) vs audio"
+        "status": "approved",
+        "notes": "app bar 116 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
       },
       "notes": ""
     }
@@ -6212,9 +5868,9 @@
       "chordId": "c005",
       "start": 5.932662,
       "end": 7.286045,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6223,6 +5879,20 @@
     {
       "id": "n0012",
       "voiceId": "v2",
+      "chordId": "c005",
+      "start": 5.932662,
+      "end": 7.286045,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0013",
+      "voiceId": "v3",
       "chordId": "c005",
       "start": 5.932662,
       "end": 7.286045,
@@ -6235,28 +5905,14 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0013",
-      "voiceId": "v3",
+      "id": "n0014",
+      "voiceId": "v4",
       "chordId": "c005",
       "start": 5.932662,
       "end": 7.286045,
       "midi": 70,
       "name": "A#4",
       "display": "A♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0014",
-      "voiceId": "v4",
-      "chordId": "c005",
-      "start": 5.932662,
-      "end": 7.286045,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6380,9 +6036,9 @@
       "chordId": "c008",
       "start": 10.895068,
       "end": 14.50409,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6391,6 +6047,20 @@
     {
       "id": "n0024",
       "voiceId": "v2",
+      "chordId": "c008",
+      "start": 10.895068,
+      "end": 14.50409,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0025",
+      "voiceId": "v3",
       "chordId": "c008",
       "start": 10.895068,
       "end": 14.50409,
@@ -6403,28 +6073,14 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0025",
-      "voiceId": "v3",
+      "id": "n0026",
+      "voiceId": "v4",
       "chordId": "c008",
       "start": 10.895068,
       "end": 14.50409,
       "midi": 70,
       "name": "A#4",
       "display": "A♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0026",
-      "voiceId": "v4",
-      "chordId": "c008",
-      "start": 10.895068,
-      "end": 14.50409,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6562,9 +6218,9 @@
       "chordId": "c012",
       "start": 18.113113,
       "end": 21.722135,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6573,6 +6229,20 @@
     {
       "id": "n0037",
       "voiceId": "v2",
+      "chordId": "c012",
+      "start": 18.113113,
+      "end": 21.722135,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0038",
+      "voiceId": "v3",
       "chordId": "c012",
       "start": 18.113113,
       "end": 21.722135,
@@ -6585,28 +6255,14 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0038",
-      "voiceId": "v3",
+      "id": "n0039",
+      "voiceId": "v4",
       "chordId": "c012",
       "start": 18.113113,
       "end": 21.722135,
       "midi": 70,
       "name": "A#4",
       "display": "A♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0039",
-      "voiceId": "v4",
-      "chordId": "c012",
-      "start": 18.113113,
-      "end": 21.722135,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6744,9 +6400,9 @@
       "chordId": "c016",
       "start": 25.331158,
       "end": 28.037925,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6755,6 +6411,20 @@
     {
       "id": "n0050",
       "voiceId": "v2",
+      "chordId": "c016",
+      "start": 25.331158,
+      "end": 28.037925,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0051",
+      "voiceId": "v3",
       "chordId": "c016",
       "start": 25.331158,
       "end": 28.037925,
@@ -6767,28 +6437,14 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0051",
-      "voiceId": "v3",
+      "id": "n0052",
+      "voiceId": "v4",
       "chordId": "c016",
       "start": 25.331158,
       "end": 28.037925,
       "midi": 70,
       "name": "A#4",
       "display": "A♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0052",
-      "voiceId": "v4",
-      "chordId": "c016",
-      "start": 25.331158,
-      "end": 28.037925,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6882,146 +6538,6 @@
       "id": "n0059",
       "voiceId": "bass",
       "chordId": "c019",
-      "start": 28.94018,
-      "end": 29.616872,
-      "midi": 47,
-      "name": "B2",
-      "display": "B2",
-      "velocity": 96,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0060",
-      "voiceId": "v1",
-      "chordId": "c019",
-      "start": 28.94018,
-      "end": 29.616872,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0061",
-      "voiceId": "v2",
-      "chordId": "c019",
-      "start": 28.94018,
-      "end": 29.616872,
-      "midi": 66,
-      "name": "F#4",
-      "display": "F♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0062",
-      "voiceId": "v3",
-      "chordId": "c019",
-      "start": 28.94018,
-      "end": 29.616872,
-      "midi": 70,
-      "name": "A#4",
-      "display": "A♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0063",
-      "voiceId": "v4",
-      "chordId": "c019",
-      "start": 28.94018,
-      "end": 29.616872,
-      "midi": 75,
-      "name": "D#5",
-      "display": "D♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0064",
-      "voiceId": "bass",
-      "chordId": "c020",
-      "start": 30.293564,
-      "end": 30.744692,
-      "midi": 48,
-      "name": "C3",
-      "display": "C3",
-      "velocity": 96,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0065",
-      "voiceId": "v1",
-      "chordId": "c020",
-      "start": 30.293564,
-      "end": 30.744692,
-      "midi": 55,
-      "name": "G3",
-      "display": "G3",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0066",
-      "voiceId": "v2",
-      "chordId": "c020",
-      "start": 30.293564,
-      "end": 30.744692,
-      "midi": 64,
-      "name": "E4",
-      "display": "E4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0067",
-      "voiceId": "v3",
-      "chordId": "c020",
-      "start": 30.293564,
-      "end": 30.744692,
-      "midi": 71,
-      "name": "B4",
-      "display": "B4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0068",
-      "voiceId": "v4",
-      "chordId": "c020",
-      "start": 30.293564,
-      "end": 30.744692,
-      "midi": 74,
-      "name": "D5",
-      "display": "D5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0069",
-      "voiceId": "bass",
-      "chordId": "c021",
       "start": 30.744692,
       "end": 32.549203,
       "midi": 44,
@@ -7033,9 +6549,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0070",
+      "id": "n0060",
       "voiceId": "v1",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 30.744692,
       "end": 34.353714,
       "midi": 56,
@@ -7047,9 +6563,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0071",
+      "id": "n0061",
       "voiceId": "v2",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 30.744692,
       "end": 34.353714,
       "midi": 63,
@@ -7061,9 +6577,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0072",
+      "id": "n0062",
       "voiceId": "v3",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 30.744692,
       "end": 34.353714,
       "midi": 68,
@@ -7075,9 +6591,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0073",
+      "id": "n0063",
       "voiceId": "v4",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 30.744692,
       "end": 34.353714,
       "midi": 71,
@@ -7089,9 +6605,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0074",
+      "id": "n0064",
       "voiceId": "bass",
-      "chordId": "c022",
+      "chordId": "c020",
       "start": 32.549203,
       "end": 34.353714,
       "midi": 44,
@@ -7103,9 +6619,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0075",
+      "id": "n0065",
       "voiceId": "bass",
-      "chordId": "c023",
+      "chordId": "c021",
       "start": 34.353714,
       "end": 36.158226,
       "midi": 42,
@@ -7117,23 +6633,37 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0076",
+      "id": "n0066",
       "voiceId": "v1",
-      "chordId": "c023",
+      "chordId": "c021",
       "start": 34.353714,
       "end": 37.962737,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
       "articulation": "sustain"
     },
     {
-      "id": "n0077",
+      "id": "n0067",
       "voiceId": "v2",
-      "chordId": "c023",
+      "chordId": "c021",
+      "start": 34.353714,
+      "end": 37.962737,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0068",
+      "voiceId": "v3",
+      "chordId": "c021",
       "start": 34.353714,
       "end": 37.962737,
       "midi": 66,
@@ -7145,9 +6675,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0078",
-      "voiceId": "v3",
-      "chordId": "c023",
+      "id": "n0069",
+      "voiceId": "v4",
+      "chordId": "c021",
       "start": 34.353714,
       "end": 37.962737,
       "midi": 70,
@@ -7159,23 +6689,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0079",
-      "voiceId": "v4",
-      "chordId": "c023",
-      "start": 34.353714,
-      "end": 37.962737,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0080",
+      "id": "n0070",
       "voiceId": "bass",
-      "chordId": "c024",
+      "chordId": "c022",
       "start": 36.158226,
       "end": 37.962737,
       "midi": 42,
@@ -7187,9 +6703,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0081",
+      "id": "n0071",
       "voiceId": "bass",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 37.962737,
       "end": 39.767248,
       "midi": 40,
@@ -7201,9 +6717,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0082",
+      "id": "n0072",
       "voiceId": "v1",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 37.962737,
       "end": 41.571759,
       "midi": 56,
@@ -7215,9 +6731,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0083",
+      "id": "n0073",
       "voiceId": "v2",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 37.962737,
       "end": 39.767248,
       "midi": 64,
@@ -7229,9 +6745,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0084",
+      "id": "n0074",
       "voiceId": "v3",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 37.962737,
       "end": 41.571759,
       "midi": 68,
@@ -7243,9 +6759,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0085",
+      "id": "n0075",
       "voiceId": "v4",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 37.962737,
       "end": 41.571759,
       "midi": 71,
@@ -7257,9 +6773,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0086",
+      "id": "n0076",
       "voiceId": "bass",
-      "chordId": "c026",
+      "chordId": "c024",
       "start": 39.767248,
       "end": 41.571759,
       "midi": 44,
@@ -7271,9 +6787,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0087",
+      "id": "n0077",
       "voiceId": "v2",
-      "chordId": "c026",
+      "chordId": "c024",
       "start": 39.767248,
       "end": 41.571759,
       "midi": 63,
@@ -7285,9 +6801,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0088",
+      "id": "n0078",
       "voiceId": "bass",
-      "chordId": "c027",
+      "chordId": "c025",
       "start": 41.571759,
       "end": 43.376271,
       "midi": 42,
@@ -7299,23 +6815,37 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0089",
+      "id": "n0079",
       "voiceId": "v1",
-      "chordId": "c027",
+      "chordId": "c025",
       "start": 41.571759,
       "end": 45.180782,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
       "articulation": "sustain"
     },
     {
-      "id": "n0090",
+      "id": "n0080",
       "voiceId": "v2",
-      "chordId": "c027",
+      "chordId": "c025",
+      "start": 41.571759,
+      "end": 45.180782,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0081",
+      "voiceId": "v3",
+      "chordId": "c025",
       "start": 41.571759,
       "end": 45.180782,
       "midi": 66,
@@ -7327,9 +6857,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0091",
-      "voiceId": "v3",
-      "chordId": "c027",
+      "id": "n0082",
+      "voiceId": "v4",
+      "chordId": "c025",
       "start": 41.571759,
       "end": 45.180782,
       "midi": 70,
@@ -7341,23 +6871,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0092",
-      "voiceId": "v4",
-      "chordId": "c027",
-      "start": 41.571759,
-      "end": 45.180782,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0093",
+      "id": "n0083",
       "voiceId": "bass",
-      "chordId": "c028",
+      "chordId": "c026",
       "start": 43.376271,
       "end": 45.180782,
       "midi": 42,
@@ -7369,9 +6885,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0094",
+      "id": "n0084",
       "voiceId": "bass",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 45.180782,
       "end": 46.985293,
       "midi": 40,
@@ -7383,9 +6899,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0095",
+      "id": "n0085",
       "voiceId": "v1",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 45.180782,
       "end": 50.594316,
       "midi": 56,
@@ -7397,9 +6913,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0096",
+      "id": "n0086",
       "voiceId": "v2",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 45.180782,
       "end": 48.789805,
       "midi": 64,
@@ -7411,9 +6927,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0097",
+      "id": "n0087",
       "voiceId": "v3",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 45.180782,
       "end": 50.594316,
       "midi": 68,
@@ -7425,9 +6941,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0098",
+      "id": "n0088",
       "voiceId": "v4",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 45.180782,
       "end": 50.594316,
       "midi": 71,
@@ -7439,9 +6955,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0099",
+      "id": "n0089",
       "voiceId": "bass",
-      "chordId": "c030",
+      "chordId": "c028",
       "start": 46.985293,
       "end": 48.789805,
       "midi": 40,
@@ -7453,9 +6969,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0100",
+      "id": "n0090",
       "voiceId": "bass",
-      "chordId": "c031",
+      "chordId": "c029",
       "start": 48.789805,
       "end": 50.594316,
       "midi": 44,
@@ -7467,9 +6983,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0101",
+      "id": "n0091",
       "voiceId": "v2",
-      "chordId": "c031",
+      "chordId": "c029",
       "start": 48.789805,
       "end": 50.594316,
       "midi": 63,
@@ -7481,9 +6997,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0102",
+      "id": "n0092",
       "voiceId": "bass",
-      "chordId": "c032",
+      "chordId": "c030",
       "start": 50.594316,
       "end": 52.398827,
       "midi": 42,
@@ -7495,23 +7011,37 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0103",
+      "id": "n0093",
       "voiceId": "v1",
-      "chordId": "c032",
+      "chordId": "c030",
       "start": 50.594316,
       "end": 52.398827,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
       "articulation": "sustain"
     },
     {
-      "id": "n0104",
+      "id": "n0094",
       "voiceId": "v2",
-      "chordId": "c032",
+      "chordId": "c030",
+      "start": 50.594316,
+      "end": 52.398827,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0095",
+      "voiceId": "v3",
+      "chordId": "c030",
       "start": 50.594316,
       "end": 52.398827,
       "midi": 66,
@@ -7523,9 +7053,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0105",
-      "voiceId": "v3",
-      "chordId": "c032",
+      "id": "n0096",
+      "voiceId": "v4",
+      "chordId": "c030",
       "start": 50.594316,
       "end": 52.398827,
       "midi": 70,
@@ -7537,23 +7067,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0106",
-      "voiceId": "v4",
-      "chordId": "c032",
-      "start": 50.594316,
-      "end": 52.398827,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0107",
+      "id": "n0097",
       "voiceId": "bass",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 52.398827,
       "end": 54.203338,
       "midi": 40,
@@ -7565,9 +7081,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0108",
+      "id": "n0098",
       "voiceId": "v1",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 52.398827,
       "end": 56.00785,
       "midi": 56,
@@ -7579,9 +7095,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0109",
+      "id": "n0099",
       "voiceId": "v2",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 52.398827,
       "end": 54.203338,
       "midi": 64,
@@ -7593,9 +7109,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0110",
+      "id": "n0100",
       "voiceId": "v3",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 52.398827,
       "end": 56.00785,
       "midi": 68,
@@ -7607,9 +7123,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0111",
+      "id": "n0101",
       "voiceId": "v4",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 52.398827,
       "end": 56.00785,
       "midi": 71,
@@ -7621,9 +7137,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0112",
+      "id": "n0102",
       "voiceId": "bass",
-      "chordId": "c034",
+      "chordId": "c032",
       "start": 54.203338,
       "end": 56.00785,
       "midi": 44,
@@ -7635,9 +7151,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0113",
+      "id": "n0103",
       "voiceId": "v2",
-      "chordId": "c034",
+      "chordId": "c032",
       "start": 54.203338,
       "end": 56.00785,
       "midi": 63,
@@ -7649,9 +7165,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0114",
+      "id": "n0104",
       "voiceId": "bass",
-      "chordId": "c035",
+      "chordId": "c033",
       "start": 56.00785,
       "end": 57.812361,
       "midi": 42,
@@ -7663,23 +7179,37 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0115",
+      "id": "n0105",
       "voiceId": "v1",
-      "chordId": "c035",
+      "chordId": "c033",
       "start": 56.00785,
       "end": 59.616872,
-      "midi": 54,
-      "name": "F#3",
-      "display": "F♯3",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
       "articulation": "sustain"
     },
     {
-      "id": "n0116",
+      "id": "n0106",
       "voiceId": "v2",
-      "chordId": "c035",
+      "chordId": "c033",
+      "start": 56.00785,
+      "end": 59.616872,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0107",
+      "voiceId": "v3",
+      "chordId": "c033",
       "start": 56.00785,
       "end": 59.616872,
       "midi": 66,
@@ -7691,9 +7221,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0117",
-      "voiceId": "v3",
-      "chordId": "c035",
+      "id": "n0108",
+      "voiceId": "v4",
+      "chordId": "c033",
       "start": 56.00785,
       "end": 59.616872,
       "midi": 70,
@@ -7705,23 +7235,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0118",
-      "voiceId": "v4",
-      "chordId": "c035",
-      "start": 56.00785,
-      "end": 59.616872,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0119",
+      "id": "n0109",
       "voiceId": "bass",
-      "chordId": "c036",
+      "chordId": "c034",
       "start": 57.812361,
       "end": 59.616872,
       "midi": 42,
@@ -7733,9 +7249,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0120",
+      "id": "n0110",
       "voiceId": "bass",
-      "chordId": "c037",
+      "chordId": "c035",
       "start": 59.616872,
       "end": 61.421383,
       "midi": 40,
@@ -7747,9 +7263,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0121",
+      "id": "n0111",
       "voiceId": "v1",
-      "chordId": "c037",
+      "chordId": "c035",
       "start": 59.616872,
       "end": 66.767007,
       "midi": 56,
@@ -7761,25 +7277,39 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0122",
+      "id": "n0112",
       "voiceId": "v2",
-      "chordId": "c037",
+      "chordId": "c035",
       "start": 59.616872,
-      "end": 61.421383,
-      "midi": 64,
-      "name": "E4",
-      "display": "E4",
+      "end": 62.774767,
+      "midi": 63,
+      "name": "D#4",
+      "display": "D♯4",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
       "articulation": "sustain"
     },
     {
-      "id": "n0123",
+      "id": "n0113",
       "voiceId": "v3",
-      "chordId": "c037",
+      "chordId": "c035",
       "start": 59.616872,
-      "end": 61.421383,
+      "end": 66.767007,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0114",
+      "voiceId": "v4",
+      "chordId": "c035",
+      "start": 59.616872,
+      "end": 66.767007,
       "midi": 71,
       "name": "B4",
       "display": "B4",
@@ -7789,23 +7319,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0124",
-      "voiceId": "v4",
-      "chordId": "c037",
-      "start": 59.616872,
-      "end": 61.421383,
-      "midi": 75,
-      "name": "D#5",
-      "display": "D♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0125",
+      "id": "n0115",
       "voiceId": "bass",
-      "chordId": "c038",
+      "chordId": "c036",
       "start": 61.421383,
       "end": 62.774767,
       "midi": 44,
@@ -7817,51 +7333,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0126",
-      "voiceId": "v2",
-      "chordId": "c038",
-      "start": 61.421383,
-      "end": 62.774767,
-      "midi": 63,
-      "name": "D#4",
-      "display": "D♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0127",
-      "voiceId": "v3",
-      "chordId": "c038",
-      "start": 61.421383,
-      "end": 62.774767,
-      "midi": 68,
-      "name": "G#4",
-      "display": "G♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0128",
-      "voiceId": "v4",
-      "chordId": "c038",
-      "start": 61.421383,
-      "end": 62.774767,
-      "midi": 71,
-      "name": "B4",
-      "display": "B4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0129",
+      "id": "n0116",
       "voiceId": "bass",
-      "chordId": "c039",
+      "chordId": "c037",
       "start": 62.774767,
       "end": 63.225895,
       "midi": 37,
@@ -7873,9 +7347,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0130",
+      "id": "n0117",
       "voiceId": "v2",
-      "chordId": "c039",
+      "chordId": "c037",
       "start": 62.774767,
       "end": 63.225895,
       "midi": 65,
@@ -7887,37 +7361,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0131",
-      "voiceId": "v3",
-      "chordId": "c039",
-      "start": 62.774767,
-      "end": 66.767007,
-      "midi": 71,
-      "name": "B4",
-      "display": "B4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0132",
-      "voiceId": "v4",
-      "chordId": "c039",
-      "start": 62.774767,
-      "end": 63.225895,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0133",
+      "id": "n0118",
       "voiceId": "bass",
-      "chordId": "c040",
+      "chordId": "c038",
       "start": 63.225895,
       "end": 65.030406,
       "midi": 32,
@@ -7929,9 +7375,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0134",
+      "id": "n0119",
       "voiceId": "v2",
-      "chordId": "c040",
+      "chordId": "c038",
       "start": 63.225895,
       "end": 66.767007,
       "midi": 66,
@@ -7943,23 +7389,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0135",
-      "voiceId": "v4",
-      "chordId": "c040",
-      "start": 63.225895,
-      "end": 66.767007,
-      "midi": 75,
-      "name": "D#5",
-      "display": "D♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0136",
+      "id": "n0120",
       "voiceId": "bass",
-      "chordId": "c041",
+      "chordId": "c039",
       "start": 65.030406,
       "end": 66.767007,
       "midi": 32,
@@ -7989,9 +7421,9 @@
     },
     {
       "revision": 2,
-      "date": "2026-12-04T06:05:22+00:00",
+      "date": "2026-12-04T06:14:30+00:00",
       "author": "lbe.crosscheck",
-      "change": "39 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data"
+      "change": "39 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (28.94-30.74 s: no chord); owner decisions applied"
     }
   ]
 }

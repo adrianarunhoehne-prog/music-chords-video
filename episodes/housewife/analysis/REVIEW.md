@@ -67,7 +67,21 @@ is approved. The owner has not reviewed it yet.
 - Key set to **B major** (medium): from the app's key, Essentia's A♭ minor (relative) and the diatonic chords.
 - Extensions are not added where the app shows triads: the frequent D♯ over E is most likely the vocal.
 
+## Owner decision (2026-12-04)
+- The owner wrote **"Die app ist richtig"** in answer to the conflict table.
+  - The app's chord is used at all 17 spans where the audio was weaker (medium or low) or disagreed
+    (conflict). These spans are now `detected_chord` / `approved`.
+  - Their measured agreement level is unchanged: low or conflict stays in the confidence basis, so the
+    record still shows what the audio said.
+- Bar 17 (2:50.8, the stop) has no app data yet. Most of the bar is near silence (median level 25 dB below
+  the excerpt), so it is a gap with no chord instead of the noise-level automatic detections.
+- music.json now holds 39 chords: 22 verified (app and audio agree) and 17 approved by the owner's decision.
+- Reconstruction audio built (`lbe audio`). Audio QA: WARNING overall.
+  - clicks: 1 at 30.756 s. This is the re-entry after the silent bar. The waveform rises over about
+    10 ms with no sample discontinuity, so it is an attack, not a digital click. Confirm by listening.
+  - loopSeam: the seam level change is −2.7 dB; the interior range starts at −0.5 dB.
+  - All other checks PASS.
+
 ## What is needed before approval
-1. Screenshot of app bar 96.
-2. The owner decides the 6 conflicts, preferably by listening to the reconstruction against the original.
-3. Explicit approval of the whole analysis (phase 5).
+1. Optional: screenshot of app bar 96. If the app shows a chord there, bar 17 gets it.
+2. The owner listens to the reconstruction and gives explicit approval of the analysis (phase 5).

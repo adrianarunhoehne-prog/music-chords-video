@@ -381,7 +381,20 @@ def cmd_crosscheck(a) -> None:
     write_json(ep / "analysis" / "crosscheck_result.json",
                [{k: v for k, v in sp.items() if k != "evidence"} | {"evidence": {k: v for k, v in sp["evidence"].items()}}
                 for sp in spans])
-    merged = xc_mod.merge_external(music, spans, xc, date=_now())
+    covered_t = [(sp["start"], sp["end"]) for sp in spans]
+    quiet = [q for q in xc_mod.quiet_spans(feat, bpm=tempo["bpm"], offset=tempo.get("offsetSec", 0.0), dur=dur)
+             if not any(a < q[1] and b > q[0] for a, b in covered_t)]
+    if quiet:
+        lines_q = ", ".join(f"{a:.2f}–{b:.2f} s" for a, b in quiet)
+        with open(ep / "analysis" / "CROSSCHECK.md", "a") as fh:
+            fh.write(f"Near-silent bars without reference (no chord, automatic detections dropped): {lines_q}.\n")
+    decisions = xc.get("ownerDecisions", [])
+    if decisions:
+        with open(ep / "analysis" / "CROSSCHECK.md", "a") as fh:
+            for d in decisions:
+                fh.write(f"\nOwner decision {d['date']}: \"{d['quote']}\" – {d['effect']} "
+                         f"(applies to levels: {', '.join(d['appliesTo'])}).\n")
+    merged = xc_mod.merge_external(music, spans, xc, date=_now(), quiet=quiet)
     errs = validate_music(merged)
     if errs:
         sys.exit("cross-checked music.json is invalid:\n  " + "\n  ".join(errs[:10]))
