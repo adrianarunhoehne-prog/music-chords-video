@@ -1,0 +1,3857 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "test-backdoor-loop",
+  "revision": 1,
+  "title": "Internal engine test: backdoor loop in C major",
+  "kind": "test",
+  "source": {
+    "type": "synthetic",
+    "description": "Self-authored test progression with known chords (no song). Covers 7th/9th chords, sus4 resolution, a slash chord, borrowed chords and a backdoor cadence."
+  },
+  "timebase": {
+    "sampleRate": 48000,
+    "durationSec": 66.666667,
+    "loop": true
+  },
+  "tempo": {
+    "bpm": 72.0,
+    "beatsPerBar": 4,
+    "beatUnit": 4,
+    "offsetSec": 0.0,
+    "source": "authored"
+  },
+  "key": {
+    "tonic": "C",
+    "mode": "major",
+    "source": "authored"
+  },
+  "voices": [
+    {
+      "id": "bass",
+      "role": "bass",
+      "label": "Bass",
+      "colorIndex": 0
+    },
+    {
+      "id": "v1",
+      "role": "harmony",
+      "label": "Voice 1",
+      "colorIndex": 1
+    },
+    {
+      "id": "v2",
+      "role": "harmony",
+      "label": "Voice 2",
+      "colorIndex": 2
+    },
+    {
+      "id": "v3",
+      "role": "harmony",
+      "label": "Voice 3",
+      "colorIndex": 3
+    },
+    {
+      "id": "v4",
+      "role": "harmony",
+      "label": "Voice 4",
+      "colorIndex": 4
+    }
+  ],
+  "chords": [
+    {
+      "id": "c001",
+      "start": 0.0,
+      "end": 3.333333,
+      "startBeat": 0.0,
+      "endBeat": 4.0,
+      "bar": 1,
+      "beatInBar": 1.0,
+      "symbol": "Cmaj7",
+      "display": "Cmaj7",
+      "root": "C",
+      "bass": "C",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "B"
+        }
+      ],
+      "function": {
+        "roman": "Imaj7",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 36,
+          "name": "C2",
+          "display": "C2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Cmaj7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c002",
+      "start": 3.333333,
+      "end": 6.666667,
+      "startBeat": 4.0,
+      "endBeat": 8.0,
+      "bar": 2,
+      "beatInBar": 1.0,
+      "symbol": "Am7",
+      "display": "Am7",
+      "root": "A",
+      "bass": "A",
+      "quality": "min7",
+      "qualityName": "minor seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        9,
+        0,
+        4,
+        7
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "A"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "C"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "E"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "G"
+        }
+      ],
+      "function": {
+        "roman": "vi7",
+        "function": "submediant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 33,
+          "name": "A1",
+          "display": "A1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Am7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c003",
+      "start": 6.666667,
+      "end": 10.0,
+      "startBeat": 8.0,
+      "endBeat": 12.0,
+      "bar": 3,
+      "beatInBar": 1.0,
+      "symbol": "Dm9",
+      "display": "Dm9",
+      "root": "D",
+      "bass": "D",
+      "quality": "min9",
+      "qualityName": "minor ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        2,
+        5,
+        9,
+        0,
+        4
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "D"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "F"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "A"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "C"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "E"
+        }
+      ],
+      "function": {
+        "roman": "ii9",
+        "function": "supertonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 38,
+          "name": "D2",
+          "display": "D2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Dm9"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c004",
+      "start": 10.0,
+      "end": 11.666667,
+      "startBeat": 12.0,
+      "endBeat": 14.0,
+      "bar": 4,
+      "beatInBar": 1.0,
+      "symbol": "G7sus4",
+      "display": "G7sus4",
+      "root": "G",
+      "bass": "G",
+      "quality": "dom7sus4",
+      "qualityName": "dominant seventh sus4",
+      "inversion": 0,
+      "pitchClasses": [
+        7,
+        0,
+        2,
+        5
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G"
+        },
+        {
+          "interval": "4",
+          "role": "sus4",
+          "name": "C"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "F"
+        }
+      ],
+      "function": {
+        "roman": "V7sus4",
+        "function": "dominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 43,
+          "name": "G2",
+          "display": "G2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "sus4",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 77,
+          "name": "F5",
+          "display": "F5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "G7sus4"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c005",
+      "start": 11.666667,
+      "end": 13.333333,
+      "startBeat": 14.0,
+      "endBeat": 16.0,
+      "bar": 4,
+      "beatInBar": 3.0,
+      "symbol": "G7",
+      "display": "G7",
+      "root": "G",
+      "bass": "G",
+      "quality": "dom7",
+      "qualityName": "dominant seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        7,
+        11,
+        2,
+        5
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "B"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "F"
+        }
+      ],
+      "function": {
+        "roman": "V7",
+        "function": "dominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 43,
+          "name": "G2",
+          "display": "G2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 77,
+          "name": "F5",
+          "display": "F5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "G7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c006",
+      "start": 13.333333,
+      "end": 16.666667,
+      "startBeat": 16.0,
+      "endBeat": 20.0,
+      "bar": 5,
+      "beatInBar": 1.0,
+      "symbol": "C/E",
+      "display": "C/E",
+      "root": "C",
+      "bass": "E",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 1,
+      "pitchClasses": [
+        0,
+        4,
+        7
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G"
+        }
+      ],
+      "function": {
+        "roman": "I",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "first inversion"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 40,
+          "name": "E2",
+          "display": "E2",
+          "octave": 2,
+          "role": "third",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "C/E"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c007",
+      "start": 16.666667,
+      "end": 20.0,
+      "startBeat": 20.0,
+      "endBeat": 24.0,
+      "bar": 6,
+      "beatInBar": 1.0,
+      "symbol": "Fmaj7",
+      "display": "Fmaj7",
+      "root": "F",
+      "bass": "F",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        5,
+        9,
+        0,
+        4
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "E"
+        }
+      ],
+      "function": {
+        "roman": "IVmaj7",
+        "function": "subdominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 41,
+          "name": "F2",
+          "display": "F2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Fmaj7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c008",
+      "start": 20.0,
+      "end": 23.333333,
+      "startBeat": 24.0,
+      "endBeat": 28.0,
+      "bar": 7,
+      "beatInBar": 1.0,
+      "symbol": "Fm6",
+      "display": "Fm6",
+      "root": "F",
+      "bass": "F",
+      "quality": "min6",
+      "qualityName": "minor sixth",
+      "inversion": 0,
+      "pitchClasses": [
+        5,
+        8,
+        0,
+        2
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "Ab"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C"
+        },
+        {
+          "interval": "6",
+          "role": "sixth",
+          "name": "D"
+        }
+      ],
+      "function": {
+        "roman": "iv6",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C minor",
+        "secondaryDominant": null,
+        "status": "borrowed from C minor",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 41,
+          "name": "F2",
+          "display": "F2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "Ab4",
+          "display": "A♭4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 74,
+          "name": "D5",
+          "display": "D5",
+          "octave": 5,
+          "role": "sixth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Fm6"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c009",
+      "start": 23.333333,
+      "end": 26.666667,
+      "startBeat": 28.0,
+      "endBeat": 32.0,
+      "bar": 8,
+      "beatInBar": 1.0,
+      "symbol": "Bb9",
+      "display": "B♭9",
+      "root": "Bb",
+      "bass": "Bb",
+      "quality": "dom9",
+      "qualityName": "dominant ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        10,
+        2,
+        5,
+        8,
+        0
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "Bb"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "Ab"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "C"
+        }
+      ],
+      "function": {
+        "roman": "bVII9",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C minor",
+        "secondaryDominant": null,
+        "status": "borrowed from C minor",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 34,
+          "name": "Bb1",
+          "display": "B♭1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "Ab4",
+          "display": "A♭4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 74,
+          "name": "D5",
+          "display": "D5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Bb9"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c010",
+      "start": 26.666667,
+      "end": 30.0,
+      "startBeat": 32.0,
+      "endBeat": 36.0,
+      "bar": 9,
+      "beatInBar": 1.0,
+      "symbol": "Cmaj7",
+      "display": "Cmaj7",
+      "root": "C",
+      "bass": "C",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "B"
+        }
+      ],
+      "function": {
+        "roman": "Imaj7",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 36,
+          "name": "C2",
+          "display": "C2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Cmaj7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c011",
+      "start": 30.0,
+      "end": 33.333333,
+      "startBeat": 36.0,
+      "endBeat": 40.0,
+      "bar": 10,
+      "beatInBar": 1.0,
+      "symbol": "Am7",
+      "display": "Am7",
+      "root": "A",
+      "bass": "A",
+      "quality": "min7",
+      "qualityName": "minor seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        9,
+        0,
+        4,
+        7
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "A"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "C"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "E"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "G"
+        }
+      ],
+      "function": {
+        "roman": "vi7",
+        "function": "submediant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 33,
+          "name": "A1",
+          "display": "A1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Am7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c012",
+      "start": 33.333333,
+      "end": 36.666667,
+      "startBeat": 40.0,
+      "endBeat": 44.0,
+      "bar": 11,
+      "beatInBar": 1.0,
+      "symbol": "Dm9",
+      "display": "Dm9",
+      "root": "D",
+      "bass": "D",
+      "quality": "min9",
+      "qualityName": "minor ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        2,
+        5,
+        9,
+        0,
+        4
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "D"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "F"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "A"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "C"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "E"
+        }
+      ],
+      "function": {
+        "roman": "ii9",
+        "function": "supertonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 38,
+          "name": "D2",
+          "display": "D2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Dm9"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c013",
+      "start": 36.666667,
+      "end": 38.333333,
+      "startBeat": 44.0,
+      "endBeat": 46.0,
+      "bar": 12,
+      "beatInBar": 1.0,
+      "symbol": "G7sus4",
+      "display": "G7sus4",
+      "root": "G",
+      "bass": "G",
+      "quality": "dom7sus4",
+      "qualityName": "dominant seventh sus4",
+      "inversion": 0,
+      "pitchClasses": [
+        7,
+        0,
+        2,
+        5
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G"
+        },
+        {
+          "interval": "4",
+          "role": "sus4",
+          "name": "C"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "F"
+        }
+      ],
+      "function": {
+        "roman": "V7sus4",
+        "function": "dominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 43,
+          "name": "G2",
+          "display": "G2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "sus4",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 77,
+          "name": "F5",
+          "display": "F5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "G7sus4"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c014",
+      "start": 38.333333,
+      "end": 40.0,
+      "startBeat": 46.0,
+      "endBeat": 48.0,
+      "bar": 12,
+      "beatInBar": 3.0,
+      "symbol": "G7",
+      "display": "G7",
+      "root": "G",
+      "bass": "G",
+      "quality": "dom7",
+      "qualityName": "dominant seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        7,
+        11,
+        2,
+        5
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "B"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "F"
+        }
+      ],
+      "function": {
+        "roman": "V7",
+        "function": "dominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 43,
+          "name": "G2",
+          "display": "G2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 77,
+          "name": "F5",
+          "display": "F5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "G7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c015",
+      "start": 40.0,
+      "end": 43.333333,
+      "startBeat": 48.0,
+      "endBeat": 52.0,
+      "bar": 13,
+      "beatInBar": 1.0,
+      "symbol": "C/E",
+      "display": "C/E",
+      "root": "C",
+      "bass": "E",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 1,
+      "pitchClasses": [
+        0,
+        4,
+        7
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G"
+        }
+      ],
+      "function": {
+        "roman": "I",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "first inversion"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 40,
+          "name": "E2",
+          "display": "E2",
+          "octave": 2,
+          "role": "third",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "C/E"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c016",
+      "start": 43.333333,
+      "end": 46.666667,
+      "startBeat": 52.0,
+      "endBeat": 56.0,
+      "bar": 14,
+      "beatInBar": 1.0,
+      "symbol": "Fmaj7",
+      "display": "Fmaj7",
+      "root": "F",
+      "bass": "F",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        5,
+        9,
+        0,
+        4
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "E"
+        }
+      ],
+      "function": {
+        "roman": "IVmaj7",
+        "function": "subdominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 41,
+          "name": "F2",
+          "display": "F2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Fmaj7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c017",
+      "start": 46.666667,
+      "end": 50.0,
+      "startBeat": 56.0,
+      "endBeat": 60.0,
+      "bar": 15,
+      "beatInBar": 1.0,
+      "symbol": "Fm6",
+      "display": "Fm6",
+      "root": "F",
+      "bass": "F",
+      "quality": "min6",
+      "qualityName": "minor sixth",
+      "inversion": 0,
+      "pitchClasses": [
+        5,
+        8,
+        0,
+        2
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "Ab"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C"
+        },
+        {
+          "interval": "6",
+          "role": "sixth",
+          "name": "D"
+        }
+      ],
+      "function": {
+        "roman": "iv6",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C minor",
+        "secondaryDominant": null,
+        "status": "borrowed from C minor",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 41,
+          "name": "F2",
+          "display": "F2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "Ab4",
+          "display": "A♭4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 74,
+          "name": "D5",
+          "display": "D5",
+          "octave": 5,
+          "role": "sixth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Fm6"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c018",
+      "start": 50.0,
+      "end": 53.333333,
+      "startBeat": 60.0,
+      "endBeat": 64.0,
+      "bar": 16,
+      "beatInBar": 1.0,
+      "symbol": "Bb9",
+      "display": "B♭9",
+      "root": "Bb",
+      "bass": "Bb",
+      "quality": "dom9",
+      "qualityName": "dominant ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        10,
+        2,
+        5,
+        8,
+        0
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "Bb"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "Ab"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "C"
+        }
+      ],
+      "function": {
+        "roman": "bVII9",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C minor",
+        "secondaryDominant": null,
+        "status": "borrowed from C minor",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 34,
+          "name": "Bb1",
+          "display": "B♭1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "Ab4",
+          "display": "A♭4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 74,
+          "name": "D5",
+          "display": "D5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Bb9"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c019",
+      "start": 53.333333,
+      "end": 56.666667,
+      "startBeat": 64.0,
+      "endBeat": 68.0,
+      "bar": 17,
+      "beatInBar": 1.0,
+      "symbol": "C/E",
+      "display": "C/E",
+      "root": "C",
+      "bass": "E",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 1,
+      "pitchClasses": [
+        0,
+        4,
+        7
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G"
+        }
+      ],
+      "function": {
+        "roman": "I",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "first inversion"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 40,
+          "name": "E2",
+          "display": "E2",
+          "octave": 2,
+          "role": "third",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 6
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "C/E"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c020",
+      "start": 56.666667,
+      "end": 60.0,
+      "startBeat": 68.0,
+      "endBeat": 72.0,
+      "bar": 18,
+      "beatInBar": 1.0,
+      "symbol": "Fmaj7",
+      "display": "Fmaj7",
+      "root": "F",
+      "bass": "F",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        5,
+        9,
+        0,
+        4
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "E"
+        }
+      ],
+      "function": {
+        "roman": "IVmaj7",
+        "function": "subdominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 41,
+          "name": "F2",
+          "display": "F2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Fmaj7"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c021",
+      "start": 60.0,
+      "end": 63.333333,
+      "startBeat": 72.0,
+      "endBeat": 76.0,
+      "bar": 19,
+      "beatInBar": 1.0,
+      "symbol": "Fm6",
+      "display": "Fm6",
+      "root": "F",
+      "bass": "F",
+      "quality": "min6",
+      "qualityName": "minor sixth",
+      "inversion": 0,
+      "pitchClasses": [
+        5,
+        8,
+        0,
+        2
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "Ab"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C"
+        },
+        {
+          "interval": "6",
+          "role": "sixth",
+          "name": "D"
+        }
+      ],
+      "function": {
+        "roman": "iv6",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C minor",
+        "secondaryDominant": null,
+        "status": "borrowed from C minor",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 41,
+          "name": "F2",
+          "display": "F2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "Ab4",
+          "display": "A♭4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 74,
+          "name": "D5",
+          "display": "D5",
+          "octave": 5,
+          "role": "sixth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Fm6"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c022",
+      "start": 63.333333,
+      "end": 66.666667,
+      "startBeat": 76.0,
+      "endBeat": 80.0,
+      "bar": 20,
+      "beatInBar": 1.0,
+      "symbol": "Bb9",
+      "display": "B♭9",
+      "root": "Bb",
+      "bass": "Bb",
+      "quality": "dom9",
+      "qualityName": "dominant ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        10,
+        2,
+        5,
+        8,
+        0
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "Bb"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "Ab"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "C"
+        }
+      ],
+      "function": {
+        "roman": "bVII9",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C minor",
+        "secondaryDominant": null,
+        "status": "borrowed from C minor",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 34,
+          "name": "Bb1",
+          "display": "B♭1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 60,
+          "name": "C4",
+          "display": "C4",
+          "octave": 4,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "Ab4",
+          "display": "A♭4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 74,
+          "name": "D5",
+          "display": "D5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "authored_test_data",
+      "classification": "authored_test_data",
+      "sources": [
+        {
+          "method": "authored",
+          "symbol": "Bb9"
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "ground_truth",
+        "basis": "authored data: the chords are known by construction",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "not_applicable",
+        "notes": "synthetic test data"
+      },
+      "notes": ""
+    }
+  ],
+  "noteEvents": [
+    {
+      "id": "n0001",
+      "voiceId": "bass",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 3.333333,
+      "midi": 36,
+      "name": "C2",
+      "display": "C2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0002",
+      "voiceId": "v1",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 6.666667,
+      "midi": 55,
+      "name": "G3",
+      "display": "G3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0003",
+      "voiceId": "v2",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 11.666667,
+      "midi": 60,
+      "name": "C4",
+      "display": "C4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": true,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0004",
+      "voiceId": "v3",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 3.333333,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0005",
+      "voiceId": "v4",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 10.0,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0006",
+      "voiceId": "bass",
+      "chordId": "c002",
+      "start": 3.333333,
+      "end": 6.666667,
+      "midi": 33,
+      "name": "A1",
+      "display": "A1",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0007",
+      "voiceId": "v3",
+      "chordId": "c002",
+      "start": 3.333333,
+      "end": 10.0,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0008",
+      "voiceId": "bass",
+      "chordId": "c003",
+      "start": 6.666667,
+      "end": 10.0,
+      "midi": 38,
+      "name": "D2",
+      "display": "D2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0009",
+      "voiceId": "v1",
+      "chordId": "c003",
+      "start": 6.666667,
+      "end": 10.0,
+      "midi": 53,
+      "name": "F3",
+      "display": "F3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0010",
+      "voiceId": "bass",
+      "chordId": "c004",
+      "start": 10.0,
+      "end": 11.666667,
+      "midi": 43,
+      "name": "G2",
+      "display": "G2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0011",
+      "voiceId": "v1",
+      "chordId": "c004",
+      "start": 10.0,
+      "end": 16.666667,
+      "midi": 55,
+      "name": "G3",
+      "display": "G3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0012",
+      "voiceId": "v3",
+      "chordId": "c004",
+      "start": 10.0,
+      "end": 16.666667,
+      "midi": 67,
+      "name": "G4",
+      "display": "G4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0013",
+      "voiceId": "v4",
+      "chordId": "c004",
+      "start": 10.0,
+      "end": 13.333333,
+      "midi": 77,
+      "name": "F5",
+      "display": "F5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0014",
+      "voiceId": "bass",
+      "chordId": "c005",
+      "start": 11.666667,
+      "end": 13.333333,
+      "midi": 43,
+      "name": "G2",
+      "display": "G2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0015",
+      "voiceId": "v2",
+      "chordId": "c005",
+      "start": 11.666667,
+      "end": 13.333333,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0016",
+      "voiceId": "bass",
+      "chordId": "c006",
+      "start": 13.333333,
+      "end": 16.666667,
+      "midi": 40,
+      "name": "E2",
+      "display": "E2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0017",
+      "voiceId": "v2",
+      "chordId": "c006",
+      "start": 13.333333,
+      "end": 38.333333,
+      "midi": 60,
+      "name": "C4",
+      "display": "C4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0018",
+      "voiceId": "v4",
+      "chordId": "c006",
+      "start": 13.333333,
+      "end": 20.0,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0019",
+      "voiceId": "bass",
+      "chordId": "c007",
+      "start": 16.666667,
+      "end": 20.0,
+      "midi": 41,
+      "name": "F2",
+      "display": "F2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0020",
+      "voiceId": "v1",
+      "chordId": "c007",
+      "start": 16.666667,
+      "end": 26.666667,
+      "midi": 53,
+      "name": "F3",
+      "display": "F3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0021",
+      "voiceId": "v3",
+      "chordId": "c007",
+      "start": 16.666667,
+      "end": 20.0,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0022",
+      "voiceId": "bass",
+      "chordId": "c008",
+      "start": 20.0,
+      "end": 23.333333,
+      "midi": 41,
+      "name": "F2",
+      "display": "F2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0023",
+      "voiceId": "v3",
+      "chordId": "c008",
+      "start": 20.0,
+      "end": 26.666667,
+      "midi": 68,
+      "name": "Ab4",
+      "display": "A♭4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0024",
+      "voiceId": "v4",
+      "chordId": "c008",
+      "start": 20.0,
+      "end": 26.666667,
+      "midi": 74,
+      "name": "D5",
+      "display": "D5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0025",
+      "voiceId": "bass",
+      "chordId": "c009",
+      "start": 23.333333,
+      "end": 26.666667,
+      "midi": 34,
+      "name": "Bb1",
+      "display": "B♭1",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0026",
+      "voiceId": "bass",
+      "chordId": "c010",
+      "start": 26.666667,
+      "end": 30.0,
+      "midi": 36,
+      "name": "C2",
+      "display": "C2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0027",
+      "voiceId": "v1",
+      "chordId": "c010",
+      "start": 26.666667,
+      "end": 33.333333,
+      "midi": 55,
+      "name": "G3",
+      "display": "G3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0028",
+      "voiceId": "v3",
+      "chordId": "c010",
+      "start": 26.666667,
+      "end": 30.0,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0029",
+      "voiceId": "v4",
+      "chordId": "c010",
+      "start": 26.666667,
+      "end": 36.666667,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0030",
+      "voiceId": "bass",
+      "chordId": "c011",
+      "start": 30.0,
+      "end": 33.333333,
+      "midi": 33,
+      "name": "A1",
+      "display": "A1",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0031",
+      "voiceId": "v3",
+      "chordId": "c011",
+      "start": 30.0,
+      "end": 36.666667,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0032",
+      "voiceId": "bass",
+      "chordId": "c012",
+      "start": 33.333333,
+      "end": 36.666667,
+      "midi": 38,
+      "name": "D2",
+      "display": "D2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0033",
+      "voiceId": "v1",
+      "chordId": "c012",
+      "start": 33.333333,
+      "end": 36.666667,
+      "midi": 53,
+      "name": "F3",
+      "display": "F3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0034",
+      "voiceId": "bass",
+      "chordId": "c013",
+      "start": 36.666667,
+      "end": 38.333333,
+      "midi": 43,
+      "name": "G2",
+      "display": "G2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0035",
+      "voiceId": "v1",
+      "chordId": "c013",
+      "start": 36.666667,
+      "end": 43.333333,
+      "midi": 55,
+      "name": "G3",
+      "display": "G3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0036",
+      "voiceId": "v3",
+      "chordId": "c013",
+      "start": 36.666667,
+      "end": 43.333333,
+      "midi": 67,
+      "name": "G4",
+      "display": "G4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0037",
+      "voiceId": "v4",
+      "chordId": "c013",
+      "start": 36.666667,
+      "end": 40.0,
+      "midi": 77,
+      "name": "F5",
+      "display": "F5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0038",
+      "voiceId": "bass",
+      "chordId": "c014",
+      "start": 38.333333,
+      "end": 40.0,
+      "midi": 43,
+      "name": "G2",
+      "display": "G2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0039",
+      "voiceId": "v2",
+      "chordId": "c014",
+      "start": 38.333333,
+      "end": 40.0,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0040",
+      "voiceId": "bass",
+      "chordId": "c015",
+      "start": 40.0,
+      "end": 43.333333,
+      "midi": 40,
+      "name": "E2",
+      "display": "E2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0041",
+      "voiceId": "v2",
+      "chordId": "c015",
+      "start": 40.0,
+      "end": 60.0,
+      "midi": 60,
+      "name": "C4",
+      "display": "C4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0042",
+      "voiceId": "v4",
+      "chordId": "c015",
+      "start": 40.0,
+      "end": 46.666667,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0043",
+      "voiceId": "bass",
+      "chordId": "c016",
+      "start": 43.333333,
+      "end": 46.666667,
+      "midi": 41,
+      "name": "F2",
+      "display": "F2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0044",
+      "voiceId": "v1",
+      "chordId": "c016",
+      "start": 43.333333,
+      "end": 53.333333,
+      "midi": 53,
+      "name": "F3",
+      "display": "F3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0045",
+      "voiceId": "v3",
+      "chordId": "c016",
+      "start": 43.333333,
+      "end": 46.666667,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0046",
+      "voiceId": "bass",
+      "chordId": "c017",
+      "start": 46.666667,
+      "end": 50.0,
+      "midi": 41,
+      "name": "F2",
+      "display": "F2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0047",
+      "voiceId": "v3",
+      "chordId": "c017",
+      "start": 46.666667,
+      "end": 53.333333,
+      "midi": 68,
+      "name": "Ab4",
+      "display": "A♭4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0048",
+      "voiceId": "v4",
+      "chordId": "c017",
+      "start": 46.666667,
+      "end": 53.333333,
+      "midi": 74,
+      "name": "D5",
+      "display": "D5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0049",
+      "voiceId": "bass",
+      "chordId": "c018",
+      "start": 50.0,
+      "end": 53.333333,
+      "midi": 34,
+      "name": "Bb1",
+      "display": "B♭1",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0050",
+      "voiceId": "bass",
+      "chordId": "c019",
+      "start": 53.333333,
+      "end": 56.666667,
+      "midi": 40,
+      "name": "E2",
+      "display": "E2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0051",
+      "voiceId": "v1",
+      "chordId": "c019",
+      "start": 53.333333,
+      "end": 56.666667,
+      "midi": 55,
+      "name": "G3",
+      "display": "G3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0052",
+      "voiceId": "v3",
+      "chordId": "c019",
+      "start": 53.333333,
+      "end": 56.666667,
+      "midi": 67,
+      "name": "G4",
+      "display": "G4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0053",
+      "voiceId": "v4",
+      "chordId": "c019",
+      "start": 53.333333,
+      "end": 60.0,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0054",
+      "voiceId": "bass",
+      "chordId": "c020",
+      "start": 56.666667,
+      "end": 60.0,
+      "midi": 41,
+      "name": "F2",
+      "display": "F2",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0055",
+      "voiceId": "v1",
+      "chordId": "c020",
+      "start": 56.666667,
+      "end": 60.0,
+      "midi": 53,
+      "name": "F3",
+      "display": "F3",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0056",
+      "voiceId": "v3",
+      "chordId": "c020",
+      "start": 56.666667,
+      "end": 60.0,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0057",
+      "voiceId": "bass",
+      "chordId": "c021",
+      "start": 60.0,
+      "end": 63.333333,
+      "midi": 41,
+      "name": "F2",
+      "display": "F2",
+      "velocity": 96,
+      "classification": "didactic_reconstruction",
+      "tiedFromPrevious": false,
+      "articulation": "build"
+    },
+    {
+      "id": "n0058",
+      "voiceId": "v1",
+      "chordId": "c021",
+      "start": 60.416667,
+      "end": 66.666667,
+      "midi": 53,
+      "name": "F3",
+      "display": "F3",
+      "velocity": 84,
+      "classification": "didactic_reconstruction",
+      "tiedFromPrevious": false,
+      "articulation": "build"
+    },
+    {
+      "id": "n0059",
+      "voiceId": "v2",
+      "chordId": "c021",
+      "start": 60.833333,
+      "end": 66.666667,
+      "midi": 60,
+      "name": "C4",
+      "display": "C4",
+      "velocity": 84,
+      "classification": "didactic_reconstruction",
+      "tiedFromPrevious": false,
+      "articulation": "build"
+    },
+    {
+      "id": "n0060",
+      "voiceId": "v3",
+      "chordId": "c021",
+      "start": 61.25,
+      "end": 66.666667,
+      "midi": 68,
+      "name": "Ab4",
+      "display": "A♭4",
+      "velocity": 84,
+      "classification": "didactic_reconstruction",
+      "tiedFromPrevious": false,
+      "articulation": "build"
+    },
+    {
+      "id": "n0061",
+      "voiceId": "v4",
+      "chordId": "c021",
+      "start": 61.666667,
+      "end": 66.666667,
+      "midi": 74,
+      "name": "D5",
+      "display": "D5",
+      "velocity": 84,
+      "classification": "didactic_reconstruction",
+      "tiedFromPrevious": false,
+      "articulation": "build"
+    },
+    {
+      "id": "n0062",
+      "voiceId": "bass",
+      "chordId": "c022",
+      "start": 63.333333,
+      "end": 66.666667,
+      "midi": 34,
+      "name": "Bb1",
+      "display": "B♭1",
+      "velocity": 96,
+      "classification": "authored_test_data",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "Progression, pass 1",
+      "start": 0.0,
+      "end": 26.666667,
+      "arrangement": "sustain"
+    },
+    {
+      "id": "s2",
+      "label": "Progression, pass 2",
+      "start": 26.666667,
+      "end": 53.333333,
+      "arrangement": "sustain"
+    },
+    {
+      "id": "s3",
+      "label": "Highlight: the backdoor",
+      "start": 53.333333,
+      "end": 66.666667,
+      "arrangement": "sustain"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "date": "",
+      "author": "lbe.arrangement",
+      "change": "initial build"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "_comment": "Sound presets. 'synth' layers use lbe.audio.synth (numpy); 'fluid' layers use FluidSynth + FluidR3_GM (MIT). Gains are linear. No paid plugins.",
+  "presets": {
+    "signature_emotional": {
+      "description": "Signature sound: warm analog-style pad + slow string ensemble + soft sub bass; glass keys only on didactic build notes.",
+      "layers": [
+        {
+          "id": "pad",
+          "type": "synth",
+          "synth": "warm_pad",
+          "voices": "upper",
+          "gain": 0.85,
+          "params": {
+            "attack": 0.1,
+            "decay": 1.4,
+            "sustain": 0.82,
+            "release": 1.6,
+            "cutoffHz": 3000,
+            "detuneCents": 8,
+            "filterOpen": 0.4
+          }
+        },
+        {
+          "id": "strings",
+          "type": "fluid",
+          "program": 49,
+          "voices": "upper",
+          "gain": 1.0,
+          "fluidGain": 0.45
+        },
+        {
+          "id": "bass",
+          "type": "synth",
+          "synth": "sub_bass",
+          "voices": "bass",
+          "gain": 0.5,
+          "params": {
+            "attack": 0.008,
+            "release": 0.3,
+            "cutoffHz": 380,
+            "drive": 2.0,
+            "presence": 0.6,
+            "presenceLowHz": 180,
+            "presenceHighHz": 1400
+          }
+        },
+        {
+          "id": "keys",
+          "type": "synth",
+          "synth": "glass_keys",
+          "voices": "build",
+          "gain": 0.55,
+          "params": {
+            "decay": 1.8,
+            "sustain": 0.2,
+            "release": 1.0,
+            "fmIndex": 1.8
+          }
+        }
+      ],
+      "pan": {
+        "bass": 0.0,
+        "v1": -0.22,
+        "v2": 0.12,
+        "v3": -0.08,
+        "v4": 0.25,
+        "v5": -0.3,
+        "v6": 0.3
+      },
+      "reverb": {
+        "wet": 0.32,
+        "decay": 3.2,
+        "predelay": 0.025,
+        "damping_hz": 5500
+      },
+      "master": {
+        "targetLufs": -14.0,
+        "ceilingDb": -1.0
+      }
+    },
+    "orchestral": {
+      "description": "String ensemble led, soft piano doubling, acoustic-style bass (FluidSynth).",
+      "layers": [
+        {
+          "id": "strings",
+          "type": "fluid",
+          "program": 48,
+          "voices": "upper",
+          "gain": 0.9,
+          "fluidGain": 0.5
+        },
+        {
+          "id": "piano",
+          "type": "fluid",
+          "program": 0,
+          "voices": "upper",
+          "gain": 0.35,
+          "fluidGain": 0.4
+        },
+        {
+          "id": "bass",
+          "type": "fluid",
+          "program": 32,
+          "voices": "bass",
+          "gain": 0.9,
+          "fluidGain": 0.6
+        }
+      ],
+      "pan": {
+        "bass": 0.0,
+        "v1": -0.3,
+        "v2": 0.1,
+        "v3": -0.1,
+        "v4": 0.3
+      },
+      "reverb": {
+        "wet": 0.28,
+        "decay": 2.6,
+        "predelay": 0.02,
+        "damping_hz": 6000
+      },
+      "master": {
+        "targetLufs": -14.0,
+        "ceilingDb": -1.0
+      }
+    },
+    "digital_atmos": {
+      "description": "Brighter digital synth colour: glass keys + pad, sub bass.",
+      "layers": [
+        {
+          "id": "pad",
+          "type": "synth",
+          "synth": "warm_pad",
+          "voices": "upper",
+          "gain": 0.7,
+          "params": {
+            "attack": 0.2,
+            "release": 2.0,
+            "cutoffHz": 2400,
+            "detuneCents": 10
+          }
+        },
+        {
+          "id": "keys",
+          "type": "synth",
+          "synth": "glass_keys",
+          "voices": "upper",
+          "gain": 0.45,
+          "params": {}
+        },
+        {
+          "id": "bass",
+          "type": "synth",
+          "synth": "sub_bass",
+          "voices": "bass",
+          "gain": 0.95,
+          "params": {
+            "presence": 0.6,
+            "presenceLowHz": 180,
+            "presenceHighHz": 1400,
+            "drive": 2.0
+          }
+        }
+      ],
+      "pan": {
+        "bass": 0.0,
+        "v1": -0.25,
+        "v2": 0.15,
+        "v3": -0.1,
+        "v4": 0.28
+      },
+      "reverb": {
+        "wet": 0.38,
+        "decay": 3.6,
+        "predelay": 0.03,
+        "damping_hz": 7000
+      },
+      "master": {
+        "targetLufs": -14.0,
+        "ceilingDb": -1.0
+      }
+    }
+  }
+}

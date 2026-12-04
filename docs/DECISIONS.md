@@ -1,0 +1,83 @@
+# Decisions, deviations and project memory
+
+This file is the project memory (§29): why things are the way they are, where the engine
+deviates from `PROJECT_SPEC.md`, and which bugs were found in testing. Newest entries at the
+bottom of each section. Dates are absolute.
+
+## Owner rules (from the brief, never change on our own)
+* Owner communication in German; everything public in English.
+* No song suggestions, no picking of a publication song (§7, §29).
+* Two approval stops: analysis (phase 5) and full preview (phase 9). Approvals are stored with
+  the music.json SHA-256; rendering refuses unapproved or changed data.
+* No invented notes or chords; unconfirmed material stays `unverified_hypothesis` /
+  `needs_review` and pauses production.
+* No paid APIs, plugins, cloud render services or subscriptions without explicit approval.
+* Source audio never leaves the machine's local folders (`.gitignore`), videos use
+  re-synthesised audio only, no fake legal clearance.
+
+## Architecture decisions (2026-12-04, first build session)
+
+| # | Decision | Reason |
+|---|---|---|
+| A1 | Two runtimes: Python engine (`engine/lbe`) + Remotion visual engine (`visual/`), joined only by JSON (music.json → manifest). | MIR/audio tools live in Python; frame-exact rendering lives in React/Remotion. The renderer contains no music theory. |
+| A2 | §23's example folder layout is mapped onto Python sub-packages instead of top-level folders. | One home per concern, simple imports. Mapping in `docs/ARCHITECTURE.md`. |
+| A3 | One schema-validated `music.json` per episode is the single source for audio, video, storyboard and QA. | §10/§17: one truth, hash-tracked for approvals and render provenance. |
+| A4 | Video is rendered silent and muxed with the QA'd WAV afterwards. | The delivered audio is exactly the approved, measured master; QA proves it by cross-correlation. |
+| A5 | Confidence = rule-based agreement level (`high/medium/low`, `calibrated: false`), never a percentage. | §10: no false precision. The benchmark checks whether levels are at least ordered (high ⇒ more often correct). |
+| A6 | Voicings by Viterbi over candidate voicings (cyclic for loops), voice identities by Hungarian assignment, common tones tied. | Smooth, explainable voice leading that matches what the visual shows. |
+| A7 | Own deterministic numpy synths + FluidSynth/FluidR3_GM strings. | No paid plugins, reproducible bit-for-bit, licence-clean. |
+| A8 | Mastering to −14 LUFS integrated, −1 dBTP, processed circularly for loops. | Common streaming/short-video target; circular processing keeps the loop seam inaudible. |
+| A9 | Master safe zone = intersection of published TikTok/Reels/Shorts UI areas (`config/platforms`). | One master for all platforms; to be confirmed with real upload previews. |
+| A10 | Remotion renders with the preinstalled Chromium headless shell; `colorSpace: 'bt709'`. | Chrome-for-Testing download is blocked here; untagged/full-range video shifts colours on phones. |
+| A11 | Stem separation by HPSS (librosa) instead of Demucs. | Demucs weights are hosted on hosts the environment blocks. Demucs can be added later if the owner allows the hosts. |
+| A12 | Basic Pitch via its ONNX model (`--no-deps` install). | Its TensorFlow pin has no Python 3.13 wheels. |
+| A13 | Guess-the-Song template (format A) implemented first; formats B–F share data model, renderer and quiz validator but have no storyboard template yet. | §14: A is the main format; B–F follow when needed (`lbe storyboard` refuses a format without a template). |
+| A14 | Internal test episode uses an authored backdoor-cadence loop in C major, labelled `authored_test_data`, with fake quiz answers "Test Loop A–D" and a visible "Internal engine test · not for publishing" marker. | No copyrighted song, no song suggestion, impossible to publish by accident. |
+
+## Visual decisions
+* Playhead at 40 % of the safe width; 150 px/s at 1080 px width; time scrolls right→left.
+* Pitch axis: linear semitones with an axis break between bass and upper voices.
+* A pitch change is an easeOutCubic glide that **starts at the onset** (never before the sound)
+  and is exactly the path of the active dot (cubic Bézier, control points at 1/3 and 2/3 of the
+  glide width, both at the new pitch). Glide length `min(90 ms, 45 % of the note)`.
+* Chord label switch: new label on the first frame at/after the chord start; the old label
+  leaves as a 0.1 s blurred ghost.
+* Scene layout morph 0.6 s. Overlays fade in over 0.4 s and **out over 0.25 s**; a caption that
+  shares the lower area with the quiz options waits until they are gone (2026-12-04, after the
+  contact-sheet review showed a 0.3 s overlap at the reveal → breakdown change).
+* Loop: notes and chords mirrored ± one loop length, the last frame continues into the first;
+  ties across the seam (`tiedFromPrevious`) so a held tone does not flash at frame 0.
+
+## Bugs found by testing (2026-12-04)
+| Bug | Found by | Fix |
+|---|---|---|
+| Times stored with 6 decimals (e.g. 3.333333 s) made frame-aligned events appear one frame late (33 ms at 30 fps). | QA label-switch measurement on the MP4 | `TIME_EPS = 0.1 ms` in `frameToTime`/`firstFrameAtOrAfter`; afterwards 21/21 chord changes frame-exact. |
+| Voice line started its glide before the note onset while the dot moved after it. | Frame-by-frame review | Glide starts at the onset; line and dot share one curve. |
+| Compressor coefficients were per sample but applied per 64-sample hop (time constants 64× too slow); the loop seam jumped 4.6 dB vs 2.9 dB inside the loop. | Audio QA `loopSeam` WARNING | Per-hop coefficients + regression test; seam now within the interior range, PASS. |
+| Bass inaudible on phone speakers (≈ 20 dB drop). | New `phoneSpeaker` audio QA check | Band-passed saw "presence" layer on the sub bass (missing-fundamental effect); deficit now ≈ 9 dB (< 18 dB limit). |
+| Video encoded full-range (yuvj420p), untagged. | QA colour-tagging check | `colorSpace: 'bt709'` → yuv420p, BT.709, TV range. |
+| Frame count off by rounding for 6-decimal durations (66.666667 s must give exactly 4000 frames at 60 fps). | QA frame-count check | Rounding fix in the manifest. |
+| Layout overlaps: quiz question vs chord label, timeline label vs top note label, movement labels on note labels. | Contact-sheet review | New layout numbers, labels repositioned, layout tests added (`visual/tests/layout.test.ts`). |
+| Caption overlapping fading quiz options for ≈ 0.3 s at the reveal → breakdown change. | Contact-sheet review of the final render | Faster fade-out, caption waits for the options to disappear. |
+| Reveal title vanished in one frame; chord-timeline names, common-tone rings and movement labels popped in instantly and slid through the moving chord label during a layout morph. | Frame strip of the reveal → breakdown change | Every overlay fades; during a morph incoming overlays wait 0.3 s. |
+| Octave grid label (C3) drawn inside the compressed bass/upper gap, on top of the axis-break mark – misleading because the scale is not linear there. | Cover image review | No grid lines inside the compressed gap. |
+| QA mistook fading hook text for the chord-label switch (false 4-frame error) and, at a morph, the vanishing reveal title for a correct switch. | Investigating a QA FAIL frame by frame | Label measured only in the region the active layout uses; switches during which the label moves are reported as not measurable and checked by hand. |
+
+## QA-method decisions
+* A/V sync is measured on the delivered MP4: label region frame differences per chord change
+  (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness
+  changes were too small (≈ 1/255) to be usable.
+* `freezedetect` flags slowly scrolling, mostly black frames as frozen; replaced by a
+  max-pixel-difference run detector.
+* The visual loop seam is judged against the frame differences at normal chord changes (the seam
+  is a chord change), not against zero.
+* Statuses: PASS / WARNING / FAIL / NOT TESTED; PASS only for checks that actually ran. Human
+  visual review, platform upload previews and real-phone playback stay NOT TESTED until done.
+
+## Open items / deviations from the brief
+* Reference video (§4) not provided yet → `docs/REFERENCE_ANALYSIS.md` is a prepared template;
+  tooling is built and validated on a synthetic clip.
+* Demucs unavailable (blocked hosts) – see A11.
+* Formats B–F: no storyboard templates yet – see A13.
+* Benchmark accuracy is measured on synthetic audio only (upper bound).
+* GitHub Actions render workflow written but never run (NOT TESTED).

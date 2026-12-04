@@ -1,0 +1,587 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "test-backdoor-loop",
+  "format": "guess-the-song",
+  "musicId": "test-backdoor-loop",
+  "musicRevision": 1,
+  "durationSec": 66.666667,
+  "loop": true,
+  "scenes": [
+    {
+      "id": "scene01-hook",
+      "type": "hook",
+      "start": 0.0,
+      "end": 3.333333,
+      "musicalBasis": "Cmaj7",
+      "chordIds": [
+        "c001"
+      ],
+      "layout": "hook",
+      "overlays": {
+        "hookText": true,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": false,
+        "countdown": false,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "hook",
+          "text": "Guess the song from its chords.",
+          "start": 0.0,
+          "end": 3.333333
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "visualization already running on frame 0; hook text visible immediately",
+      "palette": "emotional",
+      "transitionIn": "none (frame 0)",
+      "retention": "music + visualization from frame 0, one short question",
+      "audioEvents": [
+        "0.000s chord Cmaj7 (5 notes)"
+      ]
+    },
+    {
+      "id": "scene02-quiz",
+      "type": "quiz",
+      "start": 3.333333,
+      "end": 10.0,
+      "musicalBasis": "Am7 → Dm9",
+      "chordIds": [
+        "c002",
+        "c003"
+      ],
+      "layout": "quiz",
+      "overlays": {
+        "hookText": true,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": true,
+        "countdown": false,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "hook",
+          "text": "Guess the song from its chords.",
+          "start": 3.333333,
+          "end": 10.0
+        },
+        {
+          "role": "question",
+          "text": "Which loop is this?",
+          "start": 3.333333,
+          "end": 10.0
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "answer cards rise in one by one (spring), 0.15 s apart",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "answer options appear one by one while the progression continues",
+      "audioEvents": [
+        "3.333s chord Am7 (5 notes)",
+        "6.667s chord Dm9 (5 notes)"
+      ]
+    },
+    {
+      "id": "scene03-countdown",
+      "type": "countdown",
+      "start": 10.0,
+      "end": 13.333333,
+      "musicalBasis": "G7sus4 → G7",
+      "chordIds": [
+        "c004",
+        "c005"
+      ],
+      "layout": "quiz",
+      "overlays": {
+        "hookText": true,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": true,
+        "countdown": true,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "hook",
+          "text": "Guess the song from its chords.",
+          "start": 10.0,
+          "end": 13.333333
+        },
+        {
+          "role": "question",
+          "text": "Which loop is this?",
+          "start": 10.0,
+          "end": 13.333333
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "ring fills one segment per beat; number counts down per beat",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "beat-synced countdown ring builds tension",
+      "audioEvents": [
+        "10.000s chord G7sus4 (5 notes)",
+        "11.667s chord G7 (5 notes)"
+      ]
+    },
+    {
+      "id": "scene04-reveal",
+      "type": "reveal",
+      "start": 13.333333,
+      "end": 16.666667,
+      "musicalBasis": "C/E",
+      "chordIds": [
+        "c006"
+      ],
+      "layout": "quiz",
+      "overlays": {
+        "hookText": false,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": true,
+        "countdown": false,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "revealTitle",
+          "text": "Test Loop A",
+          "start": 13.333333,
+          "end": 16.666667
+        },
+        {
+          "role": "revealSubtitle",
+          "text": "Internal engine test · no song",
+          "start": 13.333333,
+          "end": 16.666667
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "correct card brightens, others fade to 35%; no sound effect",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "only the correct answer lights up; music flows on",
+      "audioEvents": [
+        "13.333s chord C/E (5 notes)"
+      ]
+    },
+    {
+      "id": "scene05-chord-breakdown",
+      "type": "chord-breakdown",
+      "start": 16.666667,
+      "end": 33.333333,
+      "musicalBasis": "Fmaj7 → Fm6 → B♭9 → Cmaj7 → Am7",
+      "chordIds": [
+        "c007",
+        "c008",
+        "c009",
+        "c010",
+        "c011"
+      ],
+      "layout": "breakdown",
+      "overlays": {
+        "hookText": false,
+        "chordLabel": true,
+        "chordSmall": false,
+        "noteLabels": true,
+        "keyBpm": true,
+        "quiz": false,
+        "countdown": false,
+        "roman": true,
+        "commonTones": false,
+        "movement": false,
+        "timeline": true
+      },
+      "texts": [
+        {
+          "role": "caption",
+          "text": "**Fmaj7** — lifts away from home, a soft major 7th on top.",
+          "start": 16.666667,
+          "end": 20.0,
+          "chordId": "c007"
+        },
+        {
+          "role": "caption",
+          "text": "**Fm6** — borrowed from C minor: the A♭ darkens it.",
+          "start": 20.0,
+          "end": 23.333333,
+          "chordId": "c008"
+        },
+        {
+          "role": "caption",
+          "text": "**B♭9** — borrowed from C minor: the B♭ darkens it.",
+          "start": 23.333333,
+          "end": 26.666667,
+          "chordId": "c009"
+        },
+        {
+          "role": "caption",
+          "text": "**Cmaj7** — home, a soft major 7th on top.",
+          "start": 26.666667,
+          "end": 30.0,
+          "chordId": "c010"
+        },
+        {
+          "role": "caption",
+          "text": "**Am7** — home's minor relative, mellow minor 7th colour.",
+          "start": 30.0,
+          "end": 33.333333,
+          "chordId": "c011"
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "note labels and chord functions fade in; captions per chord",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "progressive reveal: chord names, notes, functions",
+      "audioEvents": [
+        "16.667s chord Fmaj7 (5 notes)",
+        "20.000s chord Fm6 (5 notes)",
+        "23.333s chord B♭9 (5 notes)",
+        "26.667s chord Cmaj7 (5 notes)",
+        "30.000s chord Am7 (5 notes)"
+      ]
+    },
+    {
+      "id": "scene06-voice-leading",
+      "type": "voice-leading",
+      "start": 33.333333,
+      "end": 50.0,
+      "musicalBasis": "Dm9 → G7sus4 → G7 → C/E → Fmaj7 → Fm6",
+      "chordIds": [
+        "c012",
+        "c013",
+        "c014",
+        "c015",
+        "c016",
+        "c017"
+      ],
+      "layout": "focus",
+      "overlays": {
+        "hookText": false,
+        "chordLabel": true,
+        "chordSmall": false,
+        "noteLabels": true,
+        "keyBpm": true,
+        "quiz": false,
+        "countdown": false,
+        "roman": false,
+        "commonTones": true,
+        "movement": true,
+        "timeline": true
+      },
+      "texts": [
+        {
+          "role": "caption",
+          "text": "**Am7 → Dm9**: 3 notes stay. G3 slides down a whole step.",
+          "start": 33.333333,
+          "end": 36.666667,
+          "chordId": "c012"
+        },
+        {
+          "role": "caption",
+          "text": "**Dm9 → G7sus4**: 1 note stays, 3 move by step.",
+          "start": 36.666667,
+          "end": 38.333333,
+          "chordId": "c013"
+        },
+        {
+          "role": "caption",
+          "text": "**G7sus4 → G7**: 3 notes stay. C4 slides down a half step.",
+          "start": 38.333333,
+          "end": 40.0,
+          "chordId": "c014"
+        },
+        {
+          "role": "caption",
+          "text": "**G7 → C/E**: 2 notes stay, 2 move by step.",
+          "start": 40.0,
+          "end": 43.333333,
+          "chordId": "c015"
+        },
+        {
+          "role": "caption",
+          "text": "**C/E → Fmaj7**: 2 notes stay, 2 move by step.",
+          "start": 43.333333,
+          "end": 46.666667,
+          "chordId": "c016"
+        },
+        {
+          "role": "caption",
+          "text": "**Fmaj7 → Fm6**: 2 notes stay, 2 move by step.",
+          "start": 46.666667,
+          "end": 50.0,
+          "chordId": "c017"
+        }
+      ],
+      "camera": {
+        "zoom": 1.18
+      },
+      "animation": "zoom into the lines; common-tone rings and semitone movement labels",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "perspective change: closer view of moving lines, common tones",
+      "audioEvents": [
+        "33.333s chord Dm9 (5 notes)",
+        "36.667s chord G7sus4 (5 notes)",
+        "38.333s chord G7 (5 notes)",
+        "40.000s chord C/E (5 notes)",
+        "43.333s chord Fmaj7 (5 notes)",
+        "46.667s chord Fm6 (5 notes)"
+      ]
+    },
+    {
+      "id": "scene07-highlight",
+      "type": "highlight",
+      "start": 50.0,
+      "end": 64.666667,
+      "musicalBasis": "B♭9 → C/E → Fmaj7 → Fm6 → B♭9",
+      "chordIds": [
+        "c018",
+        "c019",
+        "c020",
+        "c021",
+        "c022"
+      ],
+      "layout": "focus",
+      "overlays": {
+        "hookText": false,
+        "chordLabel": true,
+        "chordSmall": false,
+        "noteLabels": true,
+        "keyBpm": true,
+        "quiz": false,
+        "countdown": false,
+        "roman": true,
+        "commonTones": true,
+        "movement": false,
+        "timeline": true,
+        "intervalRoles": true
+      },
+      "texts": [
+        {
+          "role": "title",
+          "text": "The backdoor",
+          "start": 50.0,
+          "end": 64.666667
+        },
+        {
+          "role": "caption",
+          "text": "B♭9 → C/E: the 'backdoor' way home, from a step below.",
+          "start": 53.333333,
+          "end": 56.666667,
+          "chordId": "c019",
+          "event": "backdoor"
+        },
+        {
+          "role": "caption",
+          "text": "Fm6: the minor iv, borrowed from the parallel minor.",
+          "start": 60.0,
+          "end": 63.333333,
+          "chordId": "c021",
+          "event": "minor-iv"
+        },
+        {
+          "role": "caption",
+          "text": "Fm6 and B♭9 share their upper notes. Only the bass moves.",
+          "start": 63.333333,
+          "end": 64.666667,
+          "chordId": "c022",
+          "event": "shared-upper-structure"
+        },
+        {
+          "role": "badge",
+          "text": "Built note by note (didactic)",
+          "start": 60.0,
+          "end": 63.333333,
+          "chordId": "c021"
+        }
+      ],
+      "camera": {
+        "zoom": 1.12
+      },
+      "animation": "chord built note by note (marked didactic), then resolution",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "one aha-moment, built step by step",
+      "audioEvents": [
+        "50.000s chord B♭9 (5 notes)",
+        "53.333s chord C/E (5 notes)",
+        "56.667s chord Fmaj7 (5 notes)",
+        "60.000s chord Fm6 (5 notes)",
+        "63.333s chord B♭9 (5 notes)"
+      ]
+    },
+    {
+      "id": "scene08-loop",
+      "type": "loop",
+      "start": 64.666667,
+      "end": 66.666667,
+      "musicalBasis": "B♭9",
+      "chordIds": [
+        "c022"
+      ],
+      "layout": "hook",
+      "overlays": {
+        "hookText": true,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": false,
+        "countdown": false,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "hook",
+          "text": "Guess the song from its chords.",
+          "start": 64.666667,
+          "end": 66.666667
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "overlays return to the opening state; timeline is cyclic so frame 0 continues the last frame",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "overlays return to the opening state for a seamless loop",
+      "audioEvents": [
+        "63.333s chord B♭9 (5 notes)"
+      ]
+    }
+  ],
+  "quiz": {
+    "question": "Which loop is this?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Test Loop A",
+        "correct": true
+      },
+      {
+        "label": "B",
+        "text": "Test Loop B",
+        "correct": false
+      },
+      {
+        "label": "C",
+        "text": "Test Loop C",
+        "correct": false
+      },
+      {
+        "label": "D",
+        "text": "Test Loop D",
+        "correct": false
+      }
+    ],
+    "difficulty": "medium",
+    "revealAt": 13.333333,
+    "countdown": {
+      "start": 10.0,
+      "end": 13.333333
+    },
+    "melody": false,
+    "scoring": false
+  },
+  "specialMoves": [
+    {
+      "type": "sus-resolution",
+      "index": 4,
+      "text": "The suspended 4th of G7sus4 falls to the 3rd of G7."
+    },
+    {
+      "type": "authentic-cadence",
+      "index": 5,
+      "text": "G7 → C/E: dominant to tonic."
+    },
+    {
+      "type": "minor-iv",
+      "index": 7,
+      "text": "Fm6: the minor iv, borrowed from the parallel minor."
+    },
+    {
+      "type": "shared-upper-structure",
+      "index": 8,
+      "text": "Fm6 and B♭9 share their upper notes. Only the bass moves."
+    },
+    {
+      "type": "backdoor",
+      "index": 9,
+      "text": "B♭9 → Cmaj7: the 'backdoor' way home, from a step below."
+    },
+    {
+      "type": "sus-resolution",
+      "index": 13,
+      "text": "The suspended 4th of G7sus4 falls to the 3rd of G7."
+    },
+    {
+      "type": "authentic-cadence",
+      "index": 14,
+      "text": "G7 → C/E: dominant to tonic."
+    },
+    {
+      "type": "minor-iv",
+      "index": 16,
+      "text": "Fm6: the minor iv, borrowed from the parallel minor."
+    },
+    {
+      "type": "shared-upper-structure",
+      "index": 17,
+      "text": "Fm6 and B♭9 share their upper notes. Only the bass moves."
+    },
+    {
+      "type": "backdoor",
+      "index": 18,
+      "text": "B♭9 → C/E: the 'backdoor' way home, from a step below."
+    },
+    {
+      "type": "minor-iv",
+      "index": 20,
+      "text": "Fm6: the minor iv, borrowed from the parallel minor."
+    },
+    {
+      "type": "shared-upper-structure",
+      "index": 21,
+      "text": "Fm6 and B♭9 share their upper notes. Only the bass moves."
+    }
+  ]
+}

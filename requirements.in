@@ -1,0 +1,23 @@
+# Core numerics / audio
+numpy
+scipy
+soundfile
+librosa
+resampy
+pyloudnorm
+# MIDI / theory
+mido
+pretty_midi
+music21
+# Analysis second opinions (see docs/TECH_EVALUATION.md)
+essentia
+onnxruntime
+mir_eval
+# Data / QA / tooling
+jsonschema
+pillow
+matplotlib
+fonttools
+brotli
+pyfluidsynth
+pytest

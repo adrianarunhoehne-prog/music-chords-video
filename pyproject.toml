@@ -1,0 +1,20 @@
+[project]
+name = "lbe"
+version = "0.1.0"
+description = "letsbreakdown.adrian engine: music analysis, voice leading, sound engine, render orchestration, QA"
+requires-python = ">=3.12"
+
+[project.scripts]
+lbe = "lbe.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["engine"]
+addopts = "-q"

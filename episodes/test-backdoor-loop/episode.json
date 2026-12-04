@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "test-backdoor-loop",
+  "internalTest": true,
+  "artist": null,
+  "title": "Internal engine test (no song)",
+  "section": {
+    "label": "authored test progression",
+    "start": null,
+    "end": null
+  },
+  "format": "guess-the-song",
+  "difficulty": "medium",
+  "mood": "emotional",
+  "moodWords": [
+    "emotional",
+    "atmospheric",
+    "sophisticated",
+    "satisfying"
+  ],
+  "soundPreset": "signature_emotional",
+  "instruments": [
+    "warm pad",
+    "slow strings",
+    "sub bass",
+    "glass keys (build only)"
+  ],
+  "status": {
+    "phase": "packaged",
+    "analysis": "not_applicable (authored data)",
+    "analysisApproval": {
+      "approved": false,
+      "note": "not required for internal tests; real episodes stop here for approval"
+    },
+    "previewApproval": {
+      "approved": false
+    },
+    "finalRender": "allowed for internal test",
+    "package": {
+      "dir": "exports/test-backdoor-loop",
+      "at": "2026-12-04T04:58:09+00:00",
+      "qaOverall": "PASS"
+    }
+  },
+  "rights": {
+    "audioSource": "self-generated synthetic audio (lbe sound engine + FluidR3_GM MIT soundfont)",
+    "musicalMaterial": "self-authored chord progression; common harmonic patterns are not owned by anyone",
+    "images": "none",
+    "risk": "none known for internal use; not for publication (test)"
+  }
+}

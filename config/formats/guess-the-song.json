@@ -1,0 +1,17 @@
+{
+  "_comment": "Default Guess-the-Song timeline (seconds). The storyboard generator snaps every boundary to the nearest chord/bar boundary so scene changes land on musical events.",
+  "id": "guess-the-song",
+  "targetDurationSec": 66,
+  "allowedDurationSec": [61, 75],
+  "scenes": [
+    {"type": "hook", "target": [0, 3], "layout": "hook", "retention": "music + visualization from frame 0, one short question"},
+    {"type": "quiz", "target": [3, 10], "layout": "quiz", "retention": "answer options appear one by one while the progression continues"},
+    {"type": "countdown", "target": [10, 14], "layout": "quiz", "retention": "beat-synced countdown ring builds tension"},
+    {"type": "reveal", "target": [14, 18], "layout": "quiz", "retention": "only the correct answer lights up; music flows on"},
+    {"type": "chord-breakdown", "target": [18, 34], "layout": "breakdown", "retention": "progressive reveal: chord names, notes, functions"},
+    {"type": "voice-leading", "target": [34, 50], "layout": "focus", "retention": "perspective change: closer view of moving lines, common tones"},
+    {"type": "highlight", "target": [50, 62], "layout": "focus", "retention": "one aha-moment, built step by step"},
+    {"type": "loop", "target": [62, 66], "layout": "hook", "retention": "overlays return to the opening state for a seamless loop"}
+  ],
+  "rules": {"revealWindowSec": [10, 15], "answerCount": [2, 4], "melodyAllowed": false, "scoring": false}
+}

@@ -1,0 +1,32 @@
+{
+  "name": "letsbreakdown-adrian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "letsbreakdown.adrian - Music Visualization & Entertainment Engine (visual/render layer)",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio visual/src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --root visual"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/noto-music": "5.3.0",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

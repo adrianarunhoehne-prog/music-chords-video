@@ -1,0 +1,42 @@
+# Cloud rendering on a GitHub-hosted runner (free minutes of the repository owner's plan).
+# Manual trigger only. Runs the internal engine test (synthetic data, no copyrighted audio)
+# and uploads the preview MP4 + QA report as a workflow artifact.
+# Status: NOT TESTED – written in a session without permission to trigger workflows.
+name: render-test
+on:
+  workflow_dispatch:
+    inputs:
+      final:
+        description: "also render and QA the 1080x1920 60 fps final"
+        type: boolean
+        default: false
+jobs:
+  test-episode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install engine (scripts/setup.sh)
+        run: bash scripts/setup.sh
+      - name: Unit tests
+        run: |
+          .venv/bin/python -m pytest -q
+          npm test
+          npm run typecheck
+      - name: Internal test episode
+        run: .venv/bin/lbe test-episode ${{ inputs.final && '--final' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-episode
+          path: |
+            episodes/test-backdoor-loop/exports/*.mp4
+            episodes/test-backdoor-loop/qa/**/qa-report.*
+            episodes/test-backdoor-loop/qa/**/contact_sheet_*.png
+          retention-days: 7

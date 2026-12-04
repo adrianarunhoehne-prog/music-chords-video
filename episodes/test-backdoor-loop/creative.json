@@ -1,0 +1,15 @@
+{
+  "_comment": "English public copy. Internal test: answers are deliberately fake labels so this can never be mistaken for a real quiz.",
+  "hook": "Guess the song from its chords.",
+  "question": "Which loop is this?",
+  "difficulty": "medium",
+  "options": [
+    {"text": "Test Loop A", "correct": true},
+    {"text": "Test Loop B", "correct": false},
+    {"text": "Test Loop C", "correct": false},
+    {"text": "Test Loop D", "correct": false}
+  ],
+  "answerReveal": {"title": "Test Loop A", "subtitle": "Internal engine test · no song"},
+  "highlight": {"title": "The backdoor", "chords": ["Fm6", "Bb9", "Cmaj7"]},
+  "captionsOverride": {}
+}

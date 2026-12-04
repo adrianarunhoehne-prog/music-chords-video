@@ -1,0 +1,27 @@
+{
+  "id": "test-backdoor-loop",
+  "title": "Internal engine test: backdoor loop in C major",
+  "kind": "test",
+  "classification": "authored_test_data",
+  "key": "C major",
+  "bpm": 72,
+  "beatsPerBar": 4,
+  "loop": true,
+  "source": {"type": "synthetic", "description": "Self-authored test progression with known chords (no song). Covers 7th/9th chords, sus4 resolution, a slash chord, borrowed chords and a backdoor cadence."},
+  "progression": [
+    {"symbol": "Cmaj7", "beats": 4},
+    {"symbol": "Am7", "beats": 4},
+    {"symbol": "Dm9", "beats": 4},
+    {"symbol": "G7sus4", "beats": 2},
+    {"symbol": "G7", "beats": 2},
+    {"symbol": "C/E", "beats": 4},
+    {"symbol": "Fmaj7", "beats": 4},
+    {"symbol": "Fm6", "beats": 4},
+    {"symbol": "Bb9", "beats": 4}
+  ],
+  "form": [
+    {"label": "Progression, pass 1", "slice": [0, 9]},
+    {"label": "Progression, pass 2", "slice": [0, 9]},
+    {"label": "Highlight: the backdoor", "slice": [5, 9], "build": {"index": 7, "stepBeats": 0.5}}
+  ]
+}

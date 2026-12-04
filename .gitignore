@@ -1,0 +1,47 @@
+# --- environments -------------------------------------------------------------
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+*.egg-info/
+
+# --- never commit source music or derived audio (PROJECT_SPEC §27/§28) ------------
+# Copyrighted audio must not be uploaded automatically. Everything audio is local only.
+input/**
+!input/README.md
+!input/references/
+input/references/**
+!input/references/README.md
+episodes/*/source/
+episodes/*/work/
+*.wav
+*.aif
+*.aiff
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.opus
+
+# --- build artefacts (rebuildable with `lbe`) ----------------------------------
+episodes/*/build/
+episodes/*/exports/
+episodes/*/qa/**/frames/
+episodes/*/qa/**/stills/
+# frames of a third-party reference video stay local; only the measurements JSON is kept
+docs/reference/**/*.png
+docs/reference/**/frames/
+exports/*
+!exports/README.md
+logs/*
+!logs/README.md
+*.silent.mp4
+
+# --- secrets -------------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key

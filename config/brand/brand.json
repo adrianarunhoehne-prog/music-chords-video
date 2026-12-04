@@ -1,0 +1,39 @@
+{
+  "_comment": "Fixed brand rules (do not vary per song). Song moods only change the voice palette (config/palettes/moods.json).",
+  "name": "letsbreakdown.adrian",
+  "familyChannel": "letscreate.adrian",
+  "identity": "Apple-inspired OLED music visualization",
+  "colors": {
+    "background": "#000000",
+    "surface": "#0B0B0F",
+    "surfaceRaised": "#15151B",
+    "hairline": "rgba(255,255,255,0.10)",
+    "textPrimary": "#F5F5F7",
+    "textSecondary": "rgba(245,245,247,0.62)",
+    "textTertiary": "rgba(245,245,247,0.38)",
+    "brandSilver": "#C9CCD6",
+    "brandSpectrum": ["#7C6CFF", "#4CA8FF", "#5FE3D6"],
+    "correct": "#F5F5F7",
+    "testBadge": "#FFB547"
+  },
+  "typography": {
+    "chord": {"family": "Inter", "weight": 700, "tracking": "-0.03em", "note": "large chord names"},
+    "hook": {"family": "Inter", "weight": 700, "tracking": "-0.025em"},
+    "answer": {"family": "Inter", "weight": 600, "tracking": "-0.01em"},
+    "body": {"family": "Inter", "weight": 500, "tracking": "-0.005em", "note": "explanations"},
+    "technical": {"family": "IBM Plex Mono", "weight": 500, "tracking": "0.06em", "note": "key, BPM, functions, uppercase"},
+    "noteLabel": {"family": "IBM Plex Mono", "weight": 500, "tracking": "0em"},
+    "brand": {"family": "Inter", "weight": 600, "tracking": "0.01em"},
+    "accidentalFallback": "Noto Music",
+    "licenses": "Inter (SIL OFL 1.1), IBM Plex Mono (SIL OFL 1.1), Noto Music (SIL OFL 1.1) via @fontsource npm packages"
+  },
+  "watermark": {"text": "letsbreakdown.adrian", "opacity": 0.78, "position": "bottom-center-of-safe-zone"},
+  "rules": [
+    "Background is pure black #000000.",
+    "Voice colours stay fixed per voice for a whole episode.",
+    "Glow never covers a note centre or text; text sits on top of all glow layers.",
+    "No falling notes, no Guitar-Hero lanes; time runs horizontally.",
+    "No logo intro; music starts on frame 0.",
+    "No confetti, no score, no fake tap UI."
+  ]
+}

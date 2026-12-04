@@ -1,0 +1,10 @@
+{
+  "_comment": "preview = full-length low-res check render; final = delivery master. Layout is authored at 1080x1920 and scaled.",
+  "presets": {
+    "preview": {"width": 540, "height": 960, "fps": 30, "crf": 26, "x264Preset": "veryfast", "audioBitrate": "160k"},
+    "final": {"width": 1080, "height": 1920, "fps": 60, "crf": 16, "x264Preset": "slow", "audioBitrate": "320k"},
+    "final30": {"width": 1080, "height": 1920, "fps": 30, "crf": 16, "x264Preset": "slow", "audioBitrate": "320k"}
+  },
+  "browserExecutable": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+  "concurrency": 4
+}

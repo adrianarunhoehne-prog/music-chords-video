@@ -1,0 +1,348 @@
+{
+  "cases": [
+    {
+      "id": "bench-a-minor-triads",
+      "preset": "orchestral",
+      "trueKey": "A minor",
+      "trueBpm": 96,
+      "estKeyKS": "A minor",
+      "estKeyEssentia": "A minor",
+      "keyCorrect": true,
+      "estBpm": 99.38,
+      "chordScores": {
+        "thirds": 0.9338,
+        "tetrads": 0.4369,
+        "root": 0.9338,
+        "mirex": 0.9957,
+        "majmin": 0.9338,
+        "majmin_inv": 0.9338,
+        "sevenths": 0.4369,
+        "sevenths_inv": 0.4369
+      },
+      "noteScores": {
+        "precision": 0.0667,
+        "recall": 0.339,
+        "f1": 0.1114
+      },
+      "levels": {
+        "high": 5,
+        "medium": 1,
+        "low": 9
+      },
+      "confidenceCheck": {
+        "medium": {
+          "n": 1,
+          "rootOk": 1,
+          "exactOk": 1
+        },
+        "low": {
+          "n": 9,
+          "rootOk": 8,
+          "exactOk": 0
+        },
+        "high": {
+          "n": 5,
+          "rootOk": 5,
+          "exactOk": 5
+        }
+      },
+      "estimated": [
+        "Am@0.00",
+        "Fmaj7@2.51",
+        "Cmaj7@5.02",
+        "Gmaj7@7.52",
+        "Am@9.98",
+        "Dm@12.49",
+        "Emaj7@15.00",
+        "Am@17.51",
+        "Fmaj7@22.52",
+        "Cmaj7@24.98",
+        "Gmaj7@27.49",
+        "Am@30.00",
+        "Dm@32.51",
+        "Emaj7@35.02",
+        "Fmaj7@37.52"
+      ],
+      "reference": [
+        "Am@0.00",
+        "F@2.50",
+        "C@5.00",
+        "G@7.50",
+        "Am@10.00",
+        "Dm@12.50",
+        "E7@15.00",
+        "Am@17.50",
+        "Am@20.00",
+        "F@22.50",
+        "C@25.00",
+        "G@27.50",
+        "Am@30.00",
+        "Dm@32.50",
+        "E7@35.00",
+        "Am@37.50"
+      ]
+    },
+    {
+      "id": "bench-eb-sevenths",
+      "preset": "signature_emotional",
+      "trueKey": "Eb major",
+      "trueBpm": 84,
+      "estKeyKS": "Eb major",
+      "estKeyEssentia": "Eb major",
+      "keyCorrect": true,
+      "estBpm": 86.13,
+      "chordScores": {
+        "thirds": 0.934,
+        "tetrads": 0.8087,
+        "root": 0.9965,
+        "mirex": 0.9359,
+        "majmin": 0.9162,
+        "majmin_inv": 0.9162,
+        "sevenths": 0.7825,
+        "sevenths_inv": 0.7825
+      },
+      "noteScores": {
+        "precision": 0.08,
+        "recall": 0.4762,
+        "f1": 0.137
+      },
+      "levels": {
+        "high": 0,
+        "medium": 0,
+        "low": 16
+      },
+      "confidenceCheck": {
+        "low": {
+          "n": 16,
+          "rootOk": 16,
+          "exactOk": 7
+        }
+      },
+      "estimated": [
+        "Ebmaj7@0.00",
+        "Cm9@2.88",
+        "Fm9@5.71",
+        "Bb7sus4@8.59",
+        "Bbmaj7@11.80",
+        "Gm9@14.30",
+        "Csus2@17.14",
+        "Abmaj7@20.02",
+        "Ebmaj7@22.85",
+        "Cm9@25.73",
+        "Fm9@28.56",
+        "Bb7sus4@31.44",
+        "Bbmaj7@34.27",
+        "Gm9@37.15",
+        "Cm9@39.98",
+        "Abmaj7@42.86"
+      ],
+      "reference": [
+        "Ebmaj7@0.00",
+        "Cm7@2.86",
+        "Fm7@5.71",
+        "Bb7sus4@8.57",
+        "Bb7@11.43",
+        "Gm7@14.29",
+        "Cm9@17.14",
+        "Abmaj7@20.00",
+        "Ebmaj7@22.86",
+        "Cm7@25.71",
+        "Fm7@28.57",
+        "Bb7sus4@31.43",
+        "Bb7@34.29",
+        "Gm7@37.14",
+        "Cm9@40.00",
+        "Abmaj7@42.86"
+      ]
+    },
+    {
+      "id": "bench-e-inversions",
+      "preset": "digital_atmos",
+      "trueKey": "E major",
+      "trueBpm": 110,
+      "estKeyKS": "E major",
+      "estKeyEssentia": "E major",
+      "keyCorrect": true,
+      "estBpm": 107.67,
+      "chordScores": {
+        "thirds": 0.7401,
+        "tetrads": 0.2493,
+        "root": 0.7401,
+        "mirex": 0.7401,
+        "majmin": 0.8458,
+        "majmin_inv": 0.8458,
+        "sevenths": 0.2849,
+        "sevenths_inv": 0.2849
+      },
+      "noteScores": {
+        "precision": 0.2527,
+        "recall": 0.8846,
+        "f1": 0.3932
+      },
+      "levels": {
+        "high": 2,
+        "medium": 1,
+        "low": 11
+      },
+      "confidenceCheck": {
+        "low": {
+          "n": 11,
+          "rootOk": 9,
+          "exactOk": 2
+        },
+        "high": {
+          "n": 2,
+          "rootOk": 2,
+          "exactOk": 2
+        },
+        "medium": {
+          "n": 1,
+          "rootOk": 1,
+          "exactOk": 0
+        }
+      },
+      "estimated": [
+        "Emaj7@0.00",
+        "Bmaj7/D#@2.18",
+        "C#m@4.37",
+        "Amaj7@6.55",
+        "Emaj7/G#@8.73",
+        "F#m7@10.91",
+        "A#sus2@13.10",
+        "Emaj7@17.46",
+        "Bmaj7/D#@19.92",
+        "C#m@21.83",
+        "Amaj7@24.01",
+        "Emaj7/G#@26.19",
+        "F#m7@28.37",
+        "A#sus2@30.56"
+      ],
+      "reference": [
+        "E@0.00",
+        "B/D#@2.18",
+        "C#m@4.36",
+        "A@6.55",
+        "E/G#@8.73",
+        "F#m7@10.91",
+        "Bsus4@13.09",
+        "B@15.27",
+        "E@17.45",
+        "B/D#@19.64",
+        "C#m@21.82",
+        "A@24.00",
+        "E/G#@26.18",
+        "F#m7@28.36",
+        "Bsus4@30.55",
+        "B@32.73"
+      ]
+    },
+    {
+      "id": "bench-d-color",
+      "preset": "signature_emotional",
+      "trueKey": "D major",
+      "trueBpm": 76,
+      "estKeyKS": "B minor",
+      "estKeyEssentia": "B minor",
+      "keyCorrect": false,
+      "estBpm": 76.0,
+      "chordScores": {
+        "thirds": 0.8235,
+        "tetrads": 0.8235,
+        "root": 0.8235,
+        "mirex": 0.9485,
+        "majmin": 0.7843,
+        "majmin_inv": 0.7843,
+        "sevenths": 0.7411,
+        "sevenths_inv": 0.7411
+      },
+      "noteScores": {
+        "precision": 0.0895,
+        "recall": 0.46,
+        "f1": 0.1498
+      },
+      "levels": {
+        "high": 0,
+        "medium": 2,
+        "low": 14
+      },
+      "confidenceCheck": {
+        "low": {
+          "n": 14,
+          "rootOk": 12,
+          "exactOk": 10
+        },
+        "medium": {
+          "n": 2,
+          "rootOk": 2,
+          "exactOk": 2
+        }
+      },
+      "estimated": [
+        "Dmaj7@0.00",
+        "D7@3.16",
+        "Gmaj7@6.32",
+        "A6@9.47",
+        "F#m7b5@12.63",
+        "B7@16.16",
+        "Em9@19.32",
+        "Asus2@22.48",
+        "Dmaj7@25.26",
+        "D7@28.42",
+        "Gmaj7@31.95",
+        "A6@34.74",
+        "F#m7b5@37.89",
+        "B7@41.42",
+        "Em9@44.58",
+        "Asus2@47.74"
+      ],
+      "reference": [
+        "Dmaj9@0.00",
+        "Bm7@3.16",
+        "Gmaj7@6.32",
+        "A6@9.47",
+        "F#m7b5@12.63",
+        "B7@15.79",
+        "Em9@18.95",
+        "Asus2@22.11",
+        "Dmaj9@25.26",
+        "Bm7@28.42",
+        "Gmaj7@31.58",
+        "A6@34.74",
+        "F#m7b5@37.89",
+        "B7@41.05",
+        "Em9@44.21",
+        "Asus2@47.37"
+      ]
+    }
+  ],
+  "meanChordScores": {
+    "thirds": 0.8579,
+    "tetrads": 0.5796,
+    "root": 0.8735,
+    "mirex": 0.9051,
+    "majmin": 0.87,
+    "majmin_inv": 0.87,
+    "sevenths": 0.5614,
+    "sevenths_inv": 0.5614
+  },
+  "confidenceByLevel": {
+    "medium": {
+      "n": 4,
+      "rootOk": 4,
+      "exactOk": 3
+    },
+    "low": {
+      "n": 50,
+      "rootOk": 45,
+      "exactOk": 19
+    },
+    "high": {
+      "n": 7,
+      "rootOk": 7,
+      "exactOk": 7
+    }
+  },
+  "meanNoteF1": 0.1978,
+  "keyAccuracy": 0.75,
+  "limitations": "synthetic, drum-free, vocal-free audio from our own synthesizer; real mixes will score lower"
+}

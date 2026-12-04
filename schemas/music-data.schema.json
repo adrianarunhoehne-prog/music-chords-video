@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://letsbreakdown.adrian/schemas/music-data/1.0.0",
+  "title": "MusicData",
+  "description": "Single source of truth for one episode's music: audio reconstruction, voice lines, note dots, chord labels and explanations are all derived from this file.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "revision", "kind", "source", "timebase", "tempo", "key", "voices", "chords", "noteEvents"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-_]*$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "title": {"type": "string"},
+    "kind": {"enum": ["test", "song", "reimagined"]},
+    "source": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["synthetic", "audio", "midi", "manual"]},
+        "file": {"type": "string"},
+        "sha256": {"type": "string"},
+        "excerpt": {"type": "object", "properties": {"start": {"type": "number"}, "end": {"type": "number"}}},
+        "description": {"type": "string"}
+      }
+    },
+    "timebase": {
+      "type": "object",
+      "required": ["sampleRate", "durationSec"],
+      "properties": {
+        "sampleRate": {"type": "integer", "enum": [44100, 48000]},
+        "durationSec": {"type": "number", "exclusiveMinimum": 0},
+        "loop": {"type": "boolean", "description": "true = the timeline is cyclic (seamless loop)"}
+      }
+    },
+    "tempo": {
+      "type": "object",
+      "required": ["bpm", "beatsPerBar"],
+      "properties": {
+        "bpm": {"type": "number", "exclusiveMinimum": 20, "maximum": 300},
+        "beatsPerBar": {"type": "integer", "minimum": 1, "maximum": 16},
+        "beatUnit": {"type": "integer", "enum": [2, 4, 8]},
+        "offsetSec": {"type": "number", "description": "time of beat 0 (first downbeat)"},
+        "source": {"type": "string"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "key": {
+      "type": "object",
+      "required": ["tonic", "mode"],
+      "properties": {
+        "tonic": {"type": "string", "pattern": "^[A-G](#|b)?$"},
+        "mode": {"enum": ["major", "minor"]},
+        "source": {"type": "string"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "voices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "role": {"enum": ["bass", "harmony", "melody"]},
+          "label": {"type": "string"},
+          "colorIndex": {"type": "integer", "minimum": 0},
+          "audible": {"type": "boolean", "default": true}
+        }
+      }
+    },
+    "chords": {"type": "array", "items": {"$ref": "#/$defs/chordEvent"}},
+    "noteEvents": {"type": "array", "items": {"$ref": "#/$defs/noteEvent"}},
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "start", "end"],
+        "properties": {
+          "id": {"type": "string"}, "label": {"type": "string"},
+          "start": {"type": "number", "minimum": 0}, "end": {"type": "number"},
+          "arrangement": {"type": "string"}
+        }
+      }
+    },
+    "analysisSummary": {"type": "object"},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["revision", "date", "change"],
+        "properties": {
+          "revision": {"type": "integer"}, "date": {"type": "string"},
+          "author": {"type": "string"}, "change": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "classification": {
+      "enum": ["detected_chord", "transcribed_notes", "reconstructed_voicing", "simplified_arrangement",
+               "unverified_hypothesis", "authored_test_data", "reimagined_harmony", "didactic_reconstruction"]
+    },
+    "confidence": {
+      "type": "object",
+      "required": ["level", "basis"],
+      "properties": {
+        "level": {"enum": ["high", "medium", "low", "none", "ground_truth"]},
+        "basis": {"type": "string"},
+        "score": {"type": ["number", "null"]},
+        "calibrated": {"const": false, "description": "scores are heuristic, never calibrated probabilities"}
+      }
+    },
+    "chordEvent": {
+      "type": "object",
+      "required": ["id", "start", "end", "symbol", "root", "bass", "quality", "pitchClasses", "classification", "confidence", "verification"],
+      "properties": {
+        "id": {"type": "string"},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number"},
+        "startBeat": {"type": "number"},
+        "endBeat": {"type": "number"},
+        "bar": {"type": "integer", "minimum": 1},
+        "beatInBar": {"type": "number"},
+        "symbol": {"type": "string"},
+        "display": {"type": "string"},
+        "root": {"type": "string"},
+        "bass": {"type": "string"},
+        "quality": {"type": "string"},
+        "qualityName": {"type": "string"},
+        "inversion": {"type": ["integer", "string"]},
+        "pitchClasses": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 11}},
+        "tones": {"type": "array"},
+        "function": {"type": "object"},
+        "detectedNotes": {
+          "type": "array",
+          "items": {"type": "object", "required": ["midi"], "properties": {
+            "midi": {"type": "integer"}, "name": {"type": "string"}, "salience": {"type": "number"}}}
+        },
+        "voicing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["voiceId", "midi", "name"],
+            "properties": {
+              "voiceId": {"type": "string"},
+              "midi": {"type": "integer", "minimum": 0, "maximum": 127},
+              "name": {"type": "string", "pattern": "^[A-G](##|bb|#|b)?-?[0-9]$"},
+              "display": {"type": "string"},
+              "octave": {"type": "integer"},
+              "role": {"type": "string"},
+              "velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+              "commonTone": {"type": "boolean"},
+              "movement": {"type": ["integer", "null"], "description": "semitones moved from the previous chord in this voice; null = voice enters"}
+            }
+          }
+        },
+        "voicingClassification": {"$ref": "#/$defs/classification"},
+        "classification": {"$ref": "#/$defs/classification"},
+        "sources": {"type": "array", "items": {"type": "object"}},
+        "alternatives": {"type": "array", "items": {"type": "object"}},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "verification": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {"enum": ["verified", "needs_review", "conflict", "unverified", "not_applicable", "approved"]},
+            "notes": {"type": "string"}
+          }
+        },
+        "explanation": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "noteEvent": {
+      "type": "object",
+      "required": ["id", "voiceId", "start", "end", "midi", "name", "velocity"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "voiceId": {"type": "string"},
+        "chordId": {"type": ["string", "null"]},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number"},
+        "midi": {"type": "integer", "minimum": 0, "maximum": 127},
+        "name": {"type": "string", "pattern": "^[A-G](##|bb|#|b)?-?[0-9]$"},
+        "display": {"type": "string"},
+        "velocity": {"type": "integer", "minimum": 1, "maximum": 127},
+        "classification": {"$ref": "#/$defs/classification"},
+        "tiedFromPrevious": {"type": "boolean"},
+        "articulation": {"enum": ["sustain", "restrike", "build", "pulse"]}
+      }
+    }
+  }
+}

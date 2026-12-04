@@ -1,0 +1,11 @@
+{
+  "_comment": "Pixels on a 1080x1920 canvas. Sources (Dec 2026 web research, marketing guides - not official platform docs; verify in each app's preview): TikTok top 108 / bottom 320 / right 120 / left 60; Instagram Reels top 210 / bottom 310 / right 84; YouTube Shorts top 120 / bottom 300 / right 96. Some guides put the top overlay band at 250-290 px, so the master uses a conservative union with extra margin.",
+  "reference": {"width": 1080, "height": 1920},
+  "platforms": {
+    "tiktok": {"top": 108, "bottom": 320, "left": 60, "right": 120},
+    "instagram_reels": {"top": 210, "bottom": 310, "left": 48, "right": 84},
+    "youtube_shorts": {"top": 120, "bottom": 300, "left": 48, "right": 96}
+  },
+  "master": {"top": 230, "bottom": 400, "left": 64, "right": 140,
+             "note": "union of all platforms + margin; all text, note labels, chord names and answers must stay inside"}
+}

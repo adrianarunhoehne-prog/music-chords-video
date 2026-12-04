@@ -1,0 +1,10 @@
+{
+  "_comment": "Variable song palettes (starting points, not genre rules). voices[i] is used for voice colorIndex i (bass = index 0). Chosen per episode via episode.json 'mood'.",
+  "palettes": {
+    "emotional": {"name": "Emotional", "bass": "#FF9F5A", "voices": ["#FF9F5A", "#8E7CFF", "#5AA8FF", "#FF7EB6", "#C9A7FF", "#7FD8FF"], "accent": "#B9A8FF", "glow": 1.0},
+    "nostalgic": {"name": "Nostalgic", "bass": "#E8A33D", "voices": ["#E8A33D", "#FFD27A", "#B98CFF", "#F2B880", "#9C8CFF", "#FFE3A3"], "accent": "#FFD27A", "glow": 0.9},
+    "dark_pop": {"name": "Dark Pop", "bass": "#E5304F", "voices": ["#E5304F", "#FF3DAE", "#3D7BFF", "#B03DFF", "#FF6A7F", "#5AA0FF"], "accent": "#FF3DAE", "glow": 1.05},
+    "euphoric": {"name": "Euphoric", "bass": "#2EE6A6", "voices": ["#2EE6A6", "#22D3EE", "#9B6CFF", "#7CFF6B", "#5FB8FF", "#D06CFF"], "accent": "#22D3EE", "glow": 1.1},
+    "atmospheric": {"name": "Atmospheric", "bass": "#7FD1FF", "voices": ["#7FD1FF", "#43E0D0", "#B9A8FF", "#9FE7FF", "#8C9CFF", "#C4F5EC"], "accent": "#9FE7FF", "glow": 0.95}
+  }
+}
