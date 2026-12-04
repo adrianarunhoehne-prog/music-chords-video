@@ -1,5 +1,6 @@
 # --- environments -------------------------------------------------------------
 .venv/
+.venv-demucs/
 node_modules/
 __pycache__/
 *.pyc
