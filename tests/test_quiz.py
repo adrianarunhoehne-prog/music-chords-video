@@ -36,3 +36,28 @@ def test_banned_phrasing_rejected(quiz, q):
 
 def test_melody_and_scoring_flags(quiz):
     assert quiz.get("melody") is False and quiz.get("scoring") is False
+
+
+def test_comment_mode_has_no_options_and_no_reveal():
+    q = {"answerMode": "comments", "question": "Which song is it? Guess in the comments.", "options": [],
+         "revealAt": None, "difficulty": "medium", "melody": False, "scoring": False}
+    assert validate_quiz(q)[0] == []
+    assert validate_quiz({**q, "options": [{"label": "A", "text": "Song", "correct": True}]})[0]
+    assert validate_quiz({**q, "revealAt": 14.0})[0]
+
+
+def test_comment_mode_storyboard_never_names_the_song():
+    import json
+    from lbe.arrangement import build_from_progression
+    from lbe.storyboard import build_storyboard
+    spec = {"id": "t", "title": "Secret Title", "kind": "test", "bpm": 120.0, "beatsPerBar": 4, "key": "C major",
+            "progression": [{"symbol": s, "beats": 4} for s in ["C", "Am", "F", "G"] * 8],
+            "form": [{"label": "x", "slice": [0, 32]}], "loop": True}
+    music = build_from_progression(spec)
+    creative = {"answerMode": "comments", "hook": "Name this hit without the melody.",
+                "question": "Which song is it? Guess in the comments.", "difficulty": "medium",
+                "options": [{"text": "Secret Title", "correct": True}], "answerReveal": {"title": "Secret Title"}}
+    sb = build_storyboard(music, {"id": "t", "format": "guess-the-song"}, creative)
+    assert not any(s["type"] in ("quiz", "countdown", "reveal") for s in sb["scenes"])
+    assert sb["quiz"]["options"] == [] and sb["quiz"]["revealAt"] is None
+    assert "Secret Title" not in json.dumps(sb["scenes"])

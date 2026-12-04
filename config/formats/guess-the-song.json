@@ -13,5 +13,19 @@
     {"type": "highlight", "target": [50, 62], "layout": "focus", "retention": "one aha-moment, built step by step"},
     {"type": "loop", "target": [62, 66], "layout": "hook", "retention": "overlays return to the opening state for a seamless loop"}
   ],
-  "rules": {"revealWindowSec": [10, 15], "answerCount": [2, 4], "melodyAllowed": false, "scoring": false}
+  "rules": {"revealWindowSec": [10, 15], "answerCount": [2, 4], "melodyAllowed": false, "scoring": false},
+  "variants": {
+    "comments": {
+      "_comment": "creative.json answerMode 'comments' (owner decision 2026-12-04): no answer options and no reveal in the video; viewers guess in the comments. The song name never appears on screen.",
+      "scenes": [
+        {"type": "hook", "target": [0, 3], "layout": "hook", "retention": "music + visualization from frame 0, one short question"},
+        {"type": "prompt", "target": [3, 14], "layout": "hook", "retention": "the question and the invitation to guess in the comments stay while the progression continues"},
+        {"type": "chord-breakdown", "target": [14, 34], "layout": "breakdown", "retention": "progressive reveal of the harmony (never the song name): chord names, notes, functions"},
+        {"type": "voice-leading", "target": [34, 50], "layout": "focus", "retention": "perspective change: closer view of moving lines, common tones"},
+        {"type": "highlight", "target": [50, 62], "layout": "focus", "retention": "one aha-moment, built step by step"},
+        {"type": "loop", "target": [62, 66], "layout": "hook", "retention": "overlays return to the opening state for a seamless loop"}
+      ],
+      "rules": {"answerCount": [0, 0], "reveal": false, "melodyAllowed": false, "scoring": false}
+    }
+  }
 }

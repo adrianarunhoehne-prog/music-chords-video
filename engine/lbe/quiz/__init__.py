@@ -13,6 +13,25 @@ def validate_quiz(quiz: dict, *, fmt: str = "guess-the-song", music: dict | None
                   reveal_window: tuple[float, float] = (10.0, 15.0)) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
     opts = quiz.get("options", [])
+    if quiz.get("answerMode", "options") == "comments":
+        # viewers guess in the comments: nothing on screen may give the answer away
+        if opts:
+            errors.append("answer mode 'comments' shows no answer options")
+        if quiz.get("revealAt") is not None:
+            errors.append("answer mode 'comments' has no reveal")
+        if not quiz.get("question", "").strip():
+            errors.append("a question is required")
+        for pat in BANNED_PATTERNS:
+            if re.search(pat, quiz.get("question", ""), flags=re.I):
+                errors.append(f"banned phrasing (invented statistic, scoring or fake interaction): /{pat}/")
+        if quiz.get("scoring"):
+            errors.append("scoring is not allowed")
+        if fmt == "guess-the-song" and (quiz.get("melody") or (music is not None and any(
+                {v["id"]: v["role"] for v in music["voices"]}.get(n["voiceId"]) == "melody" for n in music["noteEvents"]))):
+            errors.append("guess-the-song audio must not contain the melody")
+        if quiz.get("difficulty") not in ("easy", "medium", "hard"):
+            errors.append("difficulty must be easy, medium or hard")
+        return errors, warnings
     if not 2 <= len(opts) <= 4:
         errors.append(f"needs 2-4 answer options, has {len(opts)}")
     correct = [o for o in opts if o.get("correct")]

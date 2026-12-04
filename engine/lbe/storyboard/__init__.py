@@ -27,10 +27,12 @@ OVERLAYS = {
     "highlight":       {"hookText": False, "chordLabel": True, "chordSmall": False, "noteLabels": True, "keyBpm": True,
                         "quiz": False, "countdown": False, "roman": True, "commonTones": True, "movement": False, "timeline": True,
                         "intervalRoles": True},
+    "prompt":          {"hookText": True, "chordLabel": True, "chordSmall": True, "noteLabels": False, "keyBpm": False,
+                        "quiz": True, "countdown": False, "roman": False, "commonTones": False, "movement": False, "timeline": False},
     "loop":            {"hookText": True, "chordLabel": True, "chordSmall": True, "noteLabels": False, "keyBpm": False,
                         "quiz": False, "countdown": False, "roman": False, "commonTones": False, "movement": False, "timeline": False},
 }
-CAMERA = {"hook": 1.0, "quiz": 1.0, "countdown": 1.0, "reveal": 1.0, "chord-breakdown": 1.0,
+CAMERA = {"hook": 1.0, "prompt": 1.0, "quiz": 1.0, "countdown": 1.0, "reveal": 1.0, "chord-breakdown": 1.0,
           "voice-leading": 1.18, "highlight": 1.12, "loop": 1.0}
 
 
@@ -49,6 +51,11 @@ def _chords_in(music: dict, a: float, b: float) -> list[dict]:
 
 def build_storyboard(music: dict, episode: dict, creative: dict) -> dict:
     fmt = load_format(episode["format"])
+    mode = creative.get("answerMode", "options")
+    if mode != "options":
+        if mode not in fmt.get("variants", {}):
+            raise ValueError(f"format {episode['format']} has no '{mode}' variant")
+        fmt = {**fmt, **fmt["variants"][mode]}
     dur = music["timebase"]["durationSec"]
     key_text = f"{music['key']['tonic']} {music['key']['mode']}"
     starts = sorted({round(c["start"], 6) for c in music["chords"]} | {round(dur, 6)})
@@ -78,7 +85,7 @@ def build_storyboard(music: dict, episode: dict, creative: dict) -> dict:
         typ = sc["type"]
         if typ in ("hook", "quiz", "countdown", "loop"):
             texts.append({"role": "hook", "text": creative["hook"], "start": a, "end": b})
-        if typ == "quiz" or typ == "countdown":
+        if typ in ("quiz", "countdown", "prompt"):
             texts.append({"role": "question", "text": creative.get("question", ""), "start": a, "end": b})
         if typ == "reveal":
             rv = creative.get("answerReveal", {})
@@ -135,6 +142,7 @@ def build_storyboard(music: dict, episode: dict, creative: dict) -> dict:
             "animation": {
                 "hook": "visualization already running on frame 0; hook text visible immediately",
                 "quiz": "answer cards rise in one by one (spring), 0.15 s apart",
+                "prompt": "question fades in under the hook; no answer cards, no countdown, no reveal",
                 "countdown": "ring fills one segment per beat; number counts down per beat",
                 "reveal": "correct card brightens, others fade to 35%; no sound effect",
                 "chord-breakdown": "note labels and chord functions fade in; captions per chord",
@@ -149,7 +157,9 @@ def build_storyboard(music: dict, episode: dict, creative: dict) -> dict:
         })
     quiz = {
         "question": creative.get("question", ""),
-        "options": [{"label": "ABCD"[i], "text": o["text"], "correct": bool(o["correct"])} for i, o in enumerate(creative["options"])],
+        "answerMode": mode,
+        "options": [{"label": "ABCD"[i], "text": o["text"], "correct": bool(o["correct"])}
+                    for i, o in enumerate(creative.get("options", []) if mode == "options" else [])],
         "difficulty": creative.get("difficulty", episode.get("difficulty", "medium")),
         "revealAt": next((s["start"] for s in scenes if s["type"] == "reveal"), None),
         "countdown": next(({"start": s["start"], "end": s["end"]} for s in scenes if s["type"] == "countdown"), None),
@@ -176,7 +186,8 @@ def storyboard_markdown(sb: dict) -> str:
         lines.append("")
     q = sb["quiz"]
     lines += ["## Quiz", "", f"- Question: {q['question']} (difficulty {q['difficulty']})",
-              f"- Reveal at {q['revealAt']:.2f} s; countdown {q['countdown']}"]
+              (f"- Reveal at {q['revealAt']:.2f} s; countdown {q['countdown']}" if q.get("revealAt") is not None
+               else f"- Answer mode: {q.get('answerMode', 'options')} – no answer options, no reveal in the video")]
     for o in q["options"]:
         lines.append(f"- {o['label']}: {o['text']}{'  ✓' if o['correct'] else ''}")
     return "\n".join(lines) + "\n"

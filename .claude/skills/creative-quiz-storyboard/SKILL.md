@@ -10,6 +10,8 @@ description: Write English hooks, quiz questions, 2–4 answer options, difficul
   reveal 10–15 s, no melody voices, no scoring/points/"tap"/"only 3% can…" phrasing.
   Wrong answers must be plausible (same era/genre/feel) – human check, listed as NOT TESTED in QA.
 - Difficulty is editorial (easy/medium/hard), never a fake statistic.
+- `answerMode: "comments"` (owner's choice per episode): no options, no countdown, no reveal; the
+  song name must not appear anywhere on screen; the question invites guesses in the comments.
 - `lbe storyboard <id>` → `storyboard.json` (machine-readable scenes snapped to chord starts,
   overlays, camera, captions, quiz timing) + `storyboard.md` (readable timeline).
   Retention template (`config/formats/guess-the-song.json`): hook 0–3.3 s, quiz, countdown,

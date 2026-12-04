@@ -106,6 +106,16 @@ to imitate the record: where the original bass sits an octave lower, a sub-oscil
 written bass note stays the defined pitch shown in the video. Presets are generic designs; no claim that
 they reproduce a specific instrument.
 
+Guess the Song, answer mode `comments` (owner decision 2026-12-04, Housewife): "Nee, die Antworten sollen gar
+nicht in dem Video stehen. Die sollen kommentieren." and, asked about a reveal, "Gar nicht auflösen". No
+answer options, no countdown and no reveal; the song name never appears on screen; the question invites
+guesses in the comments (a real interaction, not a fake tap or score). This deviates from the reveal in §32
+by the owner's choice. creative.json `answerMode: "comments"`; the format's `variants.comments` scenes:
+hook, prompt, chord breakdown, voice leading, highlight, loop. The default (`options`) is unchanged.
+
+Explanation texts describe the actual voicing: "only the bass moves" is written only when every upper
+voice keeps its note; otherwise the caption names the notes that stay.
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness

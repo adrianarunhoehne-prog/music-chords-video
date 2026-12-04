@@ -117,6 +117,20 @@ def special_moves(chords: list[dict], key_text: str) -> list[dict]:
         if (ra.startswith("V7") or ra.startswith("V9")) and rb.startswith("I"):
             out.append({"type": "authentic-cadence", "index": i, "text": f"{_d(ca.symbol)} → {_d(cb.symbol)}: dominant to tonic."})
         if set(ca.pitch_classes) - {ca.bass_pc} <= set(cb.pitch_classes) and ca.bass_pc != cb.bass_pc:
-            out.append({"type": "shared-upper-structure", "index": i,
-                        "text": f"{_d(ca.symbol)} and {_d(cb.symbol)} share their upper notes. Only the bass moves."})
+            # the text must describe the actual voicing: "only the bass moves" only when every
+            # upper voice really keeps its note
+            ua = {v["voiceId"]: v for v in a.get("voicing", []) if v["voiceId"] != "bass"}
+            ub = {v["voiceId"]: v for v in b.get("voicing", []) if v["voiceId"] != "bass"}
+            held = sorted((v for k, v in ua.items() if k in ub and ub[k]["midi"] == v["midi"]), key=lambda v: v["midi"])
+            if ua and len(held) == len(ua) == len(ub):
+                text = f"{_d(ca.symbol)} and {_d(cb.symbol)} share their upper notes. Only the bass moves."
+            elif len(held) >= 2:
+                names = [_d(v.get("display", v["name"])) for v in held]
+                moving = len(ub) - len(held)
+                text = (f"{_d(ca.symbol)} → {_d(cb.symbol)}: {', '.join(names[:-1])} and {names[-1]} stay. "
+                        f"Only the bass and {'one more voice' if moving == 1 else f'{moving} more voices'} move.")
+            else:
+                text = None
+            if text:
+                out.append({"type": "shared-upper-structure", "index": i, "text": text})
     return out

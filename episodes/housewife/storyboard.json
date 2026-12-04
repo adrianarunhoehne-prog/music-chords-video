@@ -52,17 +52,19 @@
       ]
     },
     {
-      "id": "scene02-quiz",
-      "type": "quiz",
+      "id": "scene02-prompt",
+      "type": "prompt",
       "start": 3.609022,
-      "end": 9.022556,
-      "musicalBasis": "F♯ → D♯7 → Emaj7",
+      "end": 14.43609,
+      "musicalBasis": "F♯ → D♯7 → Emaj7 → G♯m7 → F♯",
       "chordIds": [
         "c003",
         "c004",
-        "c005"
+        "c005",
+        "c006",
+        "c007"
       ],
-      "layout": "quiz",
+      "layout": "hook",
       "overlays": {
         "hookText": true,
         "chordLabel": true,
@@ -78,138 +80,36 @@
       },
       "texts": [
         {
-          "role": "hook",
-          "text": "Name this hit without the melody.",
-          "start": 3.609022,
-          "end": 9.022556
-        },
-        {
           "role": "question",
-          "text": "Which song is this?",
+          "text": "Which song is it? Guess in the comments.",
           "start": 3.609022,
-          "end": 9.022556
+          "end": 14.43609
         }
       ],
       "camera": {
         "zoom": 1.0
       },
-      "animation": "answer cards rise in one by one (spring), 0.15 s apart",
+      "animation": "question fades in under the hook; no answer cards, no countdown, no reveal",
       "palette": "emotional",
       "transitionIn": "layout morph 0.6 s (eased)",
-      "retention": "answer options appear one by one while the progression continues",
+      "retention": "the question and the invitation to guess in the comments stay while the progression continues",
       "audioEvents": [
         "3.609s chord F♯ (5 notes)",
         "6.316s chord D♯7 (5 notes)",
-        "7.218s chord Emaj7 (5 notes)"
-      ]
-    },
-    {
-      "id": "scene03-countdown",
-      "type": "countdown",
-      "start": 9.022556,
-      "end": 14.43609,
-      "musicalBasis": "G♯m7 → F♯",
-      "chordIds": [
-        "c006",
-        "c007"
-      ],
-      "layout": "quiz",
-      "overlays": {
-        "hookText": true,
-        "chordLabel": true,
-        "chordSmall": true,
-        "noteLabels": false,
-        "keyBpm": false,
-        "quiz": true,
-        "countdown": true,
-        "roman": false,
-        "commonTones": false,
-        "movement": false,
-        "timeline": false
-      },
-      "texts": [
-        {
-          "role": "hook",
-          "text": "Name this hit without the melody.",
-          "start": 9.022556,
-          "end": 14.43609
-        },
-        {
-          "role": "question",
-          "text": "Which song is this?",
-          "start": 9.022556,
-          "end": 14.43609
-        }
-      ],
-      "camera": {
-        "zoom": 1.0
-      },
-      "animation": "ring fills one segment per beat; number counts down per beat",
-      "palette": "emotional",
-      "transitionIn": "layout morph 0.6 s (eased)",
-      "retention": "beat-synced countdown ring builds tension",
-      "audioEvents": [
+        "7.218s chord Emaj7 (5 notes)",
         "9.023s chord G♯m7 (5 notes)",
         "10.827s chord F♯ (5 notes)"
       ]
     },
     {
-      "id": "scene04-reveal",
-      "type": "reveal",
+      "id": "scene03-chord-breakdown",
+      "type": "chord-breakdown",
       "start": 14.43609,
-      "end": 18.045113,
-      "musicalBasis": "Emaj7 → C♯m7",
+      "end": 32.481203,
+      "musicalBasis": "Emaj7 → C♯m7 → G♯m7 → F♯ → Emaj7 → G♯m7 → F♯ → Emaj7 → G♯m7",
       "chordIds": [
         "c008",
-        "c009"
-      ],
-      "layout": "quiz",
-      "overlays": {
-        "hookText": false,
-        "chordLabel": true,
-        "chordSmall": true,
-        "noteLabels": false,
-        "keyBpm": false,
-        "quiz": true,
-        "countdown": false,
-        "roman": false,
-        "commonTones": false,
-        "movement": false,
-        "timeline": false
-      },
-      "texts": [
-        {
-          "role": "revealTitle",
-          "text": "Housewife",
-          "start": 14.43609,
-          "end": 18.045113
-        },
-        {
-          "role": "revealSubtitle",
-          "text": "Tate McRae",
-          "start": 14.43609,
-          "end": 18.045113
-        }
-      ],
-      "camera": {
-        "zoom": 1.0
-      },
-      "animation": "correct card brightens, others fade to 35%; no sound effect",
-      "palette": "emotional",
-      "transitionIn": "layout morph 0.6 s (eased)",
-      "retention": "only the correct answer lights up; music flows on",
-      "audioEvents": [
-        "14.436s chord Emaj7 (5 notes)",
-        "16.241s chord C♯m7 (5 notes)"
-      ]
-    },
-    {
-      "id": "scene05-chord-breakdown",
-      "type": "chord-breakdown",
-      "start": 18.045113,
-      "end": 32.481203,
-      "musicalBasis": "G♯m7 → F♯ → Emaj7 → G♯m7 → F♯ → Emaj7 → G♯m7",
-      "chordIds": [
+        "c009",
         "c010",
         "c011",
         "c012",
@@ -233,6 +133,20 @@
         "timeline": true
       },
       "texts": [
+        {
+          "role": "caption",
+          "text": "**Emaj7** — a soft major 7th on top.",
+          "start": 14.43609,
+          "end": 16.240601,
+          "chordId": "c008"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m7** — lifts away from home, mellow minor 7th colour.",
+          "start": 16.240601,
+          "end": 18.045113,
+          "chordId": "c009"
+        },
         {
           "role": "caption",
           "text": "**G♯m7** — home, mellow minor 7th colour.",
@@ -289,8 +203,10 @@
       "animation": "note labels and chord functions fade in; captions per chord",
       "palette": "emotional",
       "transitionIn": "layout morph 0.6 s (eased)",
-      "retention": "progressive reveal: chord names, notes, functions",
+      "retention": "progressive reveal of the harmony (never the song name): chord names, notes, functions",
       "audioEvents": [
+        "14.436s chord Emaj7 (5 notes)",
+        "16.241s chord C♯m7 (5 notes)",
         "18.045s chord G♯m7 (5 notes)",
         "19.850s chord F♯ (5 notes)",
         "21.654s chord Emaj7 (5 notes)",
@@ -301,7 +217,7 @@
       ]
     },
     {
-      "id": "scene06-voice-leading",
+      "id": "scene04-voice-leading",
       "type": "voice-leading",
       "start": 32.481203,
       "end": 48.721805,
@@ -407,7 +323,7 @@
       ]
     },
     {
-      "id": "scene07-highlight",
+      "id": "scene05-highlight",
       "type": "highlight",
       "start": 48.721805,
       "end": 62.962406,
@@ -445,7 +361,7 @@
         },
         {
           "role": "caption",
-          "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves.",
+          "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move.",
           "start": 59.548872,
           "end": 61.353384,
           "chordId": "c030",
@@ -470,7 +386,7 @@
       ]
     },
     {
-      "id": "scene08-loop",
+      "id": "scene06-loop",
       "type": "loop",
       "start": 62.962406,
       "end": 64.962406,
@@ -515,30 +431,12 @@
     }
   ],
   "quiz": {
-    "question": "Which song is this?",
-    "options": [
-      {
-        "label": "A",
-        "text": "Sports car (Tate McRae)",
-        "correct": false
-      },
-      {
-        "label": "B",
-        "text": "Housewife (Tate McRae)",
-        "correct": true
-      },
-      {
-        "label": "C",
-        "text": "Espresso (Sabrina Carpenter)",
-        "correct": false
-      }
-    ],
+    "question": "Which song is it? Guess in the comments.",
+    "answerMode": "comments",
+    "options": [],
     "difficulty": "medium",
-    "revealAt": 14.43609,
-    "countdown": {
-      "start": 9.022556,
-      "end": 14.43609
-    },
+    "revealAt": null,
+    "countdown": null,
     "melody": false,
     "scoring": false
   },
@@ -546,47 +444,47 @@
     {
       "type": "shared-upper-structure",
       "index": 1,
-      "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves."
+      "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move."
     },
     {
       "type": "shared-upper-structure",
       "index": 3,
-      "text": "F♯ and D♯7 share their upper notes. Only the bass moves."
+      "text": "F♯ → D♯7: A♯4 and C♯5 stay. Only the bass and 2 more voices move."
     },
     {
       "type": "shared-upper-structure",
       "index": 5,
-      "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves."
+      "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move."
     },
     {
       "type": "shared-upper-structure",
       "index": 12,
-      "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves."
+      "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move."
     },
     {
       "type": "shared-upper-structure",
       "index": 15,
-      "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves."
+      "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move."
     },
     {
       "type": "shared-upper-structure",
       "index": 17,
-      "text": "F♯ and D♯7 share their upper notes. Only the bass moves."
+      "text": "F♯ → D♯7: A♯4 and C♯5 stay. Only the bass and 2 more voices move."
     },
     {
       "type": "shared-upper-structure",
       "index": 19,
-      "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves."
+      "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move."
     },
     {
       "type": "shared-upper-structure",
       "index": 26,
-      "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves."
+      "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move."
     },
     {
       "type": "shared-upper-structure",
       "index": 29,
-      "text": "Emaj7 and G♯m7 share their upper notes. Only the bass moves."
+      "text": "Emaj7 → G♯m7: D♯4, G♯4 and B4 stay. Only the bass and one more voice move."
     }
   ]
 }
