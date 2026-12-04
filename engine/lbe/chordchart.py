@@ -59,6 +59,9 @@ def chord_chart(music: dict, out: Path, *, song_start: float, title: str, bar_la
     labels = {int(k): v for k, v in (bar_labels or {}).items()}
     from .arrangement import bar_sources
     srcs = {b["bar"]: b for b in bar_sources(music)}      # original song time (and bar) of each bar
+    # an arranged loop (bar plan with labels): its section labels, above the section's first bar
+    sec_labels = {int(round((s["start"] - off) / bar)) + 1: s["label"] for s in music.get("sections") or []
+                  if "sourceStart" in s and s.get("label") and len(music["sections"]) > 1}
     for k in range(1, nbars + 1):
         r, col = divmod(k - 1, 4)
         x, y = col, r + 0.1
@@ -76,7 +79,9 @@ def chord_chart(music: dict, out: Path, *, song_start: float, title: str, bar_la
         diff = [f"App: {', '.join(i[2])}" for i in items if i[2] and i[1] == "review"]
         if diff:
             ax.text(x + 0.1, y + 0.78, diff[0], color="#BFD7F0", fontsize=6.6)
-        lab = labels.get(src["sourceBar"] if src["sourceBar"] is not None else k)
+        if k in sec_labels:
+            ax.text(x + 0.06, y + 0.0, sec_labels[k], color="#FFD27A", fontsize=7.6, weight="bold")
+        lab = None if sec_labels else labels.get(src["sourceBar"] if src["sourceBar"] is not None else k)
         if lab:
             ax.text(x + 0.92, y + 0.22, lab, color="#FFD27A", fontsize=6.8, ha="right")
     for i, (kind, text) in enumerate(LEGEND):

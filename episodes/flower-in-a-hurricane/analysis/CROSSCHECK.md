@@ -8,24 +8,24 @@ Each external chord is scored against the audio of its bar (bass by CQT chroma a
 
 | Bar | Ref (app bar) | Song time | External | Other ref | Audio bass | Strongest treble | 3rd | Tones | Ext | Level |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | hooktheory | 1:05.1 | C#m | – | C/C# | G# C# E D# D | yes | 1.00 | – | **medium** |
-| 1 (beat 2.5) | hooktheory | 1:05.8 | C#m11 | – | B/C# | C# E G# F# D# | yes | 0.75 | yes | **medium** |
-| 3 | hooktheory | 1:08.9 | C#m11 | – | C# | G# C# E D# F# | yes | 0.75 | NO | **medium** |
+| 1 | hooktheory | 1:05.0 | C#m | – | A#/C# | G# C# D# E D | yes | 1.00 | – | **medium** |
+| 1 (beat 2.5) | hooktheory | 1:05.8 | C#m11 | – | B/C# | C# G# E F# D# | yes | 0.75 | yes | **medium** |
+| 3 | hooktheory | 1:08.8 | C#m11 | – | C# | G# C# E D# F# | yes | 0.75 | NO | **medium** |
 | 3 (beat 2.5) | hooktheory | 1:09.6 | Amaj7/C# | – | A#/C# | C# G# E D# F# | yes | 0.67 | yes | **low** |
 | 5 | hooktheory | 1:12.7 | C#m | – | A#/C# | C# G# D E G | yes | 1.00 | – | **medium** |
-| 5 (beat 2.5) | hooktheory | 1:13.4 | C#m11 | – | A#/C# | C# F# G# E D# | yes | 0.75 | yes | **medium** |
+| 5 (beat 2.5) | hooktheory | 1:13.4 | C#m11 | – | B/C# | C# F# G# E D# | yes | 0.75 | yes | **medium** |
 | 7 | hooktheory | 1:16.5 | A | – | A | D# B E A# C# | yes | 0.67 | – | **high** |
-| 7 (beat 2.5) | hooktheory | 1:17.2 | B | – | B | D# F# A# B D | yes | 1.00 | – | **high** |
+| 7 (beat 2.5) | hooktheory | 1:17.2 | B | – | B | D# F# B A# D | yes | 1.00 | – | **high** |
 | 7 (beat 4.0) | hooktheory | 1:17.9 | F# | – | F# | C# D# F# G# D | yes | 0.67 | – | **high** |
-| 9 | hooktheory | 1:20.3 | C#m | – | C# | G# C# E D# D | yes | 1.00 | – | **high** |
+| 9 | hooktheory | 1:20.3 | C#m | – | C# | G# C# D# E D | yes | 1.00 | – | **high** |
 | 9 (beat 2.5) | hooktheory | 1:21.0 | C#m11 | – | B/C# | C# E G# F# D# | yes | 0.75 | yes | **medium** |
 | 11 | hooktheory | 1:24.1 | C#m11 | – | A#/C# | G# C# E F# D# | yes | 0.75 | NO | **medium** |
-| 11 (beat 2.5) | hooktheory | 1:24.8 | Amaj7/C# | – | A#/C# | C# G# D# E F# | yes | 0.67 | yes | **low** |
+| 11 (beat 2.5) | hooktheory | 1:24.8 | Amaj7/C# | – | A#/C# | C# G# D# E D | yes | 0.67 | yes | **low** |
 | 13 | hooktheory | 1:27.9 | C#m | – | A#/C# | G# C# F# E G | yes | 1.00 | – | **medium** |
 | 13 (beat 2.5) | hooktheory | 1:28.6 | C#m11 | – | B/C# | C# F# G# E D# | yes | 0.75 | yes | **medium** |
 | 15 | hooktheory | 1:31.7 | A | – | A | D# E B A# C# | yes | 0.67 | – | **high** |
-| 15 (beat 2.5) | hooktheory | 1:32.5 | B | – | B | F# B D# E C# | yes | 1.00 | – | **high** |
-| 15 (beat 4.0) | hooktheory | 1:33.2 | F# | – | F# | C# G# F# D# B | yes | 0.67 | – | **high** |
+| 15 (beat 2.5) | hooktheory | 1:32.4 | B | – | B | F# B D# E C# | yes | 1.00 | – | **high** |
+| 15 (beat 4.0) | hooktheory | 1:33.1 | F# | – | F# | C# G# F# D# B | yes | 0.67 | – | **high** |
 
 Summary: 18 chord spans – high 7, medium 9, low 2, conflict 0.
 Excerpt bars without external data (automatic result kept): [17].

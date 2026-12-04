@@ -603,11 +603,18 @@ def cmd_audio(a) -> None:
     overlay = episode.get("vocalOverlay")  # original vocals: only by the owner's recorded decision
     if overlay and not overlay.get("decision"):
         sys.exit("vocalOverlay needs the owner's decision recorded in its 'decision' field")
+    layers = episode.get("originalLayers")  # original stems: only by the owner's recorded decision
+    if layers and not layers.get("decision"):
+        sys.exit("originalLayers needs the owner's decision recorded in its 'decision' field")
+    ex0 = read_json(ep / "work" / "import.json").get("analysisCopy", {}).get("excerpt", {}).get("start", 0.0) if layers else 0.0
     meta = render_audio(_read(ep, "music.json"), ep / "build" / "audio", preset=preset, forbid_melody=melody_free,
-                        vocal_overlay=overlay, ep_dir=ep)
+                        vocal_overlay=overlay, ep_dir=ep, original_layers=layers, excerpt_song_start=ex0,
+                        layer_sections=episode.get("layerSections"))
     _print({"file": meta["file"], "renderSeconds": meta["renderSeconds"], "qa": {k: v.get("status") for k, v in meta["qa"].items() if isinstance(v, dict)},
             "overall": meta["qa"]["overall"],
-            "vocalOverlay": ({k: meta["vocalOverlay"][k] for k in ("from", "to", "gainDb")} if meta["vocalOverlay"] else None)})
+            "vocalOverlay": ({k: meta["vocalOverlay"][k] for k in ("from", "to", "gainDb")} if meta["vocalOverlay"] else None),
+            "originalLayers": ([{k: x[k] for k in ("id", "from", "gainDb")} for x in meta["originalLayers"]["layers"]]
+                               if meta.get("originalLayers") else None)})
 
 
 def cmd_storyboard(a) -> None:
@@ -770,7 +777,11 @@ def cmd_package(a) -> None:
          f"(separated stem, {episode['vocalOverlay'].get('stem')}) from section {episode['vocalOverlay'].get('fromSection')} "
          "to the end, by the owner's decision (episode.json vocalOverlay). This use is NOT cleared; Content ID matching "
          "is likely (mute, block or revenue to the rights holder)." if episode.get("vocalOverlay") else
-         "- Audio in the video: re-synthesised by the lbe engine from chord/voicing data; no original recording or stem is used."),
+         ("- Audio in the video: re-synthesised by the lbe engine from chord/voicing data, PLUS ORIGINAL RECORDED AUDIO "
+          "(separated stems: " + "; ".join(f"{L['id']} in {', '.join(L['sections'])}" for L in episode["originalLayers"]["layers"])
+          + ") by the owner's decision (episode.json originalLayers). This use is NOT cleared; Content ID matching is "
+          "likely (mute, block or revenue to the rights holder)." if episode.get("originalLayers") else
+         "- Audio in the video: re-synthesised by the lbe engine from chord/voicing data; no original recording or stem is used.")),
         "- Reconstructed chords and arrangements of existing songs can still be protected material: check before publishing.",
         "- Album covers / artist photos: none used.", "- A length over 60 s does not guarantee monetisation.", ""]))
     srcs = [f"- Music source: {json.dumps(music.get('source', {}), ensure_ascii=False)}"]
@@ -788,6 +799,8 @@ def cmd_package(a) -> None:
         "- `social/` caption drafts · `docs/` chords, storyboard, QA, render info, rights, sources · `source/` reproducible inputs",
         ("- The source file is not part of this package, but the master video and audio/reconstruction.wav CONTAIN "
          "ORIGINAL VOCALS (owner decision, use not cleared – see docs/RIGHTS.md)." if episode.get("vocalOverlay")
+         else "- The source file is not part of this package, but the master video and audio/reconstruction.wav CONTAIN "
+         "ORIGINAL RECORDED AUDIO (owner decision, use not cleared – see docs/RIGHTS.md)." if episode.get("originalLayers")
          else "- Original source audio is not part of this package."), ""]))
     episode["status"]["phase"] = "packaged"
     episode["status"]["package"] = {"dir": str(out.relative_to(ROOT)), "at": _now(), "qaOverall": qa["overall"]}

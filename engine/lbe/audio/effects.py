@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pyloudnorm as pyln
-from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
+from scipy.signal import butter, fftconvolve, lfilter, resample_poly, sosfilt
 
 
 def synthetic_ir(sr: int, decay: float = 2.8, predelay: float = 0.022, damping_hz: float = 6500.0,
@@ -84,10 +84,43 @@ def ensemble(x: np.ndarray, sr: int, *, mix: float = 0.7, delay_ms: float = 9.0,
     return (x * (1 - mix) + wet * mix)
 
 
+def amp(x: np.ndarray, sr: int, *, drive: float = 2.0, bias: float = 0.08, pre_highpass_hz: float = 90.0,
+        mid_hz: float = 900.0, mid_db: float = 2.0) -> np.ndarray:
+    """Guitar amp stage: pre high-pass, mid push, asymmetric tanh soft clipping (even + odd
+    harmonics), level matched so `drive` changes the colour, not the loudness."""
+    from scipy.signal import iirpeak
+    x = highpass(x, sr, pre_highpass_hz)
+    if mid_db:
+        b, a = iirpeak(mid_hz, 0.9, fs=sr)
+        x = x + (10 ** (mid_db / 20) - 1) * lfilter(b, a, x, axis=0)
+    rms_in = np.sqrt(np.mean(x ** 2)) + 1e-12
+    xn = x / (np.max(np.abs(x)) + 1e-12)
+    y = np.tanh(drive * xn + bias) - np.tanh(bias)
+    y = highpass(y, sr, 20.0)                      # remove the DC the asymmetry adds
+    return y * rms_in / (np.sqrt(np.mean(y ** 2)) + 1e-12)
+
+
+def cabinet(x: np.ndarray, sr: int, *, highpass_hz: float = 85.0, lowpass_hz: float = 4200.0,
+            presence_hz: float = 2200.0, presence_db: float = 3.0) -> np.ndarray:
+    """Speaker-cabinet filter: 2nd-order high-pass, presence peak, 4th-order low-pass (a closed
+    1x12 speaker rolls off steeply above a few kHz)."""
+    from scipy.signal import iirpeak
+    x = highpass(x, sr, highpass_hz)
+    if presence_db:
+        b, a = iirpeak(presence_hz, 1.2, fs=sr)
+        x = x + (10 ** (presence_db / 20) - 1) * lfilter(b, a, x, axis=0)
+    return sosfilt(butter(4, lowpass_hz, "low", fs=sr, output="sos"), x, axis=0)
+
+
 def layer_fx(x: np.ndarray, sr: int, fx: dict | None, *, loop_len: float | None = None) -> np.ndarray:
-    """Per-layer processing from the preset: highpass, lowpass, ensemble, chorus (in that order)."""
+    """Per-layer processing from the preset: amp, cabinet, highpass, lowpass, ensemble, chorus
+    (in that order)."""
     if not fx:
         return x
+    if fx.get("amp"):
+        x = amp(x, sr, **fx["amp"])
+    if fx.get("cabinet"):
+        x = cabinet(x, sr, **fx["cabinet"])
     if fx.get("highpassHz"):
         x = highpass(x, sr, fx["highpassHz"])
     if fx.get("lowpassHz"):

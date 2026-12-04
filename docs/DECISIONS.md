@@ -146,6 +146,43 @@ against the chord bed (the original measures −1.8 LU vocal vs. instrumental; t
 video QA report it (`quiz.no_melody` WARNING, `rights.original_audio` WARNING); `lbe audio` refuses an overlay
 without a recorded decision. The stem comes from the stream-converted MP3 (see the episode's rights record).
 
+Layered chorus with original stems (owner concept 2026-12-04, Flower In A Hurricane). The owner, verbatim: "erstmal
+wie gewohnt die Akkorde aber diesmal in e gitarre was zum lied passt und dann 1 mal die chorus damit danach nochmal
+dann kommt das original gitarrenriff bon dem lied was du dann loosen kannst und ausftern kannst der sample beginnt
+im song bei sekunde 34 und danach halt damit 1 mal mit deiner Gitarre und der original 1 chorus durchlaufen und
+danach dann die beiden plus die drums des Liedes und die rest instrumental und zu aller letzt dann. auch mit stimme
+und alles ist dann zu hören" (full quote in episode.json `originalLayers.decision`). Read as four passes of the
+first chorus (song bars 35–42): (1) our chords on an electric guitar + our bass, (2) + the original guitar riff
+(song bars 19–26 from 0:34.6, separated, looped), (3) + original drums and the rest of the instrumental (our bass
+rests there so the two basses do not double), (4) + original vocals. 4 × 8 bars = 60.9 s is below the 61 s minimum,
+so one more bar (song bar 43, C♯m → C♯m11, i.e. the record's own next bar, not invented) is added in which all
+original audio fades out; the loop then restarts with our guitar alone. Use NOT cleared; the source is again a
+stream conversion; publication is decided at the preview approval.
+* Bar grid: the automatic downbeat was 2 beats late (half-bar ambiguity of kick/snare). Corrected in
+  crosscheck.json `grid` (new, needs a basis): 10 of 11 vocal phrase entries in the whole song fall on the corrected
+  beat 1, and Hooktheory's A → B → F♯ bass changes then land on beat 1 / 2.5 / 4 as transcribed. The full-song grid
+  itself was 45 ms late against the separated drums (median of 69 onsets in bars 35–51), so the excerpt and the
+  riff block start 45 ms earlier (65.038 s, 34.572 s). Measured result: our strummed guitar sits 4–10 ms after the
+  original layers (onset cross-correlation, 0.67–0.74), before the fix it was 50 ms late.
+* Electric guitar (`audio/guitar.py`, preset `electric_guitar`): an own plucked-string physical model (extended
+  Karplus-Strong, FIR loop filter computed one period at a time, pick-position and pickup combs) with an amp stage
+  (asymmetric tanh) and a cabinet filter, chosen over FluidR3_GM's GM guitars for control over tone and strumming;
+  no samples, no plugins. Tuning error < 1 cent (measured). It strums the music.json chords in eighths (full
+  downstroke on every change, downstrokes on the beat, lighter upstrokes over the top 3 strings off the beat; strings
+  an upstroke misses keep ringing), because the original chorus' harmony instruments play on every eighth (onset
+  histogram of the separated "other" stem). Same notes and chord times as the video; only articulation is added.
+  Tone: roll-off 85 % ≈ 2.5 kHz, between the original chorus synths (2.8 kHz) and darker than the riff (4.0 kHz),
+  so the riff stays audible on top.
+* Original layers (`audio/overlay.py build_original_layers`, episode.json `originalLayers`): stems from Demucs
+  htdemucs_6s run on the whole local song (`scripts/separate_stems.py`, git-ignored `work/stems6/`). "block" layers
+  loop a fixed song span from each listed section start (riff); "follow" layers take the section's own bars from
+  the song (band = drums + bass + other + piano + guitar, vocals). Joints crossfade over 10 ms (equal power), all
+  layers fade over the last 1.9 s. Levels: riff −1 LU against our guitar + bass; band +2 LU against guitar + riff;
+  vocals share the band's gain (the record's own balance). Loudness per pass after mastering: −15.9, −14.9, −13.3,
+  −12.8 LUFS (a build-up). The audio click heuristic flags one strong snare-like hit of the original drum stem
+  (song 1:19.56, masked in the full mix): a recorded hit, not an edit; WARNING stays until heard.
+* `layerSections` (episode.json) lets a preset layer play only in some sections (our bass in passes 1–2).
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness

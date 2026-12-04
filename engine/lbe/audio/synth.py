@@ -249,8 +249,10 @@ def analog_bass(midi: int, n_hold: int, sr: int, velocity: int, p: dict) -> np.n
     return np.stack([sig, sig], axis=1)
 
 
+from .guitar import electric_guitar  # noqa: E402  (plucked-string model, see guitar.py)
+
 SYNTHS = {"warm_pad": warm_pad, "glass_keys": glass_keys, "sub_bass": sub_bass, "poly_synth": poly_synth,
-          "string_machine": string_machine, "analog_bass": analog_bass}
+          "string_machine": string_machine, "analog_bass": analog_bass, "electric_guitar": electric_guitar}
 
 
 def render_notes(notes: list[dict], synth: str, params: dict, sr: int, total_samples: int,
@@ -269,6 +271,8 @@ def render_notes(notes: list[dict], synth: str, params: dict, sr: int, total_sam
         if s1 <= s0 or s0 >= total_samples:
             continue
         buf = fn(nt["midi"], s1 - s0, sr, nt.get("velocity", 90), params)
+        if buf.ndim == 1:
+            buf = buf[:, None]
         pv = pan.get(nt.get("voiceId", ""), 0.0)
         gl, gr = np.cos((pv + 1) * np.pi / 4), np.sin((pv + 1) * np.pi / 4)
         buf = buf * np.array([gl, gr]) * np.sqrt(2)

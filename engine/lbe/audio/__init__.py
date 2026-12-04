@@ -34,6 +34,26 @@ def _select(notes: list[dict], which: str, music: dict) -> list[dict]:
     raise ValueError(which)
 
 
+def _in_sections(sel: list[dict], music: dict, ids: list[str], tied_pairs: list, dur: float) -> list[dict]:
+    """Notes of a layer that plays only in some sections (e.g. our bass rests where the original
+    band plays): notes are cut to the active sections' time ranges."""
+    spans = [(s["start"], s["end"]) for s in music.get("sections") or [] if s["id"] in ids]
+    if not spans:
+        raise ValueError(f"layer sections {ids} not found in music.json")
+    out = []
+    for n in sel:
+        for a, b in spans:
+            st, en = max(n["start"], a), min(n["end"], b if b < dur - 1e-6 else max(b, n["end"]))
+            if en - st > 1e-3:
+                out.append({**n, "start": round(st, 6), "end": round(en, 6)})
+    kept_ids = {id(n) for n in sel}
+    for first, partner in tied_pairs:  # the partner at the end was dropped: the first note sounds itself
+        if id(partner) in kept_ids and not any(o["voiceId"] == partner["voiceId"] and o["end"] > dur for o in out):
+            if spans[0][0] <= 1e-6:
+                out.append(dict(first, tiedFromPrevious=False))
+    return out
+
+
 def _interior_changes(music: dict) -> list[float]:
     """Times of all interior chord changes, the reference population for the loop-seam check."""
     if not music["timebase"].get("loop"):
@@ -43,9 +63,13 @@ def _interior_changes(music: dict) -> list[float]:
 
 def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_emotional",
                  sr: int | None = None, write_stems: bool = True, forbid_melody: bool = False,
-                 vocal_overlay: dict | None = None, ep_dir: str | Path | None = None) -> dict:
+                 vocal_overlay: dict | None = None, ep_dir: str | Path | None = None,
+                 original_layers: dict | None = None, excerpt_song_start: float = 0.0,
+                 layer_sections: dict | None = None) -> dict:
     """vocal_overlay: the episode's `vocalOverlay` (original vocals by owner decision, see
-    audio/overlay.py); mixed after the reverb, before mastering, and reported in the meta."""
+    audio/overlay.py); original_layers: the episode's `originalLayers` (several original stems by
+    owner decision). Both are mixed after the reverb, before mastering, and reported in the meta.
+    layer_sections: {preset layer id: [section ids]} – the episode lets a layer play only there."""
     t0 = time.time()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -67,13 +91,27 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
                 partner["end"] = dur + f["end"]
                 extension = max(extension, f["end"])
                 notes.remove(f)
+    tied_pairs = []  # (first note at 0, its partner at the end) – restored if a layer drops the partner
+    if loop:
+        tied_pairs = [(f, n) for f in music["noteEvents"] if f.get("tiedFromPrevious") and abs(f["start"]) < 1e-6
+                      for n in notes if n["voiceId"] == f["voiceId"] and n["midi"] == f["midi"] and n["end"] > dur]
     tail = int((6.0 + extension) * sr)
     total = n_main + tail
     if forbid_melody and _select(notes, "melody", music):
         raise ValueError("quiz audio must not contain an audible melody voice")
     stems: dict[str, np.ndarray] = {}
     for layer in cfg["layers"]:
-        sel = _select(notes, layer["voices"], music)
+        if layer.get("pattern"):     # strummed: every stroke is a new attack, ties do not apply
+            sel = _select([dict(n) for n in music["noteEvents"]], layer["voices"], music)
+        else:
+            sel = _select(notes, layer["voices"], music)
+        only = (layer_sections or {}).get(layer["id"])
+        if only:
+            sel = _in_sections(sel, music, only, tied_pairs, dur)
+        if layer.get("pattern"):
+            from .guitar import strum
+            t = music["tempo"]
+            sel = strum(sel, bpm=t["bpm"], offset=t.get("offsetSec", 0.0), duration=dur, p=layer["pattern"])
         if not sel:
             continue
         if layer["type"] == "synth":
@@ -96,6 +134,12 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
         overlay_info["vocalVsBedLu"] = float(vocal_overlay.get("vocalVsBedLu", -1.0))
         mix = mix + vox
         stems["vocals_original"] = np.concatenate([vox, np.zeros((total - n_main, vox.shape[1]))])
+    layers_info = None
+    if original_layers:
+        from .overlay import build_original_layers
+        orig, layers_info = build_original_layers(music, Path(ep_dir), original_layers, sr, mix, excerpt_song_start)
+        mix = mix + orig
+        stems["original_layers"] = np.concatenate([orig, np.zeros((total - n_main, 2))])
     m = cfg.get("master", {})
     mastered, minfo = effects.master(mix, sr, m.get("targetLufs", -14.0), m.get("ceilingDb", -1.0), loop=loop)
     wav = out / "reconstruction.wav"
@@ -112,7 +156,7 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
             stem_files[k] = str(p.relative_to(out))
     report = qa.analyze(mastered, sr, target_lufs=m.get("targetLufs", -14.0), loop=loop,
                         seam_reference_secs=_interior_changes(music))
-    report["phoneSpeaker"] = qa.phone_speaker_check({k: v[:n_main] for k, v in stems.items() if k != "vocals_original"}, sr)
+    report["phoneSpeaker"] = qa.phone_speaker_check({k: v[:n_main] for k, v in stems.items() if k not in ("vocals_original", "original_layers")}, sr)
     if report["phoneSpeaker"]["status"] in ("WARNING", "FAIL") and report["overall"] == "PASS":
         report["overall"] = report["phoneSpeaker"]["status"]
     if report["phoneSpeaker"]["status"] == "FAIL":
@@ -121,6 +165,8 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
         "musicId": music["id"], "musicRevision": music["revision"], "preset": preset,
         "sampleRate": sr, "samples": n_main, "durationSec": n_main / sr, "loop": loop,
         "file": wav.name, "stems": stem_files, "master": minfo, "qa": report, "vocalOverlay": overlay_info,
+        "originalLayers": ({"layers": layers_info, "decision": original_layers.get("decision", ""), "cleared": False}
+                           if layers_info else None),
         "renderSeconds": round(time.time() - t0, 2),
     }
     (out / "audio-meta.json").write_text(json.dumps(meta, indent=2) + "\n")

@@ -289,6 +289,103 @@
         "targetLufs": -14.0,
         "ceilingDb": -1.0
       }
+    },
+    "electric_guitar": {
+      "description": "Warm, lightly driven electric guitar strumming the chords in eighths (downstrokes on the beat, lighter upstrokes on the off-beat), neck-pickup colour, small amp drive, closed 1x12 cabinet roll-off, subtle chorus; clean deep synth bass. Plucked-string physical model (engine/lbe/audio/guitar.py), not a sample or a model of a specific guitar or amp.",
+      "layers": [
+        {
+          "id": "guitar",
+          "type": "synth",
+          "synth": "electric_guitar",
+          "voices": "upper",
+          "gain": 1.0,
+          "pattern": {
+            "gridBeats": 0.5,
+            "strumMs": 8,
+            "jitterMs": 3,
+            "upStrings": 3,
+            "accentChange": 1.0,
+            "accentBeat": 0.82,
+            "accentOffbeat": 0.55,
+            "minGapBeats": 0.3,
+            "seed": 7
+          },
+          "params": {
+            "decay": 5.0,
+            "decayTilt": 0.35,
+            "loopBrightness": 0.36,
+            "pickBrightness": 0.5,
+            "pickPosition": 0.18,
+            "pickupPosition": 0.22,
+            "pickupComb": 0.55,
+            "damp": 0.03,
+            "level": 0.5
+          },
+          "fx": {
+            "amp": {
+              "drive": 2.2,
+              "bias": 0.1,
+              "pre_highpass_hz": 100,
+              "mid_hz": 800,
+              "mid_db": 2.5
+            },
+            "cabinet": {
+              "highpass_hz": 90,
+              "lowpass_hz": 4500,
+              "presence_hz": 2000,
+              "presence_db": 2.5
+            },
+            "chorus": {
+              "mix": 0.35,
+              "delay_ms": 8.0,
+              "depth_ms": 2.0,
+              "rate": 0.4
+            }
+          }
+        },
+        {
+          "id": "bass",
+          "type": "synth",
+          "synth": "analog_bass",
+          "voices": "bass",
+          "gain": 0.6,
+          "params": {
+            "attack": 0.005,
+            "decay": 0.5,
+            "sustain": 0.85,
+            "release": 0.12,
+            "cutoffHz": 260,
+            "filterEnvAmount": 3.0,
+            "filterDecay": 0.12,
+            "subLevel": 1.0,
+            "sawLevel": 0.4,
+            "drive": 1.2,
+            "presence": 1.0,
+            "presenceLowHz": 180,
+            "presenceHighHz": 1400,
+            "subOctave": 0.0
+          }
+        }
+      ],
+      "pan": {
+        "bass": 0.0,
+        "v1": -0.12,
+        "v2": 0.06,
+        "v3": -0.06,
+        "v4": 0.12,
+        "v5": -0.1,
+        "v6": 0.1
+      },
+      "reverb": {
+        "wet": 0.18,
+        "decay": 2.0,
+        "predelay": 0.02,
+        "damping_hz": 5500
+      },
+      "master": {
+        "targetLufs": -14.0,
+        "ceilingDb": -1.0
+      }
     }
   }
 }

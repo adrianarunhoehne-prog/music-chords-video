@@ -24,3 +24,10 @@ description: Render the audio reconstruction (warm pad, strings, sub bass, glass
   phone-speaker check (bass deficit through a simulated small speaker). Confirm by listening.
 - Guess the Song: `forbid_melody` – audio refuses melody voices.
 - Changed only the mix? `lbe render <id> --preset … --remux` keeps the video stream.
+- Electric guitar: preset `electric_guitar` = plucked-string model (`audio/guitar.py`, layer `pattern` =
+  eighth-note strumming of the music.json chords) + layer fx `amp` / `cabinet`. Check tuning, decay and the
+  roll-off against the original's guitar/harmony stems before choosing parameters.
+- Original stems by owner decision only: episode.json `originalLayers` (block = looped song span, follow =
+  the section's own bars; levels in LU against the bed) and `layerSections` (a preset layer only in some
+  sections, e.g. our bass rests under the original bass). Verify alignment by onset cross-correlation
+  (our layer vs original, aim ≤ 15 ms) – correct the grid with the separated drums, not by ear.

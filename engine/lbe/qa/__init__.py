@@ -171,10 +171,16 @@ def check_music_and_quiz(ep: Path, rinfo: dict, manifest: dict) -> list[dict]:
         roles = {v["id"]: v["role"] for v in music["voices"]}
         melody = [v for v in audio_voices if roles.get(v) == "melody"]
         vo = episode.get("vocalOverlay")
+        ol = episode.get("originalLayers")
         if vo and not melody:   # original vocals mixed in by the owner's recorded decision
             res.append(_check("quiz.no_melody", "No melody voice in the Guess-the-Song audio", "WARNING", 1, "0",
                               "synth voices have no melody, but the original vocals are mixed in from section "
                               f"{vo.get('fromSection')} by the owner's decision (deviation from brief 13.2)"))
+        elif ol and not melody:  # original stems (riff, band, vocals) by the owner's recorded decision
+            res.append(_check("quiz.no_melody", "No melody voice in the Guess-the-Song audio", "WARNING", 1, "0",
+                              "synth voices have no melody, but original stems are mixed in by the owner's decision ("
+                              + "; ".join(f"{L['id']} in {', '.join(L['sections'])}" for L in ol["layers"])
+                              + "; deviation from brief 13.2)"))
         else:
             res.append(_check("quiz.no_melody", "No melody voice in the Guess-the-Song audio", "PASS" if not melody else "FAIL", len(melody), "0"))
         res.append(_check("quiz.facts", "Song title / artist spelling, release year, plausibility of wrong answers", "NOT TESTED",
@@ -569,7 +575,13 @@ def run_qa(ep_dir: str | Path, preset: str = "preview", *, sheets: bool = True) 
                 if key == "frequencyBalance":
                     measured = val["energyShare"]
                 checks.append(_check(f"audio_wav.{key}", f"WAV master: {key}", val["status"], measured, None, note))
-        vo = read_json(meta_path).get("vocalOverlay")
+        am = read_json(meta_path)
+        vo = am.get("vocalOverlay")
+        for L in (am.get("originalLayers") or {}).get("layers", []):
+            checks.append(_check("rights.original_audio", "Video audio contains original recorded audio",
+                                 "WARNING", f"{L['id']} (stems {', '.join(L['stems'])}) {L['from']:.2f}–{L['to']:.2f} s", "none",
+                                 "owner decision recorded in episode.json originalLayers; use NOT cleared "
+                                 "(Content ID: mute / block / revenue to the rights holder possible)"))
         if vo:
             checks.append(_check("rights.original_audio", "Video audio contains original recorded audio",
                                  "WARNING", f"{vo['type']} {vo['from']:.2f}–{vo['to']:.2f} s", "none",

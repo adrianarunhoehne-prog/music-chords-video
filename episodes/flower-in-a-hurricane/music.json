@@ -27,7 +27,7 @@
     "source": "crosscheck grid",
     "confidence": {
       "level": "medium",
-      "basis": "excerpt start 65.083 s is the downbeat of song bar 35: on the full-song grid (126.04 BPM, downbeat 0.342 s) 10 of 11 vocal phrase entries of the separated vocal stem fall on beat 1 (65.08, 68.89, 80.32, 84.12, 95.55, 126.02, 148.87, 152.67, 164.10, 167.91 s; one at 124.59 s on beat 2); the automatic downbeat (0.928 s in the excerpt) is 2 beats later, the usual half-bar ambiguity of a kick/snare pattern (analysis had offset -0.976006 s at 126.05 BPM)",
+      "basis": "excerpt start 65.038 s is the downbeat of song bar 35: on the full-song grid (126.04 BPM, downbeat 0.342 s) 10 of 11 vocal phrase entries of the separated vocal stem fall on beat 1 (65.08, 68.89, 80.32, 84.12, 95.55, 126.02, 148.87, 152.67, 164.10, 167.91 s; one at 124.59 s on beat 2); the drum onsets of the separated drum stem lie a median 44.7 ms before that grid in bars 35-51 (n=69), so the excerpt starts 45 ms earlier, at 65.038 s; the automatic downbeat (2 beats later) is the usual half-bar ambiguity of a kick/snare pattern (analysis had offset -0.976006 s at 126.05 BPM)",
       "score": null,
       "calibrated": false
     }
@@ -192,14 +192,14 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "C",
+            "A#",
             "C#"
           ],
           "topTreble": [
             "G#",
             "C#",
-            "E",
             "D#",
+            "E",
             "D"
           ]
         }
@@ -207,7 +207,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass C/C# (CQT C share 0.157, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.145, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -356,8 +356,8 @@
           ],
           "topTreble": [
             "C#",
-            "E",
             "G#",
+            "E",
             "F#",
             "D#"
           ]
@@ -366,7 +366,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.168, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -525,7 +525,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.168, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.166, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
         "score": null,
         "calibrated": false
       },
@@ -672,7 +672,7 @@
       "alternatives": [],
       "confidence": {
         "level": "low",
-        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.164, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.163, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -813,7 +813,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.147, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.154, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -957,7 +957,7 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "A#",
+            "B",
             "C#"
           ],
           "topTreble": [
@@ -972,7 +972,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass A#/C# (CQT A# share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -1113,7 +1113,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.313, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.296, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -1245,8 +1245,8 @@
           "topTreble": [
             "D#",
             "F#",
-            "A#",
             "B",
+            "A#",
             "D"
           ]
         }
@@ -1254,7 +1254,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.237, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.231, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -1395,7 +1395,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.38, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.386, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -1521,14 +1521,14 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "C",
+            "A#",
             "C#"
           ],
           "topTreble": [
             "G#",
             "C#",
-            "E",
             "D#",
+            "E",
             "D"
           ]
         }
@@ -1536,7 +1536,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass C/C# (CQT C share 0.157, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.145, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -1685,8 +1685,8 @@
           ],
           "topTreble": [
             "C#",
-            "E",
             "G#",
+            "E",
             "F#",
             "D#"
           ]
@@ -1695,7 +1695,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.168, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -1854,7 +1854,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.168, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.166, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
         "score": null,
         "calibrated": false
       },
@@ -2001,7 +2001,7 @@
       "alternatives": [],
       "confidence": {
         "level": "low",
-        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.164, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.163, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -2142,7 +2142,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.147, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.154, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -2286,7 +2286,7 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "A#",
+            "B",
             "C#"
           ],
           "topTreble": [
@@ -2301,7 +2301,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass A#/C# (CQT A# share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -2442,7 +2442,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.313, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.296, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -2574,8 +2574,8 @@
           "topTreble": [
             "D#",
             "F#",
-            "A#",
             "B",
+            "A#",
             "D"
           ]
         }
@@ -2583,7 +2583,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.237, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.231, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -2724,7 +2724,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.38, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.386, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -2850,14 +2850,14 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "C",
+            "A#",
             "C#"
           ],
           "topTreble": [
             "G#",
             "C#",
-            "E",
             "D#",
+            "E",
             "D"
           ]
         }
@@ -2865,7 +2865,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass C/C# (CQT C share 0.157, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.145, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -3014,8 +3014,8 @@
           ],
           "topTreble": [
             "C#",
-            "E",
             "G#",
+            "E",
             "F#",
             "D#"
           ]
@@ -3024,7 +3024,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.168, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -3183,7 +3183,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.168, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.166, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
         "score": null,
         "calibrated": false
       },
@@ -3330,7 +3330,7 @@
       "alternatives": [],
       "confidence": {
         "level": "low",
-        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.164, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.163, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -3471,7 +3471,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.147, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.154, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -3615,7 +3615,7 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "A#",
+            "B",
             "C#"
           ],
           "topTreble": [
@@ -3630,7 +3630,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass A#/C# (CQT A# share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -3771,7 +3771,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.313, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.296, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -3903,8 +3903,8 @@
           "topTreble": [
             "D#",
             "F#",
-            "A#",
             "B",
+            "A#",
             "D"
           ]
         }
@@ -3912,7 +3912,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.237, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.231, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -4053,7 +4053,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.38, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.386, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -4179,14 +4179,14 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "C",
+            "A#",
             "C#"
           ],
           "topTreble": [
             "G#",
             "C#",
-            "E",
             "D#",
+            "E",
             "D"
           ]
         }
@@ -4194,7 +4194,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass C/C# (CQT C share 0.157, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.145, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -4343,8 +4343,8 @@
           ],
           "topTreble": [
             "C#",
-            "E",
             "G#",
+            "E",
             "F#",
             "D#"
           ]
@@ -4353,7 +4353,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.168, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -4512,7 +4512,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.168, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.166, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
         "score": null,
         "calibrated": false
       },
@@ -4659,7 +4659,7 @@
       "alternatives": [],
       "confidence": {
         "level": "low",
-        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.164, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.163, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -4800,7 +4800,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.147, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.154, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -4944,7 +4944,7 @@
           "type": "audio_evidence",
           "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
           "audioBass": [
-            "A#",
+            "B",
             "C#"
           ],
           "topTreble": [
@@ -4959,7 +4959,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass A#/C# (CQT A# share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -5100,7 +5100,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.313, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.296, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -5232,8 +5232,8 @@
           "topTreble": [
             "D#",
             "F#",
-            "A#",
             "B",
+            "A#",
             "D"
           ]
         }
@@ -5241,7 +5241,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.237, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.231, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -5382,7 +5382,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.38, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.386, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -5514,8 +5514,8 @@
           "topTreble": [
             "G#",
             "C#",
-            "E",
             "D#",
+            "E",
             "D"
           ]
         }
@@ -5523,7 +5523,7 @@
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord C#m; audio bass C# (CQT C# share 0.116, pYIN C#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord C#m; audio bass C# (CQT C# share 0.113, pYIN C#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -5682,7 +5682,7 @@
       "alternatives": [],
       "confidence": {
         "level": "medium",
-        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.169, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.171, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
         "score": null,
         "calibrated": false
       },
@@ -7382,13 +7382,13 @@
     },
     {
       "revision": 2,
-      "date": "2026-12-04T13:42:11+00:00",
+      "date": "2026-12-04T13:54:17+00:00",
       "author": "lbe.crosscheck",
       "change": "18 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (none: no chord)"
     },
     {
       "revision": 3,
-      "date": "2026-12-04T13:42:30+00:00",
+      "date": "2026-12-04T13:54:18+00:00",
       "author": "lbe.arrange",
       "change": "bars 1-8, 1-8, 1-8, 1-9 of the excerpt as a 62.832 s seamless loop; chords, classifications and confidence unchanged; voicings re-optimised cyclically"
     }

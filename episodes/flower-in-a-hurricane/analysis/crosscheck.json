@@ -3,13 +3,13 @@
  "source": {
   "kind": "Hooktheory TheoryTab (human transcription) of the chorus, read from the owner's screenshots IMG_0519-0523",
   "screenshotsKeptLocally": "episodes/flower-in-a-hurricane/work/crosscheck/ (gitignored)",
-  "excerpt": "song 65.083-97.454 s = song bars 35-51 (bars counted from the downbeat at 0.342 s, 126.04 BPM)"
+  "excerpt": "song 65.038-97.409 s = song bars 35-51 (drum-aligned: 45 ms before the 126.04 BPM grid from the downbeat at 0.342 s)"
  },
  "entries": [],
  "grid": {
   "offsetSec": 0.0,
   "level": "medium",
-  "basis": "excerpt start 65.083 s is the downbeat of song bar 35: on the full-song grid (126.04 BPM, downbeat 0.342 s) 10 of 11 vocal phrase entries of the separated vocal stem fall on beat 1 (65.08, 68.89, 80.32, 84.12, 95.55, 126.02, 148.87, 152.67, 164.10, 167.91 s; one at 124.59 s on beat 2); the automatic downbeat (0.928 s in the excerpt) is 2 beats later, the usual half-bar ambiguity of a kick/snare pattern"
+  "basis": "excerpt start 65.038 s is the downbeat of song bar 35: on the full-song grid (126.04 BPM, downbeat 0.342 s) 10 of 11 vocal phrase entries of the separated vocal stem fall on beat 1 (65.08, 68.89, 80.32, 84.12, 95.55, 126.02, 148.87, 152.67, 164.10, 167.91 s; one at 124.59 s on beat 2); the drum onsets of the separated drum stem lie a median 44.7 ms before that grid in bars 35-51 (n=69), so the excerpt starts 45 ms earlier, at 65.038 s; the automatic downbeat (2 beats later) is the usual half-bar ambiguity of a kick/snare pattern"
  },
  "key": {
   "tonic": "C#",

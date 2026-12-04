@@ -19,35 +19,35 @@
       "coverage": 1.0,
       "extensionsOk": null,
       "audioBass": [
-        0,
+        10,
         1
       ],
-      "basis": "external chord C#m; audio bass C/C# (CQT C share 0.157, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord C#m; audio bass A#/C# (CQT A# share 0.145, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "G#",
         "C#",
-        "E",
         "D#",
+        "E",
         "D"
       ]
     },
     "evidence": {
-      "bassCqt": 0,
-      "bassCqtShare": 0.157,
+      "bassCqt": 10,
+      "bassCqtShare": 0.145,
       "bassF0": 1,
-      "bassF0Share": 0.935,
+      "bassF0Share": 0.581,
       "treble": [
-        0.073,
-        0.713,
-        0.273,
-        0.356,
-        0.362,
-        0.081,
-        0.186,
-        0.128,
+        0.08,
+        0.779,
+        0.311,
+        0.393,
+        0.349,
+        0.09,
+        0.202,
+        0.138,
         1.0,
-        0.071,
-        0.028,
+        0.076,
+        0.03,
         0.043
       ]
     }
@@ -75,33 +75,33 @@
         11,
         1
       ],
-      "basis": "external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+      "basis": "external chord C#m11; audio bass B/C# (CQT B share 0.168, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
       "topTreble": [
         "C#",
-        "E",
         "G#",
+        "E",
         "F#",
         "D#"
       ]
     },
     "evidence": {
       "bassCqt": 11,
-      "bassCqtShare": 0.167,
+      "bassCqtShare": 0.168,
       "bassF0": 1,
-      "bassF0Share": 0.398,
+      "bassF0Share": 0.421,
       "treble": [
-        0.21,
+        0.206,
         1.0,
-        0.309,
+        0.307,
         0.48,
-        0.704,
+        0.714,
         0.124,
-        0.64,
-        0.135,
-        0.688,
+        0.636,
+        0.132,
+        0.717,
         0.055,
-        0.054,
-        0.353
+        0.053,
+        0.351
       ]
     }
   },
@@ -128,7 +128,7 @@
         1,
         1
       ],
-      "basis": "external chord C#m11; audio bass C# (CQT C# share 0.168, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+      "basis": "external chord C#m11; audio bass C# (CQT C# share 0.166, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
       "topTreble": [
         "G#",
         "C#",
@@ -139,22 +139,22 @@
     },
     "evidence": {
       "bassCqt": 1,
-      "bassCqtShare": 0.168,
+      "bassCqtShare": 0.166,
       "bassF0": 1,
-      "bassF0Share": 0.677,
+      "bassF0Share": 0.613,
       "treble": [
-        0.096,
-        0.77,
-        0.232,
-        0.291,
-        0.37,
-        0.068,
-        0.243,
-        0.13,
+        0.109,
+        0.81,
+        0.262,
+        0.329,
+        0.383,
+        0.076,
+        0.279,
+        0.142,
         1.0,
         0.075,
-        0.026,
-        0.152
+        0.028,
+        0.174
       ]
     }
   },
@@ -181,7 +181,7 @@
         10,
         1
       ],
-      "basis": "external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.164, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.163, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "C#",
         "G#",
@@ -192,22 +192,22 @@
     },
     "evidence": {
       "bassCqt": 10,
-      "bassCqtShare": 0.164,
+      "bassCqtShare": 0.163,
       "bassF0": 1,
-      "bassF0Share": 0.444,
+      "bassF0Share": 0.459,
       "treble": [
-        0.196,
+        0.19,
         1.0,
-        0.31,
+        0.306,
         0.572,
-        0.604,
-        0.115,
-        0.343,
-        0.131,
-        0.894,
+        0.611,
+        0.114,
+        0.338,
+        0.13,
+        0.918,
         0.2,
-        0.094,
-        0.271
+        0.095,
+        0.27
       ]
     }
   },
@@ -234,7 +234,7 @@
         10,
         1
       ],
-      "basis": "external chord C#m; audio bass A#/C# (CQT A# share 0.147, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord C#m; audio bass A#/C# (CQT A# share 0.154, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "C#",
         "G#",
@@ -245,22 +245,22 @@
     },
     "evidence": {
       "bassCqt": 10,
-      "bassCqtShare": 0.147,
+      "bassCqtShare": 0.154,
       "bassF0": 1,
-      "bassF0Share": 0.645,
+      "bassF0Share": 0.581,
       "treble": [
-        0.238,
+        0.242,
         1.0,
-        0.435,
-        0.307,
-        0.427,
-        0.143,
-        0.303,
-        0.382,
-        0.918,
-        0.158,
-        0.045,
-        0.1
+        0.461,
+        0.321,
+        0.422,
+        0.157,
+        0.326,
+        0.374,
+        0.912,
+        0.147,
+        0.047,
+        0.103
       ]
     }
   },
@@ -284,10 +284,10 @@
       "coverage": 0.75,
       "extensionsOk": true,
       "audioBass": [
-        10,
+        11,
         1
       ],
-      "basis": "external chord C#m11; audio bass A#/C# (CQT A# share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+      "basis": "external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
       "topTreble": [
         "C#",
         "F#",
@@ -297,23 +297,23 @@
       ]
     },
     "evidence": {
-      "bassCqt": 10,
+      "bassCqt": 11,
       "bassCqtShare": 0.167,
       "bassF0": 1,
-      "bassF0Share": 0.391,
+      "bassF0Share": 0.406,
       "treble": [
-        0.253,
+        0.25,
         1.0,
-        0.339,
-        0.521,
+        0.333,
+        0.517,
         0.621,
-        0.146,
-        0.761,
-        0.179,
-        0.712,
-        0.091,
-        0.1,
-        0.456
+        0.144,
+        0.752,
+        0.183,
+        0.716,
+        0.093,
+        0.095,
+        0.452
       ]
     }
   },
@@ -340,7 +340,7 @@
         9,
         9
       ],
-      "basis": "external chord A; audio bass A (CQT A share 0.313, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord A; audio bass A (CQT A share 0.296, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "D#",
         "B",
@@ -351,22 +351,22 @@
     },
     "evidence": {
       "bassCqt": 9,
-      "bassCqtShare": 0.313,
+      "bassCqtShare": 0.296,
       "bassF0": 9,
       "bassF0Share": 0.581,
       "treble": [
-        0.119,
-        0.209,
-        0.173,
+        0.123,
+        0.224,
+        0.175,
         1.0,
-        0.439,
-        0.063,
-        0.082,
-        0.019,
-        0.103,
-        0.168,
-        0.275,
-        0.545
+        0.446,
+        0.069,
+        0.079,
+        0.025,
+        0.109,
+        0.176,
+        0.287,
+        0.522
       ]
     }
   },
@@ -393,33 +393,33 @@
         11,
         11
       ],
-      "basis": "external chord B; audio bass B (CQT B share 0.237, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord B; audio bass B (CQT B share 0.231, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "D#",
         "F#",
-        "A#",
         "B",
+        "A#",
         "D"
       ]
     },
     "evidence": {
       "bassCqt": 11,
-      "bassCqtShare": 0.237,
+      "bassCqtShare": 0.231,
       "bassF0": 11,
       "bassF0Share": 0.806,
       "treble": [
-        0.148,
-        0.224,
-        0.316,
+        0.149,
+        0.2,
+        0.273,
         1.0,
-        0.18,
-        0.068,
-        0.642,
+        0.182,
+        0.071,
+        0.657,
+        0.041,
         0.045,
-        0.042,
         0.052,
         0.387,
-        0.358
+        0.413
       ]
     }
   },
@@ -446,7 +446,7 @@
         6,
         6
       ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.38, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord F#; audio bass F# (CQT F# share 0.386, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "C#",
         "D#",
@@ -457,20 +457,20 @@
     },
     "evidence": {
       "bassCqt": 6,
-      "bassCqtShare": 0.38,
+      "bassCqtShare": 0.386,
       "bassF0": 6,
-      "bassF0Share": 0.48,
+      "bassF0Share": 0.471,
       "treble": [
-        0.192,
+        0.188,
         1.0,
-        0.25,
-        0.455,
-        0.217,
-        0.064,
-        0.356,
-        0.072,
-        0.344,
-        0.037,
+        0.258,
+        0.462,
+        0.222,
+        0.063,
+        0.354,
+        0.071,
+        0.341,
+        0.036,
         0.174,
         0.13
       ]
@@ -499,33 +499,33 @@
         1,
         1
       ],
-      "basis": "external chord C#m; audio bass C# (CQT C# share 0.116, pYIN C#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord C#m; audio bass C# (CQT C# share 0.113, pYIN C#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "G#",
         "C#",
-        "E",
         "D#",
+        "E",
         "D"
       ]
     },
     "evidence": {
       "bassCqt": 1,
-      "bassCqtShare": 0.116,
+      "bassCqtShare": 0.113,
       "bassF0": 1,
-      "bassF0Share": 0.484,
+      "bassF0Share": 0.419,
       "treble": [
-        0.09,
-        0.837,
-        0.292,
-        0.544,
+        0.123,
+        0.978,
+        0.362,
+        0.649,
         0.603,
-        0.125,
-        0.284,
-        0.163,
+        0.152,
+        0.357,
+        0.193,
         1.0,
-        0.079,
-        0.045,
-        0.079
+        0.091,
+        0.057,
+        0.083
       ]
     }
   },
@@ -552,7 +552,7 @@
         11,
         1
       ],
-      "basis": "external chord C#m11; audio bass B/C# (CQT B share 0.169, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+      "basis": "external chord C#m11; audio bass B/C# (CQT B share 0.171, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
       "topTreble": [
         "C#",
         "E",
@@ -563,22 +563,22 @@
     },
     "evidence": {
       "bassCqt": 11,
-      "bassCqtShare": 0.169,
+      "bassCqtShare": 0.171,
       "bassF0": 1,
-      "bassF0Share": 0.406,
+      "bassF0Share": 0.421,
       "treble": [
-        0.216,
+        0.214,
         1.0,
-        0.297,
+        0.296,
         0.53,
-        0.843,
-        0.13,
-        0.557,
-        0.136,
-        0.692,
-        0.05,
-        0.085,
-        0.388
+        0.863,
+        0.131,
+        0.552,
+        0.133,
+        0.727,
+        0.051,
+        0.084,
+        0.386
       ]
     }
   },
@@ -605,7 +605,7 @@
         10,
         1
       ],
-      "basis": "external chord C#m11; audio bass A#/C# (CQT A# share 0.175, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+      "basis": "external chord C#m11; audio bass A#/C# (CQT A# share 0.179, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
       "topTreble": [
         "G#",
         "C#",
@@ -616,22 +616,22 @@
     },
     "evidence": {
       "bassCqt": 10,
-      "bassCqtShare": 0.175,
+      "bassCqtShare": 0.179,
       "bassF0": 1,
-      "bassF0Share": 0.645,
+      "bassF0Share": 0.581,
       "treble": [
-        0.129,
-        0.742,
-        0.253,
-        0.351,
-        0.594,
-        0.078,
-        0.354,
-        0.19,
+        0.15,
+        0.782,
+        0.294,
+        0.399,
+        0.603,
+        0.088,
+        0.402,
+        0.217,
         1.0,
+        0.055,
         0.052,
-        0.046,
-        0.218
+        0.253
       ]
     }
   },
@@ -658,33 +658,33 @@
         10,
         1
       ],
-      "basis": "external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.165, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.164, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "C#",
         "G#",
         "D#",
         "E",
-        "F#"
+        "D"
       ]
     },
     "evidence": {
       "bassCqt": 10,
-      "bassCqtShare": 0.165,
+      "bassCqtShare": 0.164,
       "bassF0": 1,
-      "bassF0Share": 0.466,
+      "bassF0Share": 0.481,
       "treble": [
-        0.182,
+        0.176,
         1.0,
-        0.332,
-        0.706,
-        0.664,
-        0.105,
-        0.332,
-        0.134,
-        0.916,
-        0.17,
-        0.109,
-        0.272
+        0.326,
+        0.699,
+        0.673,
+        0.104,
+        0.32,
+        0.132,
+        0.934,
+        0.168,
+        0.108,
+        0.265
       ]
     }
   },
@@ -711,7 +711,7 @@
         10,
         1
       ],
-      "basis": "external chord C#m; audio bass A#/C# (CQT A# share 0.156, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord C#m; audio bass A#/C# (CQT A# share 0.161, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "G#",
         "C#",
@@ -722,22 +722,22 @@
     },
     "evidence": {
       "bassCqt": 10,
-      "bassCqtShare": 0.156,
+      "bassCqtShare": 0.161,
       "bassF0": 1,
-      "bassF0Share": 0.677,
+      "bassF0Share": 0.613,
       "treble": [
-        0.169,
-        0.823,
-        0.329,
-        0.34,
-        0.395,
-        0.141,
-        0.588,
-        0.371,
+        0.193,
+        0.849,
+        0.373,
+        0.369,
+        0.417,
+        0.156,
+        0.705,
+        0.397,
         1.0,
-        0.108,
-        0.092,
-        0.062
+        0.103,
+        0.107,
+        0.083
       ]
     }
   },
@@ -764,7 +764,7 @@
         11,
         1
       ],
-      "basis": "external chord C#m11; audio bass B/C# (CQT B share 0.173, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+      "basis": "external chord C#m11; audio bass B/C# (CQT B share 0.174, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
       "topTreble": [
         "C#",
         "F#",
@@ -775,22 +775,22 @@
     },
     "evidence": {
       "bassCqt": 11,
-      "bassCqtShare": 0.173,
+      "bassCqtShare": 0.174,
       "bassF0": 1,
-      "bassF0Share": 0.406,
+      "bassF0Share": 0.421,
       "treble": [
-        0.21,
+        0.206,
         1.0,
-        0.269,
-        0.531,
-        0.535,
+        0.264,
+        0.515,
+        0.533,
         0.108,
-        0.632,
-        0.143,
-        0.541,
-        0.085,
-        0.13,
-        0.442
+        0.62,
+        0.146,
+        0.555,
+        0.086,
+        0.118,
+        0.429
       ]
     }
   },
@@ -817,7 +817,7 @@
         9,
         9
       ],
-      "basis": "external chord A; audio bass A (CQT A share 0.317, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord A; audio bass A (CQT A share 0.301, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "D#",
         "E",
@@ -828,22 +828,22 @@
     },
     "evidence": {
       "bassCqt": 9,
-      "bassCqtShare": 0.317,
+      "bassCqtShare": 0.301,
       "bassF0": 9,
       "bassF0Share": 0.613,
       "treble": [
         0.111,
-        0.268,
-        0.153,
+        0.277,
+        0.162,
         1.0,
-        0.497,
-        0.074,
-        0.142,
-        0.029,
-        0.179,
+        0.469,
+        0.077,
+        0.153,
+        0.035,
         0.186,
-        0.363,
-        0.414
+        0.186,
+        0.387,
+        0.437
       ]
     }
   },
@@ -870,7 +870,7 @@
         11,
         11
       ],
-      "basis": "external chord B; audio bass B (CQT B share 0.224, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord B; audio bass B (CQT B share 0.218, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "F#",
         "B",
@@ -881,22 +881,22 @@
     },
     "evidence": {
       "bassCqt": 11,
-      "bassCqtShare": 0.224,
+      "bassCqtShare": 0.218,
       "bassF0": 11,
       "bassF0Share": 0.839,
       "treble": [
-        0.291,
-        0.581,
-        0.181,
-        0.691,
-        0.645,
-        0.129,
-        1.0,
-        0.143,
-        0.483,
+        0.284,
+        0.498,
+        0.138,
+        0.773,
+        0.713,
         0.124,
-        0.253,
-        0.799
+        1.0,
+        0.131,
+        0.423,
+        0.136,
+        0.277,
+        0.82
       ]
     }
   },
@@ -923,7 +923,7 @@
         6,
         6
       ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.392, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord F#; audio bass F# (CQT F# share 0.394, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "C#",
         "G#",
@@ -934,22 +934,22 @@
     },
     "evidence": {
       "bassCqt": 6,
-      "bassCqtShare": 0.392,
+      "bassCqtShare": 0.394,
       "bassF0": 6,
       "bassF0Share": 0.578,
       "treble": [
-        0.138,
+        0.137,
         1.0,
-        0.187,
+        0.191,
         0.239,
-        0.092,
-        0.048,
-        0.453,
+        0.09,
+        0.049,
+        0.45,
         0.079,
-        0.457,
+        0.46,
         0.035,
         0.121,
-        0.216
+        0.212
       ]
     }
   }
