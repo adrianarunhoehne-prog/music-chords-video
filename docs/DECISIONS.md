@@ -127,6 +127,18 @@ two overlapped). The manifest and the explainer derive these labels from the app
 time (`theory.chord_context`); the `function` snapshot stored in music.json is not rewritten, so the approved
 music.json (hash) stays unchanged. It is refreshed with the next approved revision.
 
+Original vocals in the second chorus (owner decision 2026-12-04, Housewife). The owner asked: "Kannst du dann das
+so machen, dass nur die Vocals da reinkommen? Also dass du das filterst und das dann halt mit diesen Akkorden
+halt mischt." Asked with the risks stated (original recording, Content ID: muted / blocked / revenue to the
+label; the vocal gives the song away), the owner chose "Ja, Vocals rein" (deviate from §13.2 and §27 and carry
+the risk; publication decided at the preview approval) and "Bis zum Ende" (vocals from the second chorus to the
+end, faded before the loop). This deviates from the brief's "no vocal track in the quiz" and "original
+recordings only when the use is cleared"; it applies to this episode only and is listed in the rights file.
+The use is NOT cleared. Planned (not run yet: the session's automatic permission check stopped the separation
+command; the owner decides how to proceed): the vocal stem is separated locally with Demucs (htdemucs_ft vocals model, MIT,
+`scripts/separate_vocals.py`, own venv `.venv-demucs`; hosts dl.fbaipublicfiles.com and download.pytorch.org
+allowed by the owner) and stays in the git-ignored work folder.
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness
