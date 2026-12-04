@@ -8,16 +8,16 @@ Every number below was measured in this session; re-run with the commands given.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Python unit tests (`python -m pytest`) | PASS | 51 passed |
+| Python unit tests (`python -m pytest`) | PASS | 55 passed |
 | TypeScript unit tests (`npm test`) | PASS | 11 passed |
 | TypeScript typecheck (`npm run typecheck`) | PASS | 0 errors |
 | Internal test episode, preview 540×960@30 – render + QA | PASS | 39 PASS, 0 WARNING, 0 FAIL, 5 NOT TESTED |
 | Internal test episode, final 1080×1920@60 – render + QA | PASS | 39 PASS, 0 WARNING, 0 FAIL, 5 NOT TESTED |
 | Delivery package (`lbe package`) | PASS | `exports/test-backdoor-loop/` |
 | Visual review by Claude (contact sheets + frame strips) | PASS after fixes | 4 visual defects found and fixed, see § 4 |
-| Analysis benchmark (synthetic audio) | __BENCH_STATUS__ | see § 5 |
+| Analysis benchmark (synthetic audio) | ran (accuracy, not pass/fail) | see § 5 |
 | Real-episode workflow smoke test (new → import → analyze → approval gates) | PASS after 7 fixes | see § 6 |
-| `scripts/setup.sh` | __SETUP_STATUS__ | see § 7 |
+| `scripts/setup.sh` | PASS | see § 7 |
 | Reference-video tool on a synthetic clip | PASS | direction correct, speed −80 vs. 75 px/s |
 | Owner's visual + listening review | NOT TESTED | needs the owner (phase 9) |
 | Upload preview on TikTok / Reels / Shorts | NOT TESTED | needs the owner's accounts |
@@ -29,7 +29,7 @@ Every number below was measured in this session; re-run with the commands given.
 
 ## 2. Unit tests
 
-**Python (51 tests, `tests/`)** – theory (note parsing, accidentals, chord pitch classes, slash
+**Python (55 tests, `tests/`)** – theory (note parsing, accidentals, chord pitch classes, slash
 chords, inversions, borrowed chords, secondary dominants); schema + semantic validation
 (calibrated confidence, unknown classification, overlapping chords, wrong bass, two notes in one
 voice all rejected; committed test music valid; build deterministic); voice leading (bass lowest
@@ -40,7 +40,8 @@ sample positions); quiz (valid test quiz; two correct answers, five options, ban
 melody/scoring flags rejected); render rules (real episode needs analysis approval, changed
 music invalidates approval, final needs preview approval, safe zone + manifest basics); audio
 (master hits −14 LUFS / −1 dBTP, click detector, sample-accurate note starts, compressor time
-constants in real time); QA label regions match `layout.ts`.
+constants in real time); QA label regions match `layout.ts`; loop arrangement of an analysed
+excerpt (repeat count, chords and evidence kept, refusal with fitting lengths, no double arrange).
 
 **TypeScript (11 tests, `visual/tests/`)** – frame/time mapping (6-decimal event on its exact
 frame, never early, ≤ 1 frame late); pitch map (strictly monotonic, notes inside the stage,
@@ -132,11 +133,38 @@ the label moves with a morph as "not measurable" instead of counting them.
 ## 5. Analysis benchmark (synthetic audio with known ground truth)
 
 `lbe benchmark` renders four authored progressions with our own sound engine (different keys,
-tempi, presets, inversions and colour chords, with drums) and runs the full analysis +
+tempi, presets, inversions and colour chords; no drums, no vocals) and runs the full analysis +
 verification pipeline. Synthetic, vocal-free audio is far easier than a real mix: **these numbers
 are an upper bound, not a promise for real songs.**
 
-__BENCH__
+| Case | Preset | True key → estimated (KS / Essentia) | True → est. BPM | Root | Maj/min | Sevenths | MIREX | Note F1 | Levels high/med/low |
+|---|---|---|---|---|---|---|---|---|---|
+| bench-a-minor-triads | orchestral | A minor → A minor / A minor ✓ | 96 → 99.38 | 0.933 | 0.933 | 0.437 | 0.995 | 0.102 | 5/1/9 |
+| bench-eb-sevenths | signature_emotional | Eb major → Eb major / Eb major ✓ | 84 → 86.13 | 0.997 | 0.854 | 0.711 | 0.873 | 0.128 | 0/0/16 |
+| bench-e-inversions | digital_atmos | E major → E major / B major ✓ | 110 → 107.67 | 0.623 | 0.570 | 0.142 | 0.499 | 0.283 | 2/4/8 |
+| bench-d-color | signature_emotional | D major → B minor / B minor ✗ | 76 → 76.0 | 0.831 | 0.794 | 0.753 | 0.956 | 0.157 | 0/4/12 |
+
+**Means:** root 0.846 · maj/min 0.788 · sevenths 0.511 · MIREX 0.831 ·
+key accuracy 0.75 (3 of 4) · note F1 0.168. Runtime 59 s for all four cases.
+
+**Are the confidence levels ordered?** high: 7/7 exact, 7/7 root · medium: 5/9 exact, 7/9 root · low:
+14/45 exact, 40/45 root. Yes – *high* was always right, *medium* about half the time exactly (root mostly
+right), *low* mostly wrong in quality. That is why only *high* counts as `verified` and
+everything else goes to the owner as `needs_review`. Levels are not probabilities
+(`calibrated: false`).
+
+**Change since the first benchmark run of this session** (before the compressor fix and the
+phone-speaker bass layer): root 0.874 → 0.846, maj/min 0.870 → 0.788, sevenths 0.561 →
+0.511, MIREX 0.905 → 0.831, note F1 0.198 → 0.168. The pipeline did not
+change – the benchmark audio did, because it is rendered by our own sound engine. Counter-test
+with the bass presence layer switched off: root 0.842, maj/min 0.832, sevenths 0.576, MIREX 0.874,
+note F1 0.184 – so the presence layer's extra bass harmonics explain about half of the drop in
+chord quality; the rest coincides with the compressor fix and the stronger bass drive.
+Consequence: benchmark numbers are only comparable while the benchmark sound stays fixed; real
+songs will differ again (vocals, drums, mixing).
+
+Weakest case: `bench-e-inversions` (slash chords B/D♯, E/G♯; digital_atmos preset) – root
+0.62. Inversions are the known weak spot (see also C/E → Em in § 6).
 
 ## 6. Real-episode workflow smoke test
 Real-song path exercised end to end on synthetic audio from our own engine (the test loop's
@@ -187,4 +215,14 @@ approval stop is essential; every chord must be checked by the owner (or correct
 production.
 
 ## 7. Environment setup script
-__SETUP__
+`scripts/setup.sh` was tested twice on 2026-12-04:
+
+| Test | Status | Measured |
+|---|---|---|
+| Fresh `git clone` of the committed branch → `bash scripts/setup.sh` | PASS | 13 s (warm package caches), rc 0; new `.venv` on system Python 3.13.18, 293 npm packages, `lbe env` lists every tool |
+| In that fresh clone: `pytest` / `npm test` / `npm run typecheck` | PASS | 55 / 11 passed / 0 errors |
+| In that fresh clone: `lbe test-episode` (build → audio → storyboard → preview render → QA) | PASS | 88 s; QA 39 PASS, 0 WARNING, 0 FAIL |
+| Determinism: fresh-clone outputs vs. this workspace | PASS | music.json SHA-256 `e2539ca08ffd…` and reconstruction.wav `037ecd04d988…` identical |
+| Environment setup command (as a new cloud session would run it from the folder above the checkout) | PASS | 12 s, rc 0 |
+| Setup with cold caches (a brand-new container) | NOT TESTED | downloads apt, PyPI and npm packages; expected to take a few minutes |
+| GitHub Actions runner | NOT TESTED | workflow never triggered |

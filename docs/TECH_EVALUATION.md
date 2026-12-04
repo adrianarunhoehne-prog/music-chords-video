@@ -47,8 +47,8 @@ Testing). All versions are pinned (`requirements.lock`, `package-lock.json`).
 motion smoothness.
 
 ## Known limits
-* Accuracy numbers come from synthetic audio (our own synth, plus drums) – an upper bound for
-  real mixes with vocals. See `docs/TEST_RESULTS.md`.
+* Accuracy numbers come from synthetic audio (our own synth, no drums, no vocals) – not a
+  promise for real mixes. See `docs/TEST_RESULTS.md`.
 * Tempo estimation needs percussion; without drums it can fail or double.
 * Safe-zone values are a conservative master derived from commonly published platform
   guides; confirm with real upload previews.
