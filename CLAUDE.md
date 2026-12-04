@@ -49,6 +49,8 @@ lbe analyze <id>                                         # phases 3–4 -> analy
 #   A Hooktheory clipboard export (human TheoryTab) is decoded by lbe.verification.hooktheory
 #   and added under "references" (placed from an excerpt bar, takes precedence where it covers).
 #   `lbe chordchart <id>` draws the owner's chord chart (PNG) of music.json.
+#   `lbe compare <id>` = INTERNAL review MP4s (original + reconstruction together, chord on
+#   screen) in build/review/ – they contain original audio: send only to the owner, never export.
   ⏸ owner reviews report + `lbe audio` reconstruction + stills -> explicit approval
 lbe approve-analysis <id> --by <owner name>              # phase 5
 edit creative.json (hook, question, 2–4 options, reveal)  # phase 6

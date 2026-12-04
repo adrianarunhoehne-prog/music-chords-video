@@ -29,6 +29,7 @@ Workflow (PROJECT_SPEC §25). Commands marked ⏸ stop for the user:
   lbe benchmark                            chord-recognition benchmark (synthetic)
   lbe crosscheck <id>                      score analysis/crosscheck.json (external chords) against the audio
   lbe chordchart <id> [--out PNG]          chord chart of music.json for the owner (phone portrait)
+  lbe compare <id> [--label L]             INTERNAL: original + reconstruction together, chord on screen
 
 Approvals are never given by Claude on its own: `approve-*` may only be run after the user
 explicitly approved in the conversation, and the name recorded is the user's.
@@ -443,6 +444,27 @@ def cmd_chordchart(a) -> None:
     print(f"chord chart: {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
 
 
+def cmd_compare(a) -> None:
+    """Internal listening comparison: original excerpt + reconstruction together, chord on screen.
+    Contains original audio: written to build/review/ (git-ignored), never exported."""
+    from .review import comparison_videos
+    ep = _ep(a.id)
+    music = _read(ep, "music.json")
+    recon = ep / "build" / "audio" / "reconstruction.wav"
+    orig = ep / "work" / "analysis.wav"
+    if not recon.exists() or not orig.exists():
+        sys.exit("needs work/analysis.wav (lbe import) and build/audio/reconstruction.wav (lbe audio)")
+    meta = read_json(ep / "build" / "audio" / "audio-meta.json")
+    if meta.get("musicRevision") != music.get("revision"):
+        sys.exit("the reconstruction is older than music.json – run `lbe build` and `lbe audio` first")
+    start = read_json(ep / "work" / "import.json").get("analysisCopy", {}).get("excerpt", {}).get("start", 0.0)
+    label = a.label or f"Revision {music.get('revision')}"
+    outs = comparison_videos(orig, recon, music, ep / "build" / "review", song_start=start, label=label,
+                             stem=f"{a.id}_vergleich")
+    for o in outs:
+        print(f"comparison (INTERN, contains original audio): {o.relative_to(ROOT)}")
+
+
 def cmd_approve(a, which: str) -> None:
     ep = _ep(a.id)
     episode = _episode(ep)
@@ -757,6 +779,10 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--no-essentia", action="store_true")
     s.add_argument("--no-basic-pitch", action="store_true")
     s.set_defaults(fn=cmd_analyze)
+    s = sub.add_parser("compare")
+    s.add_argument("id")
+    s.add_argument("--label")
+    s.set_defaults(fn=cmd_compare)
     s = sub.add_parser("chordchart")
     s.add_argument("id")
     s.add_argument("--out")

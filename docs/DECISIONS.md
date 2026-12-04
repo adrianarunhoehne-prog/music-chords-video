@@ -79,6 +79,11 @@ it: its clipboard export is decoded exactly (scale degrees in the key) and takes
 chord app in the bars it covers. Differences between references in root or third are never resolved
 silently; simplifications (E vs Emaj7) are not counted as differences.
 
+Listening check by the owner (`lbe compare`): original excerpt and reconstruction played together (and
+left/right for headphones) with bar, song time and chord on screen. These files contain the original audio, so
+they are written to the git-ignored build/review/, labelled INTERN on screen, never packaged or exported, and
+only sent privately to the owner, who supplied the source file.
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness
