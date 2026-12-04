@@ -1,0 +1,15 @@
+{
+  "purpose": "Independent cross-check of the automatic chord analysis (PROJECT_SPEC §10). Evidence only, never the sole source.",
+  "source": {
+    "kind": "owner screenshots of a chord app (app name and whether its chords are automatic or human-made: to be confirmed by the owner)",
+    "appHeader": {"key": "B", "timeSignature": "4/4", "bpm": 133},
+    "screenshotsKeptLocally": "episodes/housewife/work/crosscheck/ (gitignored)"
+  },
+  "entries": [
+    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 88, "chord": "E", "roman": "IV"},
+    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 89, "chord": "G#m", "roman": "vi"},
+    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 90, "chord": "F#", "roman": "V"},
+    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 91, "chord": "F#", "roman": "V"}
+  ],
+  "alignment": "open: E | G#m | F# | F# fits excerpt bars 9-12 and 13-16 (bass E | G# | F# | F#); needs the screenshots from the bridge start to the end to place it"
+}
