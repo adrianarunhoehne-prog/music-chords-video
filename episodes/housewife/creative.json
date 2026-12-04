@@ -1,29 +1,33 @@
 {
-  "_comment": "English public copy. Fill in after analysis approval. Exactly one correct option.",
-  "hook": "Guess the song from its chords.",
+  "_comment": "English public copy. DRAFT 2026-12-04 for the owner's OK (not approved yet). Exactly one correct option. Wrong answers: same era and genre, clearly different tempo and key (Sports car ~107 BPM, Espresso ~104 BPM in A minor vs Housewife 133 BPM in G# minor; sources: Hooktheory, Tunebat, Klangio).",
+  "hook": "Name this hit without the melody.",
   "question": "Which song is this?",
   "difficulty": "medium",
   "options": [
     {
-      "text": "",
-      "correct": true
-    },
-    {
-      "text": "",
+      "text": "Sports car (Tate McRae)",
       "correct": false
     },
     {
-      "text": "",
+      "text": "Housewife (Tate McRae)",
+      "correct": true
+    },
+    {
+      "text": "Espresso (Sabrina Carpenter)",
       "correct": false
     }
   ],
   "answerReveal": {
-    "title": "",
-    "subtitle": ""
+    "title": "Housewife",
+    "subtitle": "Tate McRae"
   },
   "highlight": {
-    "title": "",
-    "chords": []
+    "title": "The chorus loop: VI – i – VII in G♯ minor",
+    "chords": [
+      "Emaj7",
+      "G#m7",
+      "F#"
+    ]
   },
   "captionsOverride": {}
 }
