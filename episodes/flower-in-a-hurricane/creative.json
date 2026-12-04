@@ -1,0 +1,29 @@
+{
+  "_comment": "English public copy. Fill in after analysis approval. Exactly one correct option.",
+  "hook": "Guess the song from its chords.",
+  "question": "Which song is this?",
+  "difficulty": "medium",
+  "options": [
+    {
+      "text": "",
+      "correct": true
+    },
+    {
+      "text": "",
+      "correct": false
+    },
+    {
+      "text": "",
+      "correct": false
+    }
+  ],
+  "answerReveal": {
+    "title": "",
+    "subtitle": ""
+  },
+  "highlight": {
+    "title": "",
+    "chords": []
+  },
+  "captionsOverride": {}
+}

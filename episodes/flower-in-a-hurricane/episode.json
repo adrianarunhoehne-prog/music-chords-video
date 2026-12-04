@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "flower-in-a-hurricane",
+  "internalTest": false,
+  "artist": "Justice",
+  "title": "Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)",
+  "section": {
+    "label": "chorus",
+    "start": null,
+    "end": null
+  },
+  "format": "guess-the-song",
+  "difficulty": "medium",
+  "mood": "emotional",
+  "moodWords": [],
+  "soundPreset": "signature_emotional",
+  "instruments": [],
+  "status": {
+    "phase": "created",
+    "created": "2026-12-04T13:22:41+00:00",
+    "analysisApproval": {
+      "approved": false
+    },
+    "previewApproval": {
+      "approved": false
+    }
+  },
+  "rights": {
+    "audioSource": "TBD",
+    "musicalMaterial": "TBD",
+    "images": "none",
+    "risk": "TBD",
+    "note": "fill in before publishing; no automatic legal clearance"
+  }
+}
