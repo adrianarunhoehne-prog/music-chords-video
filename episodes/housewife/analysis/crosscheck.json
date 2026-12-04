@@ -385,10 +385,24 @@
  ],
  "references": [
   {
+   "id": "tutorial",
+   "file": "tutorial.json",
+   "firstBeatAtExcerptBar": 1,
+   "repeats": 4,
+   "precedence": "Replaces the app's chords in bars 1-16 (a piano arrangement, probably by hand, against an automatic app); the app's chords are listed for comparison",
+   "alignmentBasis": "the owner says the screenshots show the bridge chords; one cycle E|G#m|F#|F# is visible, then E again. Placed as the bridge pattern (4 cycles from excerpt bar 1): E falls on bars 1, 5, 9 and 13, where the app and the audio also have E, and the app shows exactly this cycle in bars 5-16. ASSUMPTION to confirm with the owner: the tutorial plays the same cycle in all four rounds, also in bars 1-4 (the app has G#m|G#m|G#m->F# in bars 2-4) and at the end of bar 16 (the app has G#m on beats 3-4)",
+   "screenshots": [
+    "IMG_0511",
+    "IMG_0512",
+    "IMG_0513",
+    "IMG_0514"
+   ]
+  },
+  {
    "id": "hooktheory",
    "file": "hooktheory.json",
    "firstBeatAtExcerptBar": 18,
-   "precedence": "replaces the app's chords in the time it covers (human transcription); the app's chords are listed for comparison",
+   "precedence": "Replaces the app's chords in the time it covers (human transcription); the app's chords are listed for comparison",
    "alignmentBasis": "its 16 bars match excerpt bars 18-33: E|C#m7|G#m|F# in its bars 9-12 equals the audio's bass E|C#|G#|F# in bars 26-29 (the bar where the app said E and the audio C#m7), its 4-bar phrases E|G#m|F#|F# match bars 22-25 and 30-33, its D#7 at the end of bar 4 matches the audio's D# bass in the second half of bar 21, and its closing rest matches the stop at the end of bar 33"
   }
  ],

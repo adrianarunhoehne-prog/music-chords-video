@@ -109,7 +109,30 @@ is approved. The owner has not reviewed it yet.
   - loop seam: −2.7 dB.
   - All other checks PASS.
 
+## Third reference: piano tutorial for the bridge (2026-12-04)
+- The owner sent 4 screenshots (IMG_0511–0514, kept locally) of the YouTube video "Tate McRae - Housewife (Piano
+  Tutorial)" (@PianoLoop, falling-note piano video) and wrote "Das sind die bridge Akkorde vom video".
+  - Visible: one cycle **E (E G♯ B) | G♯m (G♯ B D♯) | F♯ (F♯ A♯ C♯) | F♯**, then E again. Plain triads in the
+    lower part; the upper part is a steady G♯ pulse plus melody notes (not used).
+  - No bar lines or time stamp: one bar per chord is read from about 8 eighth-note strokes of the G♯ pulse per
+    chord. Probably arranged by hand (not confirmed). Recorded in `analysis/tutorial.json`.
+- Placement: 4 cycles from bar 1 (bars 1–16). E falls on bars 1, 5, 9 and 13, where the app and the audio also
+  have E. **Assumption to confirm:** the tutorial plays the same cycle in all four rounds.
+- Comparison with the app: identical in bars 1–2 and 5–15. Different in:
+  - bar 3: F♯ (app G♯m);
+  - bar 4: F♯ for the whole bar (app G♯m on beat 1, then F♯);
+  - bar 16: F♯ for the whole bar (app G♯m on beats 3–4).
+- Audio: the bass in bars 3–4 is A♯, the third of F♯ and not a tone of G♯m. So the app's G♯m was a conflict
+  there, the tutorial's F♯ is not (level low: the bass is not the root). Bar 16: F♯ bass, level high.
+- Bars 7–8: tutorial and app agree on F♯; the audio bass is B (conflict). They stay approved under the
+  owner's decision because both references show the same chord.
+- music.json: 35 chords – 15 verified, 10 approved (owner decision), 10 waiting for the owner's OK
+  (bridge bars 3, 4, 16 from the tutorial; the 7 Hooktheory chords in the chorus).
+- Reconstruction v3: audio QA WARNING (clicks = re-entries after the stops at 30.76 s and 59.63 s; loop seam
+  −2.7 dB); all other checks PASS. Comparison videos v3 (INTERN) sent to the owner.
+
 ## What is needed before approval
-1. The owner chooses: Hooktheory in the chorus (v2, recommended: the audio supports its C♯m7 and D♯7), or
-   the app everywhere (v1).
-2. Explicit approval of the analysis (phase 5), with name.
+1. The owner listens to the v3 comparison and confirms the bridge as in the tutorial (bars 3, 4, 16) and the
+   chorus as in Hooktheory (bars 18, 21, 27), or names the bars that clash.
+2. The owner confirms that the tutorial plays E – G♯m – F♯ – F♯ in all four rounds, also at the start.
+3. Explicit approval of the analysis (phase 5), with name.

@@ -1,0 +1,92 @@
+{
+ "source": {
+  "kind": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+  "date": "2026-12-04",
+  "screenshotsKeptLocally": "episodes/housewife/work/crosscheck/IMG_0511-0514 (gitignored)",
+  "reading": [
+   "IMG_0511: sounding E G# B (labels E, Ab, B); next Ab B Eb",
+   "IMG_0512: Ab B Eb about to sound; next F# Bb Db",
+   "IMG_0513: sounding F# Bb Db; next F# Bb Db again",
+   "IMG_0514: sounding F# Bb Db; next E Ab B (the cycle starts again)"
+  ],
+  "spelling": "the video labels black keys as flats (Ab, Eb, Bb, Db) = G#, D#, A#, C# in G# minor",
+  "durations": "not shown (no bar lines, no time stamp): each chord lasts about 8 strokes of the steady G# in the upper part (eighth notes at 133 BPM) = one bar; the second F# is struck again",
+  "notUsed": "upper part (brown): a steady G# pulse and melody notes (B, C#, D#, A#) - not chords, and no melody is used",
+  "position": "the screenshots do not show where in the bridge they were taken; see crosscheck.json references[tutorial] for the placement"
+ },
+ "format": "manual-chords-v1",
+ "key": "G# minor",
+ "tonic": "G#",
+ "mode": "minor",
+ "chords": [
+  {
+   "startBeat": 0.0,
+   "durationBeats": 4.0,
+   "symbol": "E",
+   "notes": [
+    "E",
+    "G#",
+    "B"
+   ],
+   "roman": "VI",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0511",
+    "IMG_0514"
+   ]
+  },
+  {
+   "startBeat": 4.0,
+   "durationBeats": 4.0,
+   "symbol": "G#m",
+   "notes": [
+    "G#",
+    "B",
+    "D#"
+   ],
+   "roman": "i",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0511",
+    "IMG_0512"
+   ]
+  },
+  {
+   "startBeat": 8.0,
+   "durationBeats": 4.0,
+   "symbol": "F#",
+   "notes": [
+    "F#",
+    "A#",
+    "C#"
+   ],
+   "roman": "VII",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0512",
+    "IMG_0513"
+   ]
+  },
+  {
+   "startBeat": 12.0,
+   "durationBeats": 4.0,
+   "symbol": "F#",
+   "notes": [
+    "F#",
+    "A#",
+    "C#"
+   ],
+   "roman": "VII",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0513",
+    "IMG_0514"
+   ]
+  }
+ ],
+ "lengthBeats": 16.0
+}

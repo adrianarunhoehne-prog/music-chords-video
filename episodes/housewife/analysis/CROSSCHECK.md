@@ -2,28 +2,30 @@
 
 Reference: owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription.
 
+Reference `tutorial` (4× its cycle), from excerpt bar 1: owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'. Replaces the app's chords in bars 1-16 (a piano arrangement, probably by hand, against an automatic app); the app's chords are listed for comparison
+
+Reference `hooktheory`, from excerpt bar 18: Hooktheory clipboard export pasted by the owner (TheoryTab data: a human transcription; section label and page not yet confirmed). Replaces the app's chords in the time it covers (human transcription); the app's chords are listed for comparison
+
 Each external chord is scored against the audio of its bar (bass by CQT chroma and pYIN, third and chord tones from the treble chroma). Levels are rule-based agreement levels, not probabilities. **Nothing here is approved**; the owner decides at the analysis approval.
 
 | Bar | Ref (app bar) | Song time | External | Other ref | Audio bass | Strongest treble | 3rd | Tones | Ext | Level |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | app (80) | 2:22.0 | E | – | F/E | G# E B A A# | yes | 1.00 | – | **high** |
-| 2 | app (81) | 2:23.8 | G#m | – | D#/E | G# C# B D# A# | yes | 1.00 | – | **low** |
-| 3 | app (82) | 2:25.6 | G#m | – | A# | G# D# F# A# A | yes | 0.67 | – | **conflict** |
-| 4 | app (83) | 2:27.4 | G#m | – | A# | G# D# F# A# A | yes | 0.67 | – | **low** |
-| 4 (beat 2) | app (83) | 2:27.8 | F# | – | A#/B | A# C# D# F# B | yes | 1.00 | – | **low** |
-| 5 | app (84) | 2:29.2 | E | – | F | G# E B D# A | yes | 1.00 | – | **low** |
-| 6 | app (85) | 2:31.0 | G#m | – | D#/E | B C# G# D# A# | yes | 1.00 | – | **low** |
-| 7 | app (86) | 2:32.8 | F# | – | B | A# D# F# B C# | yes | 1.00 | – | **conflict** |
-| 8 | app (87) | 2:34.6 | F# | – | E/B | B A# D# F# C | yes | 0.67 | – | **conflict** |
-| 9 | app (88) | 2:36.4 | E | – | E/F | G# E B D# A | yes | 1.00 | – | **high** |
-| 10 | app (89) | 2:38.2 | G#m | – | G# | G# D# C# B C | yes | 1.00 | – | **high** |
-| 11 | app (90) | 2:40.0 | F# | – | F# | G# F# D# A# C# | yes | 1.00 | – | **high** |
-| 12 | app (91) | 2:41.8 | F# | – | F# | A# D# F# C# G# | yes | 1.00 | – | **high** |
-| 13 | app (92) | 2:43.6 | E | – | E/F | G# E B D# A | yes | 1.00 | – | **high** |
-| 14 | app (93) | 2:45.4 | G#m | – | G# | C# G# B D# C | yes | 1.00 | – | **high** |
-| 15 | app (94) | 2:47.2 | F# | – | F# | A# F# C# B D# | yes | 1.00 | – | **high** |
-| 16 | app (95) | 2:49.0 | F# | – | F# | A# F# B C# D# | yes | 1.00 | – | **high** |
-| 16 (beat 3) | app (95) | 2:49.9 | G#m | – | F#/B | B A# F# D# G# | yes | 1.00 | – | **low** |
+| 1 | tutorial | 2:22.0 | E | E | F/E | G# E B A A# | yes | 1.00 | – | **high** |
+| 2 | tutorial | 2:23.8 | G#m | G#m | D#/E | G# C# B D# A# | yes | 1.00 | – | **low** |
+| 3 | tutorial | 2:25.6 | F# | G#m | A# | G# D# F# A# A | yes | 0.67 | – | **low** |
+| 4 | tutorial | 2:27.4 | F# | G#m, F# | A#/B | A# D# C# F# G# | yes | 1.00 | – | **low** |
+| 5 | tutorial | 2:29.2 | E | E | F | G# E B D# A | yes | 1.00 | – | **low** |
+| 6 | tutorial | 2:31.0 | G#m | G#m | D#/E | B C# G# D# A# | yes | 1.00 | – | **low** |
+| 7 | tutorial | 2:32.8 | F# | F# | B | A# D# F# B C# | yes | 1.00 | – | **conflict** |
+| 8 | tutorial | 2:34.6 | F# | F# | E/B | B A# D# F# C | yes | 0.67 | – | **conflict** |
+| 9 | tutorial | 2:36.4 | E | E | E/F | G# E B D# A | yes | 1.00 | – | **high** |
+| 10 | tutorial | 2:38.2 | G#m | G#m | G# | G# D# C# B C | yes | 1.00 | – | **high** |
+| 11 | tutorial | 2:40.0 | F# | F# | F# | G# F# D# A# C# | yes | 1.00 | – | **high** |
+| 12 | tutorial | 2:41.8 | F# | F# | F# | A# D# F# C# G# | yes | 1.00 | – | **high** |
+| 13 | tutorial | 2:43.6 | E | E | E/F | G# E B D# A | yes | 1.00 | – | **high** |
+| 14 | tutorial | 2:45.4 | G#m | G#m | G# | C# G# B D# C | yes | 1.00 | – | **high** |
+| 15 | tutorial | 2:47.2 | F# | F# | F# | A# F# C# B D# | yes | 1.00 | – | **high** |
+| 16 | tutorial | 2:49.0 | F# | F#, G#m | F# | B A# F# D# C# | yes | 1.00 | – | **high** |
 | 18 | hooktheory | 2:52.6 | Emaj7 | G#m | C/A | C# C D G# B | yes | 0.33 | yes | **conflict** |
 | 19 | hooktheory | 2:54.5 | G#m7 | G#m | F#/A | C# D D# C E | NO | 0.00 | NO | **low** |
 | 20 | hooktheory | 2:56.3 | F# | F#, F# | F# | D# C# A# F# D | yes | 1.00 | – | **high** |
@@ -44,7 +46,7 @@ Each external chord is scored against the audio of its bar (bass by CQT chroma a
 | 36 | app (115) | 3:25.1 | G#m7 | – | A#/D# | D# F# A# B C# | yes | 0.67 | yes | **low** |
 | 37 | app (116) | 3:26.9 | G#m7 | – | A#/D# | D# F# A# C# B | yes | 0.67 | yes | **low** |
 
-Summary: 37 chord spans – high 16, medium 6, low 11, conflict 4.
+Summary: 35 chord spans – high 16, medium 6, low 10, conflict 3.
 Excerpt bars without external data (automatic result kept): [17].
 
 Rests in a reference (no chord): 58.38–59.62 s.

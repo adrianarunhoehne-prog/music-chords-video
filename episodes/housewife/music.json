@@ -185,10 +185,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 80,
-          "screenshot": "IMG_0509"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "E"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -215,7 +216,7 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 80 (IMG_0509) vs audio"
+        "notes": "tutorial reference vs audio; app showed E"
       },
       "notes": ""
     },
@@ -328,10 +329,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 81,
-          "screenshot": "IMG_0509"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "G#m"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -358,7 +360,7 @@
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 81 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
+        "notes": "tutorial reference vs audio; app showed G#m; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low, app showed the same chord)"
       },
       "notes": ""
     },
@@ -370,296 +372,6 @@
       "endBeat": 12.0,
       "bar": 3,
       "beatInBar": 1.0,
-      "symbol": "G#m",
-      "display": "G♯m",
-      "root": "G#",
-      "bass": "G#",
-      "quality": "min",
-      "qualityName": "minor",
-      "inversion": 0,
-      "pitchClasses": [
-        8,
-        11,
-        3
-      ],
-      "tones": [
-        {
-          "interval": "1",
-          "role": "root",
-          "name": "G#"
-        },
-        {
-          "interval": "b3",
-          "role": "third",
-          "name": "B"
-        },
-        {
-          "interval": "5",
-          "role": "fifth",
-          "name": "D#"
-        }
-      ],
-      "function": {
-        "roman": "i",
-        "function": "tonic",
-        "diatonic": true,
-        "borrowed": false,
-        "borrowedFrom": null,
-        "secondaryDominant": null,
-        "status": "diatonic",
-        "inversionName": "root position"
-      },
-      "voicing": [
-        {
-          "voiceId": "bass",
-          "midi": 44,
-          "name": "G#2",
-          "display": "G♯2",
-          "octave": 2,
-          "role": "root",
-          "velocity": 96,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v1",
-          "midi": 56,
-          "name": "G#3",
-          "display": "G♯3",
-          "octave": 3,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v2",
-          "midi": 59,
-          "name": "B3",
-          "display": "B3",
-          "octave": 3,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v3",
-          "midi": 68,
-          "name": "G#4",
-          "display": "G♯4",
-          "octave": 4,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 75,
-          "name": "D#5",
-          "display": "D♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        }
-      ],
-      "voicingClassification": "reconstructed_voicing",
-      "classification": "detected_chord",
-      "sources": [
-        {
-          "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 82,
-          "screenshot": "IMG_0509"
-        },
-        {
-          "type": "audio_evidence",
-          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
-          "audioBass": [
-            "A#",
-            "A#"
-          ],
-          "topTreble": [
-            "G#",
-            "D#",
-            "F#",
-            "A#",
-            "A"
-          ]
-        }
-      ],
-      "alternatives": [
-        {
-          "symbol": "(bass A#)",
-          "basis": "audio bass pitch class, not a chord tone of the external chord"
-        }
-      ],
-      "confidence": {
-        "level": "low",
-        "basis": "cross-check: external chord G#m; audio bass A# (CQT A# share 0.199, pYIN A#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
-        "score": null,
-        "calibrated": false
-      },
-      "verification": {
-        "status": "approved",
-        "notes": "app bar 82 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
-      },
-      "notes": ""
-    },
-    {
-      "id": "c004",
-      "start": 5.481534,
-      "end": 5.932662,
-      "startBeat": 12.0,
-      "endBeat": 13.0,
-      "bar": 4,
-      "beatInBar": 1.0,
-      "symbol": "G#m",
-      "display": "G♯m",
-      "root": "G#",
-      "bass": "G#",
-      "quality": "min",
-      "qualityName": "minor",
-      "inversion": 0,
-      "pitchClasses": [
-        8,
-        11,
-        3
-      ],
-      "tones": [
-        {
-          "interval": "1",
-          "role": "root",
-          "name": "G#"
-        },
-        {
-          "interval": "b3",
-          "role": "third",
-          "name": "B"
-        },
-        {
-          "interval": "5",
-          "role": "fifth",
-          "name": "D#"
-        }
-      ],
-      "function": {
-        "roman": "i",
-        "function": "tonic",
-        "diatonic": true,
-        "borrowed": false,
-        "borrowedFrom": null,
-        "secondaryDominant": null,
-        "status": "diatonic",
-        "inversionName": "root position"
-      },
-      "voicing": [
-        {
-          "voiceId": "bass",
-          "midi": 44,
-          "name": "G#2",
-          "display": "G♯2",
-          "octave": 2,
-          "role": "root",
-          "velocity": 96,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v1",
-          "midi": 56,
-          "name": "G#3",
-          "display": "G♯3",
-          "octave": 3,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v2",
-          "midi": 59,
-          "name": "B3",
-          "display": "B3",
-          "octave": 3,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v3",
-          "midi": 68,
-          "name": "G#4",
-          "display": "G♯4",
-          "octave": 4,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 75,
-          "name": "D#5",
-          "display": "D♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        }
-      ],
-      "voicingClassification": "reconstructed_voicing",
-      "classification": "detected_chord",
-      "sources": [
-        {
-          "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 83,
-          "screenshot": "IMG_0509"
-        },
-        {
-          "type": "audio_evidence",
-          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
-          "audioBass": [
-            "A#"
-          ],
-          "topTreble": [
-            "G#",
-            "D#",
-            "F#",
-            "A#",
-            "A"
-          ]
-        }
-      ],
-      "alternatives": [],
-      "confidence": {
-        "level": "low",
-        "basis": "cross-check: external chord G#m; audio bass A# (CQT A# share 0.247, pYIN –); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
-        "score": null,
-        "calibrated": false
-      },
-      "verification": {
-        "status": "approved",
-        "notes": "app bar 83 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
-      },
-      "notes": ""
-    },
-    {
-      "id": "c005",
-      "start": 5.932662,
-      "end": 7.286045,
-      "startBeat": 13.0,
-      "endBeat": 16.0,
-      "bar": 4,
-      "beatInBar": 2.0,
       "symbol": "F#",
       "display": "F♯",
       "root": "F#",
@@ -757,14 +469,160 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "detected_chord",
+      "classification": "unverified_hypothesis",
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 83,
-          "screenshot": "IMG_0509"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "G#m"
+          ]
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A#",
+            "A#"
+          ],
+          "topTreble": [
+            "G#",
+            "D#",
+            "F#",
+            "A#",
+            "A"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "low",
+        "basis": "cross-check: external chord F#; audio bass A# (CQT A# share 0.199, pYIN A#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "tutorial reference vs audio; app showed G#m"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c004",
+      "start": 5.481534,
+      "end": 7.286045,
+      "startBeat": 12.0,
+      "endBeat": 16.0,
+      "bar": 4,
+      "beatInBar": 1.0,
+      "symbol": "F#",
+      "display": "F♯",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        10,
+        1
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        }
+      ],
+      "function": {
+        "roman": "bVII",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 42,
+          "name": "F#2",
+          "display": "F♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 78,
+          "name": "F#5",
+          "display": "F♯5",
+          "octave": 5,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "G#m",
+            "F#"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -775,28 +633,28 @@
           ],
           "topTreble": [
             "A#",
-            "C#",
             "D#",
+            "C#",
             "F#",
-            "B"
+            "G#"
           ]
         }
       ],
       "alternatives": [],
       "confidence": {
         "level": "low",
-        "basis": "cross-check: external chord F#; audio bass A#/B (CQT A# share 0.221, pYIN B); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass A#/B (CQT A# share 0.227, pYIN B); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
       "verification": {
-        "status": "approved",
-        "notes": "app bar 83 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
+        "status": "needs_review",
+        "notes": "tutorial reference vs audio; app showed G#m, F#"
       },
       "notes": ""
     },
     {
-      "id": "c006",
+      "id": "c005",
       "start": 7.286045,
       "end": 9.090556,
       "startBeat": 16.0,
@@ -904,10 +762,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 84,
-          "screenshot": "IMG_0509"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "E"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -933,12 +792,12 @@
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 84 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
+        "notes": "tutorial reference vs audio; app showed E; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low, app showed the same chord)"
       },
       "notes": ""
     },
     {
-      "id": "c007",
+      "id": "c006",
       "start": 9.090556,
       "end": 10.895068,
       "startBeat": 20.0,
@@ -1046,10 +905,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 85,
-          "screenshot": "IMG_0509"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "G#m"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -1076,12 +936,12 @@
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 85 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
+        "notes": "tutorial reference vs audio; app showed G#m; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low, app showed the same chord)"
       },
       "notes": ""
     },
     {
-      "id": "c008",
+      "id": "c007",
       "start": 10.895068,
       "end": 12.699579,
       "startBeat": 24.0,
@@ -1189,10 +1049,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 86,
-          "screenshot": "IMG_0509"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "F#"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -1224,12 +1085,12 @@
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 86 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
+        "notes": "tutorial reference vs audio; app showed F#; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict, app showed the same chord)"
       },
       "notes": ""
     },
     {
-      "id": "c009",
+      "id": "c008",
       "start": 12.699579,
       "end": 14.50409,
       "startBeat": 28.0,
@@ -1337,10 +1198,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 87,
-          "screenshot": "IMG_0509"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "F#"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -1376,12 +1238,12 @@
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 87 (IMG_0509) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict)"
+        "notes": "tutorial reference vs audio; app showed F#; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: conflict, app showed the same chord)"
       },
       "notes": ""
     },
     {
-      "id": "c010",
+      "id": "c009",
       "start": 14.50409,
       "end": 16.308602,
       "startBeat": 32.0,
@@ -1489,10 +1351,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 88,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "E"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -1519,12 +1382,12 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 88 (IMG_0510) vs audio"
+        "notes": "tutorial reference vs audio; app showed E"
       },
       "notes": ""
     },
     {
-      "id": "c011",
+      "id": "c010",
       "start": 16.308602,
       "end": 18.113113,
       "startBeat": 36.0,
@@ -1632,10 +1495,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 89,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "G#m"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -1662,12 +1526,12 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 89 (IMG_0510) vs audio"
+        "notes": "tutorial reference vs audio; app showed G#m"
       },
       "notes": ""
     },
     {
-      "id": "c012",
+      "id": "c011",
       "start": 18.113113,
       "end": 19.917624,
       "startBeat": 40.0,
@@ -1775,10 +1639,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 90,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "F#"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -1805,12 +1670,12 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 90 (IMG_0510) vs audio"
+        "notes": "tutorial reference vs audio; app showed F#"
       },
       "notes": ""
     },
     {
-      "id": "c013",
+      "id": "c012",
       "start": 19.917624,
       "end": 21.722135,
       "startBeat": 44.0,
@@ -1918,10 +1783,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 91,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "F#"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -1948,12 +1814,12 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 91 (IMG_0510) vs audio"
+        "notes": "tutorial reference vs audio; app showed F#"
       },
       "notes": ""
     },
     {
-      "id": "c014",
+      "id": "c013",
       "start": 21.722135,
       "end": 23.526647,
       "startBeat": 48.0,
@@ -2061,10 +1927,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 92,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "E"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -2091,12 +1958,12 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 92 (IMG_0510) vs audio"
+        "notes": "tutorial reference vs audio; app showed E"
       },
       "notes": ""
     },
     {
-      "id": "c015",
+      "id": "c014",
       "start": 23.526647,
       "end": 25.331158,
       "startBeat": 52.0,
@@ -2204,10 +2071,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 93,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "G#m"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -2234,12 +2102,12 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 93 (IMG_0510) vs audio"
+        "notes": "tutorial reference vs audio; app showed G#m"
       },
       "notes": ""
     },
     {
-      "id": "c016",
+      "id": "c015",
       "start": 25.331158,
       "end": 27.135669,
       "startBeat": 56.0,
@@ -2347,10 +2215,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 94,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "F#"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -2377,16 +2246,16 @@
       },
       "verification": {
         "status": "verified",
-        "notes": "app bar 94 (IMG_0510) vs audio"
+        "notes": "tutorial reference vs audio; app showed F#"
       },
       "notes": ""
     },
     {
-      "id": "c017",
+      "id": "c016",
       "start": 27.135669,
-      "end": 28.037925,
+      "end": 28.94018,
       "startBeat": 60.0,
-      "endBeat": 62.0,
+      "endBeat": 64.0,
       "bar": 16,
       "beatInBar": 1.0,
       "symbol": "F#",
@@ -2490,10 +2359,12 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 95,
-          "screenshot": "IMG_0510"
+          "reference": "tutorial",
+          "description": "owner screenshots of the YouTube piano tutorial 'Tate McRae - Housewife (Piano Tutorial)' (channel @PianoLoop, falling-note piano video): a piano arrangement, lower part plain triads; probably arranged by hand (not confirmed). Owner: 'Das sind die bridge Akkorde vom video'",
+          "otherReference": [
+            "F#",
+            "G#m"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -2503,172 +2374,29 @@
             "F#"
           ],
           "topTreble": [
+            "B",
             "A#",
             "F#",
-            "B",
-            "C#",
-            "D#"
+            "D#",
+            "C#"
           ]
         }
       ],
       "alternatives": [],
       "confidence": {
         "level": "high",
-        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.726, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.632, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
       "verification": {
-        "status": "verified",
-        "notes": "app bar 95 (IMG_0510) vs audio"
+        "status": "needs_review",
+        "notes": "tutorial reference vs audio; app showed F#, G#m"
       },
       "notes": ""
     },
     {
-      "id": "c018",
-      "start": 28.037925,
-      "end": 28.94018,
-      "startBeat": 62.0,
-      "endBeat": 64.0,
-      "bar": 16,
-      "beatInBar": 3.0,
-      "symbol": "G#m",
-      "display": "G♯m",
-      "root": "G#",
-      "bass": "G#",
-      "quality": "min",
-      "qualityName": "minor",
-      "inversion": 0,
-      "pitchClasses": [
-        8,
-        11,
-        3
-      ],
-      "tones": [
-        {
-          "interval": "1",
-          "role": "root",
-          "name": "G#"
-        },
-        {
-          "interval": "b3",
-          "role": "third",
-          "name": "B"
-        },
-        {
-          "interval": "5",
-          "role": "fifth",
-          "name": "D#"
-        }
-      ],
-      "function": {
-        "roman": "i",
-        "function": "tonic",
-        "diatonic": true,
-        "borrowed": false,
-        "borrowedFrom": null,
-        "secondaryDominant": null,
-        "status": "diatonic",
-        "inversionName": "root position"
-      },
-      "voicing": [
-        {
-          "voiceId": "bass",
-          "midi": 44,
-          "name": "G#2",
-          "display": "G♯2",
-          "octave": 2,
-          "role": "root",
-          "velocity": 96,
-          "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v1",
-          "midi": 56,
-          "name": "G#3",
-          "display": "G♯3",
-          "octave": 3,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v2",
-          "midi": 59,
-          "name": "B3",
-          "display": "B3",
-          "octave": 3,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": -2
-        },
-        {
-          "voiceId": "v3",
-          "midi": 68,
-          "name": "G#4",
-          "display": "G♯4",
-          "octave": 4,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": -2
-        },
-        {
-          "voiceId": "v4",
-          "midi": 75,
-          "name": "D#5",
-          "display": "D♯5",
-          "octave": 5,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": -3
-        }
-      ],
-      "voicingClassification": "reconstructed_voicing",
-      "classification": "detected_chord",
-      "sources": [
-        {
-          "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 95,
-          "screenshot": "IMG_0510"
-        },
-        {
-          "type": "audio_evidence",
-          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
-          "audioBass": [
-            "F#",
-            "B"
-          ],
-          "topTreble": [
-            "B",
-            "A#",
-            "F#",
-            "D#",
-            "G#"
-          ]
-        }
-      ],
-      "alternatives": [],
-      "confidence": {
-        "level": "low",
-        "basis": "cross-check: external chord G#m; audio bass F#/B (CQT F# share 0.205, pYIN B); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
-        "score": null,
-        "calibrated": false
-      },
-      "verification": {
-        "status": "approved",
-        "notes": "app bar 95 (IMG_0510) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
-      },
-      "notes": ""
-    },
-    {
-      "id": "c019",
+      "id": "c017",
       "start": 30.744692,
       "end": 32.549203,
       "startBeat": 68.0,
@@ -2730,7 +2458,7 @@
           "role": "root",
           "velocity": 96,
           "commonTone": false,
-          "movement": -4
+          "movement": -2
         },
         {
           "voiceId": "v1",
@@ -2740,8 +2468,8 @@
           "octave": 3,
           "role": "third",
           "velocity": 84,
-          "commonTone": true,
-          "movement": 0
+          "commonTone": false,
+          "movement": 2
         },
         {
           "voiceId": "v2",
@@ -2751,19 +2479,19 @@
           "octave": 3,
           "role": "fifth",
           "velocity": 84,
-          "commonTone": true,
-          "movement": 0
+          "commonTone": false,
+          "movement": -2
         },
         {
           "voiceId": "v3",
-          "midi": 68,
-          "name": "G#4",
-          "display": "G♯4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
           "octave": 4,
-          "role": "third",
+          "role": "fifth",
           "velocity": 84,
-          "commonTone": true,
-          "movement": 0
+          "commonTone": false,
+          "movement": 1
         },
         {
           "voiceId": "v4",
@@ -2773,8 +2501,8 @@
           "octave": 5,
           "role": "seventh",
           "velocity": 84,
-          "commonTone": true,
-          "movement": 0
+          "commonTone": false,
+          "movement": -3
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -2827,7 +2555,7 @@
       "notes": ""
     },
     {
-      "id": "c020",
+      "id": "c018",
       "start": 32.549203,
       "end": 34.353714,
       "startBeat": 72.0,
@@ -2915,11 +2643,11 @@
         },
         {
           "voiceId": "v3",
-          "midi": 68,
-          "name": "G#4",
-          "display": "G♯4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
           "octave": 4,
-          "role": "root",
+          "role": "third",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
@@ -2977,7 +2705,7 @@
       "notes": ""
     },
     {
-      "id": "c021",
+      "id": "c019",
       "start": 34.353714,
       "end": 37.060481,
       "startBeat": 76.0,
@@ -3066,7 +2794,7 @@
           "role": "third",
           "velocity": 84,
           "commonTone": false,
-          "movement": 2
+          "movement": -1
         },
         {
           "voiceId": "v4",
@@ -3122,7 +2850,7 @@
       "notes": ""
     },
     {
-      "id": "c022",
+      "id": "c020",
       "start": 37.060481,
       "end": 37.962737,
       "startBeat": 82.0,
@@ -3272,7 +3000,7 @@
       "notes": ""
     },
     {
-      "id": "c023",
+      "id": "c021",
       "start": 37.962737,
       "end": 39.767248,
       "startBeat": 84.0,
@@ -3422,7 +3150,7 @@
       "notes": ""
     },
     {
-      "id": "c024",
+      "id": "c022",
       "start": 39.767248,
       "end": 41.571759,
       "startBeat": 88.0,
@@ -3572,7 +3300,7 @@
       "notes": ""
     },
     {
-      "id": "c025",
+      "id": "c023",
       "start": 41.571759,
       "end": 45.180782,
       "startBeat": 92.0,
@@ -3717,7 +3445,7 @@
       "notes": ""
     },
     {
-      "id": "c026",
+      "id": "c024",
       "start": 45.180782,
       "end": 46.985293,
       "startBeat": 100.0,
@@ -3867,7 +3595,7 @@
       "notes": ""
     },
     {
-      "id": "c027",
+      "id": "c025",
       "start": 46.985293,
       "end": 48.789805,
       "startBeat": 104.0,
@@ -4017,7 +3745,7 @@
       "notes": ""
     },
     {
-      "id": "c028",
+      "id": "c026",
       "start": 48.789805,
       "end": 50.594316,
       "startBeat": 108.0,
@@ -4167,7 +3895,7 @@
       "notes": ""
     },
     {
-      "id": "c029",
+      "id": "c027",
       "start": 50.594316,
       "end": 52.398827,
       "startBeat": 112.0,
@@ -4311,7 +4039,7 @@
       "notes": ""
     },
     {
-      "id": "c030",
+      "id": "c028",
       "start": 52.398827,
       "end": 54.203338,
       "startBeat": 116.0,
@@ -4461,7 +4189,7 @@
       "notes": ""
     },
     {
-      "id": "c031",
+      "id": "c029",
       "start": 54.203338,
       "end": 56.00785,
       "startBeat": 120.0,
@@ -4611,7 +4339,7 @@
       "notes": ""
     },
     {
-      "id": "c032",
+      "id": "c030",
       "start": 56.00785,
       "end": 58.376271,
       "startBeat": 124.0,
@@ -4756,7 +4484,7 @@
       "notes": ""
     },
     {
-      "id": "c033",
+      "id": "c031",
       "start": 59.616872,
       "end": 61.421383,
       "startBeat": 132.0,
@@ -4905,7 +4633,7 @@
       "notes": ""
     },
     {
-      "id": "c034",
+      "id": "c032",
       "start": 61.421383,
       "end": 62.774767,
       "startBeat": 136.0,
@@ -5048,7 +4776,7 @@
       "notes": ""
     },
     {
-      "id": "c035",
+      "id": "c033",
       "start": 62.774767,
       "end": 63.225895,
       "startBeat": 139.0,
@@ -5197,7 +4925,7 @@
       "notes": ""
     },
     {
-      "id": "c036",
+      "id": "c034",
       "start": 63.225895,
       "end": 65.030406,
       "startBeat": 140.0,
@@ -5346,7 +5074,7 @@
       "notes": ""
     },
     {
-      "id": "c037",
+      "id": "c035",
       "start": 65.030406,
       "end": 66.767007,
       "startBeat": 144.0,
@@ -5515,7 +5243,7 @@
       "voiceId": "v1",
       "chordId": "c001",
       "start": 0.068,
-      "end": 5.932662,
+      "end": 3.677023,
       "midi": 56,
       "name": "G#3",
       "display": "G♯3",
@@ -5529,7 +5257,7 @@
       "voiceId": "v2",
       "chordId": "c001",
       "start": 0.068,
-      "end": 5.932662,
+      "end": 3.677023,
       "midi": 59,
       "name": "B3",
       "display": "B3",
@@ -5543,7 +5271,7 @@
       "voiceId": "v3",
       "chordId": "c001",
       "start": 0.068,
-      "end": 5.932662,
+      "end": 3.677023,
       "midi": 68,
       "name": "G#4",
       "display": "G♯4",
@@ -5585,7 +5313,7 @@
       "voiceId": "v4",
       "chordId": "c002",
       "start": 1.872511,
-      "end": 5.932662,
+      "end": 3.677023,
       "midi": 75,
       "name": "D#5",
       "display": "D♯5",
@@ -5600,34 +5328,6 @@
       "chordId": "c003",
       "start": 3.677023,
       "end": 5.481534,
-      "midi": 44,
-      "name": "G#2",
-      "display": "G♯2",
-      "velocity": 96,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "restrike"
-    },
-    {
-      "id": "n0009",
-      "voiceId": "bass",
-      "chordId": "c004",
-      "start": 5.481534,
-      "end": 5.932662,
-      "midi": 44,
-      "name": "G#2",
-      "display": "G♯2",
-      "velocity": 96,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "restrike"
-    },
-    {
-      "id": "n0010",
-      "voiceId": "bass",
-      "chordId": "c005",
-      "start": 5.932662,
-      "end": 7.286045,
       "midi": 42,
       "name": "F#2",
       "display": "F♯2",
@@ -5637,10 +5337,10 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0011",
+      "id": "n0009",
       "voiceId": "v1",
-      "chordId": "c005",
-      "start": 5.932662,
+      "chordId": "c003",
+      "start": 3.677023,
       "end": 7.286045,
       "midi": 54,
       "name": "F#3",
@@ -5651,10 +5351,10 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0012",
+      "id": "n0010",
       "voiceId": "v2",
-      "chordId": "c005",
-      "start": 5.932662,
+      "chordId": "c003",
+      "start": 3.677023,
       "end": 7.286045,
       "midi": 61,
       "name": "C#4",
@@ -5665,10 +5365,10 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0013",
+      "id": "n0011",
       "voiceId": "v3",
-      "chordId": "c005",
-      "start": 5.932662,
+      "chordId": "c003",
+      "start": 3.677023,
       "end": 7.286045,
       "midi": 70,
       "name": "A#4",
@@ -5679,10 +5379,10 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0014",
+      "id": "n0012",
       "voiceId": "v4",
-      "chordId": "c005",
-      "start": 5.932662,
+      "chordId": "c003",
+      "start": 3.677023,
       "end": 7.286045,
       "midi": 78,
       "name": "F#5",
@@ -5693,9 +5393,23 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0015",
+      "id": "n0013",
       "voiceId": "bass",
-      "chordId": "c006",
+      "chordId": "c004",
+      "start": 5.481534,
+      "end": 7.286045,
+      "midi": 42,
+      "name": "F#2",
+      "display": "F♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0014",
+      "voiceId": "bass",
+      "chordId": "c005",
       "start": 7.286045,
       "end": 9.090556,
       "midi": 40,
@@ -5707,9 +5421,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0016",
+      "id": "n0015",
       "voiceId": "v1",
-      "chordId": "c006",
+      "chordId": "c005",
       "start": 7.286045,
       "end": 10.895068,
       "midi": 56,
@@ -5721,9 +5435,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0017",
+      "id": "n0016",
       "voiceId": "v2",
-      "chordId": "c006",
+      "chordId": "c005",
       "start": 7.286045,
       "end": 10.895068,
       "midi": 59,
@@ -5735,9 +5449,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0018",
+      "id": "n0017",
       "voiceId": "v3",
-      "chordId": "c006",
+      "chordId": "c005",
       "start": 7.286045,
       "end": 10.895068,
       "midi": 71,
@@ -5749,9 +5463,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0019",
+      "id": "n0018",
       "voiceId": "v4",
-      "chordId": "c006",
+      "chordId": "c005",
       "start": 7.286045,
       "end": 9.090556,
       "midi": 76,
@@ -5763,9 +5477,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0020",
+      "id": "n0019",
       "voiceId": "bass",
-      "chordId": "c007",
+      "chordId": "c006",
       "start": 9.090556,
       "end": 10.895068,
       "midi": 44,
@@ -5777,9 +5491,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0021",
+      "id": "n0020",
       "voiceId": "v4",
-      "chordId": "c007",
+      "chordId": "c006",
       "start": 9.090556,
       "end": 10.895068,
       "midi": 75,
@@ -5791,9 +5505,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0022",
+      "id": "n0021",
       "voiceId": "bass",
-      "chordId": "c008",
+      "chordId": "c007",
       "start": 10.895068,
       "end": 12.699579,
       "midi": 42,
@@ -5805,9 +5519,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0023",
+      "id": "n0022",
       "voiceId": "v1",
-      "chordId": "c008",
+      "chordId": "c007",
       "start": 10.895068,
       "end": 14.50409,
       "midi": 54,
@@ -5819,9 +5533,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0024",
+      "id": "n0023",
       "voiceId": "v2",
-      "chordId": "c008",
+      "chordId": "c007",
       "start": 10.895068,
       "end": 14.50409,
       "midi": 61,
@@ -5833,9 +5547,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0025",
+      "id": "n0024",
       "voiceId": "v3",
-      "chordId": "c008",
+      "chordId": "c007",
       "start": 10.895068,
       "end": 14.50409,
       "midi": 70,
@@ -5847,9 +5561,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0026",
+      "id": "n0025",
       "voiceId": "v4",
-      "chordId": "c008",
+      "chordId": "c007",
       "start": 10.895068,
       "end": 14.50409,
       "midi": 78,
@@ -5861,9 +5575,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0027",
+      "id": "n0026",
       "voiceId": "bass",
-      "chordId": "c009",
+      "chordId": "c008",
       "start": 12.699579,
       "end": 14.50409,
       "midi": 42,
@@ -5875,9 +5589,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0028",
+      "id": "n0027",
       "voiceId": "bass",
-      "chordId": "c010",
+      "chordId": "c009",
       "start": 14.50409,
       "end": 16.308602,
       "midi": 40,
@@ -5889,9 +5603,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0029",
+      "id": "n0028",
       "voiceId": "v1",
-      "chordId": "c010",
+      "chordId": "c009",
       "start": 14.50409,
       "end": 18.113113,
       "midi": 56,
@@ -5903,9 +5617,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0030",
+      "id": "n0029",
       "voiceId": "v2",
-      "chordId": "c010",
+      "chordId": "c009",
       "start": 14.50409,
       "end": 18.113113,
       "midi": 59,
@@ -5917,9 +5631,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0031",
+      "id": "n0030",
       "voiceId": "v3",
-      "chordId": "c010",
+      "chordId": "c009",
       "start": 14.50409,
       "end": 18.113113,
       "midi": 71,
@@ -5931,9 +5645,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0032",
+      "id": "n0031",
       "voiceId": "v4",
-      "chordId": "c010",
+      "chordId": "c009",
       "start": 14.50409,
       "end": 16.308602,
       "midi": 76,
@@ -5945,9 +5659,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0033",
+      "id": "n0032",
       "voiceId": "bass",
-      "chordId": "c011",
+      "chordId": "c010",
       "start": 16.308602,
       "end": 18.113113,
       "midi": 44,
@@ -5959,9 +5673,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0034",
+      "id": "n0033",
       "voiceId": "v4",
-      "chordId": "c011",
+      "chordId": "c010",
       "start": 16.308602,
       "end": 18.113113,
       "midi": 75,
@@ -5973,9 +5687,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0035",
+      "id": "n0034",
       "voiceId": "bass",
-      "chordId": "c012",
+      "chordId": "c011",
       "start": 18.113113,
       "end": 19.917624,
       "midi": 42,
@@ -5987,9 +5701,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0036",
+      "id": "n0035",
       "voiceId": "v1",
-      "chordId": "c012",
+      "chordId": "c011",
       "start": 18.113113,
       "end": 21.722135,
       "midi": 54,
@@ -6001,9 +5715,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0037",
+      "id": "n0036",
       "voiceId": "v2",
-      "chordId": "c012",
+      "chordId": "c011",
       "start": 18.113113,
       "end": 21.722135,
       "midi": 61,
@@ -6015,9 +5729,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0038",
+      "id": "n0037",
       "voiceId": "v3",
-      "chordId": "c012",
+      "chordId": "c011",
       "start": 18.113113,
       "end": 21.722135,
       "midi": 70,
@@ -6029,9 +5743,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0039",
+      "id": "n0038",
       "voiceId": "v4",
-      "chordId": "c012",
+      "chordId": "c011",
       "start": 18.113113,
       "end": 21.722135,
       "midi": 78,
@@ -6043,9 +5757,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0040",
+      "id": "n0039",
       "voiceId": "bass",
-      "chordId": "c013",
+      "chordId": "c012",
       "start": 19.917624,
       "end": 21.722135,
       "midi": 42,
@@ -6057,9 +5771,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0041",
+      "id": "n0040",
       "voiceId": "bass",
-      "chordId": "c014",
+      "chordId": "c013",
       "start": 21.722135,
       "end": 23.526647,
       "midi": 40,
@@ -6071,9 +5785,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0042",
+      "id": "n0041",
       "voiceId": "v1",
-      "chordId": "c014",
+      "chordId": "c013",
       "start": 21.722135,
       "end": 25.331158,
       "midi": 56,
@@ -6085,9 +5799,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0043",
+      "id": "n0042",
       "voiceId": "v2",
-      "chordId": "c014",
+      "chordId": "c013",
       "start": 21.722135,
       "end": 25.331158,
       "midi": 59,
@@ -6099,9 +5813,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0044",
+      "id": "n0043",
       "voiceId": "v3",
-      "chordId": "c014",
+      "chordId": "c013",
       "start": 21.722135,
       "end": 25.331158,
       "midi": 71,
@@ -6113,9 +5827,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0045",
+      "id": "n0044",
       "voiceId": "v4",
-      "chordId": "c014",
+      "chordId": "c013",
       "start": 21.722135,
       "end": 23.526647,
       "midi": 76,
@@ -6127,9 +5841,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0046",
+      "id": "n0045",
       "voiceId": "bass",
-      "chordId": "c015",
+      "chordId": "c014",
       "start": 23.526647,
       "end": 25.331158,
       "midi": 44,
@@ -6141,9 +5855,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0047",
+      "id": "n0046",
       "voiceId": "v4",
-      "chordId": "c015",
+      "chordId": "c014",
       "start": 23.526647,
       "end": 25.331158,
       "midi": 75,
@@ -6155,9 +5869,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0048",
+      "id": "n0047",
       "voiceId": "bass",
-      "chordId": "c016",
+      "chordId": "c015",
       "start": 25.331158,
       "end": 27.135669,
       "midi": 42,
@@ -6169,11 +5883,11 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0049",
+      "id": "n0048",
       "voiceId": "v1",
-      "chordId": "c016",
+      "chordId": "c015",
       "start": 25.331158,
-      "end": 28.037925,
+      "end": 28.94018,
       "midi": 54,
       "name": "F#3",
       "display": "F♯3",
@@ -6183,11 +5897,11 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0050",
+      "id": "n0049",
       "voiceId": "v2",
-      "chordId": "c016",
+      "chordId": "c015",
       "start": 25.331158,
-      "end": 28.037925,
+      "end": 28.94018,
       "midi": 61,
       "name": "C#4",
       "display": "C♯4",
@@ -6197,11 +5911,11 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0051",
+      "id": "n0050",
       "voiceId": "v3",
-      "chordId": "c016",
+      "chordId": "c015",
       "start": 25.331158,
-      "end": 28.037925,
+      "end": 28.94018,
       "midi": 70,
       "name": "A#4",
       "display": "A♯4",
@@ -6211,11 +5925,11 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0052",
+      "id": "n0051",
       "voiceId": "v4",
-      "chordId": "c016",
+      "chordId": "c015",
       "start": 25.331158,
-      "end": 28.037925,
+      "end": 28.94018,
       "midi": 78,
       "name": "F#5",
       "display": "F♯5",
@@ -6225,11 +5939,11 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0053",
+      "id": "n0052",
       "voiceId": "bass",
-      "chordId": "c017",
+      "chordId": "c016",
       "start": 27.135669,
-      "end": 28.037925,
+      "end": 28.94018,
       "midi": 42,
       "name": "F#2",
       "display": "F♯2",
@@ -6239,79 +5953,9 @@
       "articulation": "restrike"
     },
     {
-      "id": "n0054",
+      "id": "n0053",
       "voiceId": "bass",
-      "chordId": "c018",
-      "start": 28.037925,
-      "end": 28.94018,
-      "midi": 44,
-      "name": "G#2",
-      "display": "G♯2",
-      "velocity": 96,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0055",
-      "voiceId": "v1",
-      "chordId": "c018",
-      "start": 28.037925,
-      "end": 28.94018,
-      "midi": 56,
-      "name": "G#3",
-      "display": "G♯3",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0056",
-      "voiceId": "v2",
-      "chordId": "c018",
-      "start": 28.037925,
-      "end": 28.94018,
-      "midi": 59,
-      "name": "B3",
-      "display": "B3",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0057",
-      "voiceId": "v3",
-      "chordId": "c018",
-      "start": 28.037925,
-      "end": 28.94018,
-      "midi": 68,
-      "name": "G#4",
-      "display": "G♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0058",
-      "voiceId": "v4",
-      "chordId": "c018",
-      "start": 28.037925,
-      "end": 28.94018,
-      "midi": 75,
-      "name": "D#5",
-      "display": "D♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0059",
-      "voiceId": "bass",
-      "chordId": "c019",
+      "chordId": "c017",
       "start": 30.744692,
       "end": 32.549203,
       "midi": 40,
@@ -6323,9 +5967,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0060",
+      "id": "n0054",
       "voiceId": "v1",
-      "chordId": "c019",
+      "chordId": "c017",
       "start": 30.744692,
       "end": 32.549203,
       "midi": 56,
@@ -6337,9 +5981,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0061",
+      "id": "n0055",
       "voiceId": "v2",
-      "chordId": "c019",
+      "chordId": "c017",
       "start": 30.744692,
       "end": 34.353714,
       "midi": 59,
@@ -6351,23 +5995,23 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0062",
+      "id": "n0056",
       "voiceId": "v3",
-      "chordId": "c019",
+      "chordId": "c017",
       "start": 30.744692,
       "end": 34.353714,
-      "midi": 68,
-      "name": "G#4",
-      "display": "G♯4",
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
       "articulation": "sustain"
     },
     {
-      "id": "n0063",
+      "id": "n0057",
       "voiceId": "v4",
-      "chordId": "c019",
+      "chordId": "c017",
       "start": 30.744692,
       "end": 34.353714,
       "midi": 75,
@@ -6379,9 +6023,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0064",
+      "id": "n0058",
       "voiceId": "bass",
-      "chordId": "c020",
+      "chordId": "c018",
       "start": 32.549203,
       "end": 34.353714,
       "midi": 44,
@@ -6393,9 +6037,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0065",
+      "id": "n0059",
       "voiceId": "v1",
-      "chordId": "c020",
+      "chordId": "c018",
       "start": 32.549203,
       "end": 37.060481,
       "midi": 54,
@@ -6407,9 +6051,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0066",
+      "id": "n0060",
       "voiceId": "bass",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 34.353714,
       "end": 37.060481,
       "midi": 42,
@@ -6421,9 +6065,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0067",
+      "id": "n0061",
       "voiceId": "v2",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 34.353714,
       "end": 37.060481,
       "midi": 61,
@@ -6435,9 +6079,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0068",
+      "id": "n0062",
       "voiceId": "v3",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 34.353714,
       "end": 37.962737,
       "midi": 70,
@@ -6449,9 +6093,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0069",
+      "id": "n0063",
       "voiceId": "v4",
-      "chordId": "c021",
+      "chordId": "c019",
       "start": 34.353714,
       "end": 37.962737,
       "midi": 73,
@@ -6463,9 +6107,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0070",
+      "id": "n0064",
       "voiceId": "bass",
-      "chordId": "c022",
+      "chordId": "c020",
       "start": 37.060481,
       "end": 37.962737,
       "midi": 39,
@@ -6477,9 +6121,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0071",
+      "id": "n0065",
       "voiceId": "v1",
-      "chordId": "c022",
+      "chordId": "c020",
       "start": 37.060481,
       "end": 37.962737,
       "midi": 55,
@@ -6491,9 +6135,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0072",
+      "id": "n0066",
       "voiceId": "v2",
-      "chordId": "c022",
+      "chordId": "c020",
       "start": 37.060481,
       "end": 41.571759,
       "midi": 63,
@@ -6505,9 +6149,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0073",
+      "id": "n0067",
       "voiceId": "bass",
-      "chordId": "c023",
+      "chordId": "c021",
       "start": 37.962737,
       "end": 39.767248,
       "midi": 40,
@@ -6519,9 +6163,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0074",
+      "id": "n0068",
       "voiceId": "v1",
-      "chordId": "c023",
+      "chordId": "c021",
       "start": 37.962737,
       "end": 39.767248,
       "midi": 52,
@@ -6533,9 +6177,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0075",
+      "id": "n0069",
       "voiceId": "v3",
-      "chordId": "c023",
+      "chordId": "c021",
       "start": 37.962737,
       "end": 41.571759,
       "midi": 68,
@@ -6547,9 +6191,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0076",
+      "id": "n0070",
       "voiceId": "v4",
-      "chordId": "c023",
+      "chordId": "c021",
       "start": 37.962737,
       "end": 41.571759,
       "midi": 71,
@@ -6561,9 +6205,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0077",
+      "id": "n0071",
       "voiceId": "bass",
-      "chordId": "c024",
+      "chordId": "c022",
       "start": 39.767248,
       "end": 41.571759,
       "midi": 44,
@@ -6575,9 +6219,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0078",
+      "id": "n0072",
       "voiceId": "v1",
-      "chordId": "c024",
+      "chordId": "c022",
       "start": 39.767248,
       "end": 45.180782,
       "midi": 54,
@@ -6589,9 +6233,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0079",
+      "id": "n0073",
       "voiceId": "bass",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 41.571759,
       "end": 45.180782,
       "midi": 42,
@@ -6603,9 +6247,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0080",
+      "id": "n0074",
       "voiceId": "v2",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 41.571759,
       "end": 45.180782,
       "midi": 61,
@@ -6617,9 +6261,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0081",
+      "id": "n0075",
       "voiceId": "v3",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 41.571759,
       "end": 45.180782,
       "midi": 66,
@@ -6631,9 +6275,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0082",
+      "id": "n0076",
       "voiceId": "v4",
-      "chordId": "c025",
+      "chordId": "c023",
       "start": 41.571759,
       "end": 45.180782,
       "midi": 70,
@@ -6645,9 +6289,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0083",
+      "id": "n0077",
       "voiceId": "bass",
-      "chordId": "c026",
+      "chordId": "c024",
       "start": 45.180782,
       "end": 46.985293,
       "midi": 40,
@@ -6659,9 +6303,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0084",
+      "id": "n0078",
       "voiceId": "v1",
-      "chordId": "c026",
+      "chordId": "c024",
       "start": 45.180782,
       "end": 48.789805,
       "midi": 52,
@@ -6673,9 +6317,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0085",
+      "id": "n0079",
       "voiceId": "v2",
-      "chordId": "c026",
+      "chordId": "c024",
       "start": 45.180782,
       "end": 46.985293,
       "midi": 63,
@@ -6687,9 +6331,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0086",
+      "id": "n0080",
       "voiceId": "v3",
-      "chordId": "c026",
+      "chordId": "c024",
       "start": 45.180782,
       "end": 50.594316,
       "midi": 68,
@@ -6701,9 +6345,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0087",
+      "id": "n0081",
       "voiceId": "v4",
-      "chordId": "c026",
+      "chordId": "c024",
       "start": 45.180782,
       "end": 50.594316,
       "midi": 71,
@@ -6715,9 +6359,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0088",
+      "id": "n0082",
       "voiceId": "bass",
-      "chordId": "c027",
+      "chordId": "c025",
       "start": 46.985293,
       "end": 48.789805,
       "midi": 37,
@@ -6729,9 +6373,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0089",
+      "id": "n0083",
       "voiceId": "v2",
-      "chordId": "c027",
+      "chordId": "c025",
       "start": 46.985293,
       "end": 48.789805,
       "midi": 61,
@@ -6743,9 +6387,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0090",
+      "id": "n0084",
       "voiceId": "bass",
-      "chordId": "c028",
+      "chordId": "c026",
       "start": 48.789805,
       "end": 50.594316,
       "midi": 44,
@@ -6757,9 +6401,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0091",
+      "id": "n0085",
       "voiceId": "v1",
-      "chordId": "c028",
+      "chordId": "c026",
       "start": 48.789805,
       "end": 52.398827,
       "midi": 54,
@@ -6771,9 +6415,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0092",
+      "id": "n0086",
       "voiceId": "v2",
-      "chordId": "c028",
+      "chordId": "c026",
       "start": 48.789805,
       "end": 50.594316,
       "midi": 63,
@@ -6785,9 +6429,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0093",
+      "id": "n0087",
       "voiceId": "bass",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 50.594316,
       "end": 52.398827,
       "midi": 42,
@@ -6799,9 +6443,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0094",
+      "id": "n0088",
       "voiceId": "v2",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 50.594316,
       "end": 52.398827,
       "midi": 61,
@@ -6813,9 +6457,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0095",
+      "id": "n0089",
       "voiceId": "v3",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 50.594316,
       "end": 52.398827,
       "midi": 66,
@@ -6827,9 +6471,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0096",
+      "id": "n0090",
       "voiceId": "v4",
-      "chordId": "c029",
+      "chordId": "c027",
       "start": 50.594316,
       "end": 52.398827,
       "midi": 70,
@@ -6841,9 +6485,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0097",
+      "id": "n0091",
       "voiceId": "bass",
-      "chordId": "c030",
+      "chordId": "c028",
       "start": 52.398827,
       "end": 54.203338,
       "midi": 40,
@@ -6855,9 +6499,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0098",
+      "id": "n0092",
       "voiceId": "v1",
-      "chordId": "c030",
+      "chordId": "c028",
       "start": 52.398827,
       "end": 54.203338,
       "midi": 52,
@@ -6869,9 +6513,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0099",
+      "id": "n0093",
       "voiceId": "v2",
-      "chordId": "c030",
+      "chordId": "c028",
       "start": 52.398827,
       "end": 56.00785,
       "midi": 63,
@@ -6883,9 +6527,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0100",
+      "id": "n0094",
       "voiceId": "v3",
-      "chordId": "c030",
+      "chordId": "c028",
       "start": 52.398827,
       "end": 56.00785,
       "midi": 68,
@@ -6897,9 +6541,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0101",
+      "id": "n0095",
       "voiceId": "v4",
-      "chordId": "c030",
+      "chordId": "c028",
       "start": 52.398827,
       "end": 56.00785,
       "midi": 71,
@@ -6911,9 +6555,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0102",
+      "id": "n0096",
       "voiceId": "bass",
-      "chordId": "c031",
+      "chordId": "c029",
       "start": 54.203338,
       "end": 56.00785,
       "midi": 44,
@@ -6925,9 +6569,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0103",
+      "id": "n0097",
       "voiceId": "v1",
-      "chordId": "c031",
+      "chordId": "c029",
       "start": 54.203338,
       "end": 58.376271,
       "midi": 54,
@@ -6939,9 +6583,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0104",
+      "id": "n0098",
       "voiceId": "bass",
-      "chordId": "c032",
+      "chordId": "c030",
       "start": 56.00785,
       "end": 58.376271,
       "midi": 42,
@@ -6953,9 +6597,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0105",
+      "id": "n0099",
       "voiceId": "v2",
-      "chordId": "c032",
+      "chordId": "c030",
       "start": 56.00785,
       "end": 58.376271,
       "midi": 61,
@@ -6967,9 +6611,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0106",
+      "id": "n0100",
       "voiceId": "v3",
-      "chordId": "c032",
+      "chordId": "c030",
       "start": 56.00785,
       "end": 58.376271,
       "midi": 70,
@@ -6981,9 +6625,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0107",
+      "id": "n0101",
       "voiceId": "v4",
-      "chordId": "c032",
+      "chordId": "c030",
       "start": 56.00785,
       "end": 58.376271,
       "midi": 73,
@@ -6995,9 +6639,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0108",
+      "id": "n0102",
       "voiceId": "bass",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 59.616872,
       "end": 61.421383,
       "midi": 40,
@@ -7009,9 +6653,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0109",
+      "id": "n0103",
       "voiceId": "v1",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 59.616872,
       "end": 66.767007,
       "midi": 56,
@@ -7023,9 +6667,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0110",
+      "id": "n0104",
       "voiceId": "v2",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 59.616872,
       "end": 66.767007,
       "midi": 59,
@@ -7037,9 +6681,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0111",
+      "id": "n0105",
       "voiceId": "v3",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 59.616872,
       "end": 66.767007,
       "midi": 68,
@@ -7051,9 +6695,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0112",
+      "id": "n0106",
       "voiceId": "v4",
-      "chordId": "c033",
+      "chordId": "c031",
       "start": 59.616872,
       "end": 62.774767,
       "midi": 75,
@@ -7065,9 +6709,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0113",
+      "id": "n0107",
       "voiceId": "bass",
-      "chordId": "c034",
+      "chordId": "c032",
       "start": 61.421383,
       "end": 62.774767,
       "midi": 44,
@@ -7079,9 +6723,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0114",
+      "id": "n0108",
       "voiceId": "bass",
-      "chordId": "c035",
+      "chordId": "c033",
       "start": 62.774767,
       "end": 63.225895,
       "midi": 49,
@@ -7093,9 +6737,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0115",
+      "id": "n0109",
       "voiceId": "v4",
-      "chordId": "c035",
+      "chordId": "c033",
       "start": 62.774767,
       "end": 63.225895,
       "midi": 77,
@@ -7107,9 +6751,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0116",
+      "id": "n0110",
       "voiceId": "bass",
-      "chordId": "c036",
+      "chordId": "c034",
       "start": 63.225895,
       "end": 65.030406,
       "midi": 44,
@@ -7121,9 +6765,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0117",
+      "id": "n0111",
       "voiceId": "v4",
-      "chordId": "c036",
+      "chordId": "c034",
       "start": 63.225895,
       "end": 66.767007,
       "midi": 78,
@@ -7135,9 +6779,9 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0118",
+      "id": "n0112",
       "voiceId": "bass",
-      "chordId": "c037",
+      "chordId": "c035",
       "start": 65.030406,
       "end": 66.767007,
       "midi": 44,
@@ -7167,13 +6811,13 @@
     },
     {
       "revision": 2,
-      "date": "2026-12-04T06:24:08+00:00",
+      "date": "2026-12-04T06:40:25+00:00",
       "author": "lbe.crosscheck",
-      "change": "37 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (28.94-30.74 s, 58.38-59.62 s: no chord); owner decisions applied"
+      "change": "35 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (28.94-30.74 s, 58.38-59.62 s: no chord); owner decisions applied"
     },
     {
       "revision": 3,
-      "date": "2026-12-04T06:24:08+00:00",
+      "date": "2026-12-04T06:40:25+00:00",
       "author": "lbe.arrange",
       "change": "excerpt repeated 1× (66.767 s) as a seamless loop; chords, classifications and confidence unchanged; voicings re-optimised cyclically"
     }

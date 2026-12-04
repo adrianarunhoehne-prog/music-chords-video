@@ -150,11 +150,19 @@ def external_spans(xc: dict, *, bpm: float, offset: float, dur: float) -> list[d
 
 def reference_spans(ref: dict, decoded: dict, *, bpm: float, offset: float, dur: float) -> tuple[list[dict], list[tuple[float, float]]]:
     """A decoded beat-based reference (e.g. Hooktheory) placed from an excerpt bar on.
+    `repeats` (default 1) plays the reference's chords that many times in a row, one period =
+    its `lengthBeats` (a short cycle seen once, e.g. in tutorial screenshots, recorded as the
+    pattern of a whole section; the basis for that belongs in crosscheck.json).
     Returns chord spans and rest spans (no chord)."""
     bar, beat = 240.0 / bpm, 60.0 / bpm
     t0 = offset + (int(ref["firstBeatAtExcerptBar"]) - 1) * bar
+    period = float(decoded.get("lengthBeats") or 0.0)
+    repeats = int(ref.get("repeats", 1))
+    if repeats > 1 and period <= 0:
+        raise ValueError(f"reference {ref['id']}: repeats needs lengthBeats")
+    chords = [{**c, "startBeat": c["startBeat"] + r * period} for r in range(repeats) for c in decoded["chords"]]
     spans, rests = [], []
-    for c in decoded["chords"]:
+    for c in chords:
         a = max(t0 + c["startBeat"] * beat, 0.0)
         b = min(t0 + (c["startBeat"] + c["durationBeats"]) * beat, dur)
         if b - a <= 1e-3:
@@ -177,7 +185,9 @@ def apply_precedence(base: list[dict], over: list[dict], over_rests: list[tuple[
     if lo is None:
         return base
     for s in over:
-        s["otherReference"] = [b["chord"] for b in base if b["start"] < s["end"] - 1e-3 and b["end"] > s["start"] + 1e-3]
+        under = [b for b in base if b["start"] < s["end"] - 1e-3 and b["end"] > s["start"] + 1e-3]
+        s["otherReference"] = [b["chord"] for b in under]
+        s["otherReferenceIds"] = sorted({b.get("reference", "app") for b in under})
     kept = []
     for b in base:
         if b["end"] <= lo + 1e-3 or b["start"] >= hi - 1e-3:
@@ -221,8 +231,13 @@ def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str,
         cls = "detected_chord" if lvl in ("high", "medium") else "unverified_hypothesis"
         status = {"high": "verified", "medium": "needs_review", "low": "needs_review", "conflict": "conflict"}[lvl]
         ref = s.get("reference", "app")
+        # an owner decision for a reference also holds where a higher-precedence reference shows
+        # exactly the same chord over it (two references agree; the owner chose that chord)
+        same = bool(s.get("otherReference")) and all(o == s["chord"] for o in s["otherReference"])
         decision = next((d for d in xc.get("ownerDecisions", [])
-                         if lvl in d.get("appliesTo", []) and d.get("reference", "app") == ref), None)
+                         if lvl in d.get("appliesTo", []) and (d.get("reference", "app") == ref
+                                                               or (same and d.get("reference", "app") in s.get("otherReferenceIds", [])))),
+                        None)
         note = (f"app bar {s['appBar']} ({s['screenshot']}) vs audio" if ref == "app"
                 else f"{ref} reference vs audio" + (f"; app showed {', '.join(s['otherReference'])}" if s.get("otherReference") else ""))
         if s.get("unsupported"):
@@ -233,7 +248,8 @@ def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str,
             # the owner's explicit choice: the chord is the reference's detection, confirmed by the
             # owner; the measured audio agreement is NOT raised by this
             cls, status = "detected_chord", "approved"
-            note += f"; owner decision {decision['date']}: \"{decision['quote']}\" (audio agreement: {lvl})"
+            via = "" if decision.get("reference", "app") == ref else f", {decision.get('reference', 'app')} showed the same chord"
+            note += f"; owner decision {decision['date']}: \"{decision['quote']}\" (audio agreement: {lvl}{via})"
         alts = []
         if lvl == "conflict":   # kept even after an owner decision: the record shows what the audio said
             alts = [{"symbol": f"(bass {NAMES[p]})", "basis": "audio bass pitch class, not a chord tone of the external chord"}

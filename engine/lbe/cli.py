@@ -369,7 +369,11 @@ def cmd_crosscheck(a) -> None:
     covered = {k for k in range(1, nbars + 1)
                if any(a < off0 + k * bar - 1e-3 and b > off0 + (k - 1) * bar + 1e-3 for a, b in ranges)}
     lines = ["# Cross-check: external chord reference vs audio", "",
-             f"Reference: {xc['source']['kind']}.", "",
+             f"Reference: {xc['source']['kind']}.", ""]
+    for ref in xc.get("references", []):
+        lines += [f"Reference `{ref['id']}`" + (f" ({ref['repeats']}× its cycle)" if ref.get("repeats", 1) > 1 else "")
+                  + f", from excerpt bar {ref['firstBeatAtExcerptBar']}: {ref['description']}. {ref.get('precedence', '')}", ""]
+    lines += [
              "Each external chord is scored against the audio of its bar (bass by CQT chroma and pYIN, "
              "third and chord tones from the treble chroma). Levels are rule-based agreement levels, not "
              "probabilities. **Nothing here is approved**; the owner decides at the analysis approval.", "",

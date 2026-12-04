@@ -1,13 +1,20 @@
 [
   {
-    "reference": "app",
-    "appBar": 80,
+    "reference": "tutorial",
     "excerptBar": 1,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "E",
     "start": 0.068,
     "end": 1.872511,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 1,
@@ -50,14 +57,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 81,
+    "reference": "tutorial",
     "excerptBar": 2,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "G#m",
     "start": 1.872511,
     "end": 3.677023,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "low",
       "rootVotes": 0,
@@ -100,18 +114,25 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 82,
+    "reference": "tutorial",
     "excerptBar": 3,
-    "beat": 1,
-    "chord": "G#m",
+    "beat": 1.0,
+    "chord": "F#",
     "start": 3.677023,
     "end": 5.481534,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
-      "level": "conflict",
+      "level": "low",
       "rootVotes": 0,
-      "bassConflict": true,
+      "bassConflict": false,
       "thirdOk": true,
       "coverage": 0.67,
       "extensionsOk": null,
@@ -119,7 +140,7 @@
         10,
         10
       ],
-      "basis": "external chord G#m; audio bass A# (CQT A# share 0.199, pYIN A#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord F#; audio bass A# (CQT A# share 0.199, pYIN A#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "G#",
         "D#",
@@ -150,63 +171,22 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 83,
+    "reference": "tutorial",
     "excerptBar": 4,
-    "beat": 1,
-    "chord": "G#m",
-    "start": 5.481534,
-    "end": 5.932662,
-    "screenshot": "IMG_0509",
-    "score": {
-      "level": "low",
-      "rootVotes": 0,
-      "bassConflict": false,
-      "thirdOk": true,
-      "coverage": 0.67,
-      "extensionsOk": null,
-      "audioBass": [
-        10
-      ],
-      "basis": "external chord G#m; audio bass A# (CQT A# share 0.247, pYIN –); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
-      "topTreble": [
-        "G#",
-        "D#",
-        "F#",
-        "A#",
-        "A"
-      ]
-    },
-    "evidence": {
-      "bassCqt": 10,
-      "bassCqtShare": 0.247,
-      "bassF0": null,
-      "bassF0Share": 0.0,
-      "treble": [
-        0.044,
-        0.052,
-        0.03,
-        0.594,
-        0.042,
-        0.02,
-        0.468,
-        0.174,
-        1.0,
-        0.183,
-        0.414,
-        0.069
-      ]
-    }
-  },
-  {
-    "reference": "app",
-    "appBar": 83,
-    "excerptBar": 4,
-    "beat": 2,
+    "beat": 1.0,
     "chord": "F#",
-    "start": 5.932662,
+    "start": 5.481534,
     "end": 7.286045,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m",
+      "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "low",
       "rootVotes": 0,
@@ -218,45 +198,52 @@
         10,
         11
       ],
-      "basis": "external chord F#; audio bass A#/B (CQT A# share 0.221, pYIN B); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord F#; audio bass A#/B (CQT A# share 0.227, pYIN B); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "A#",
-        "C#",
         "D#",
+        "C#",
         "F#",
-        "B"
+        "G#"
       ]
     },
     "evidence": {
       "bassCqt": 10,
-      "bassCqtShare": 0.221,
+      "bassCqtShare": 0.227,
       "bassF0": 11,
-      "bassF0Share": 0.552,
+      "bassF0Share": 0.416,
       "treble": [
-        0.22,
-        0.664,
-        0.193,
-        0.61,
-        0.028,
-        0.054,
-        0.406,
-        0.017,
-        0.081,
-        0.055,
+        0.207,
+        0.604,
+        0.179,
+        0.703,
+        0.036,
+        0.053,
+        0.487,
+        0.062,
+        0.343,
+        0.098,
         1.0,
-        0.305
+        0.289
       ]
     }
   },
   {
-    "reference": "app",
-    "appBar": 84,
+    "reference": "tutorial",
     "excerptBar": 5,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "E",
     "start": 7.286045,
     "end": 9.090556,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "low",
       "rootVotes": 0,
@@ -298,14 +285,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 85,
+    "reference": "tutorial",
     "excerptBar": 6,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "G#m",
     "start": 9.090556,
     "end": 10.895068,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "low",
       "rootVotes": 0,
@@ -348,14 +342,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 86,
+    "reference": "tutorial",
     "excerptBar": 7,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 10.895068,
     "end": 12.699579,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "conflict",
       "rootVotes": 0,
@@ -398,14 +399,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 87,
+    "reference": "tutorial",
     "excerptBar": 8,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 12.699579,
     "end": 14.50409,
-    "screenshot": "IMG_0509",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "conflict",
       "rootVotes": 0,
@@ -448,14 +456,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 88,
+    "reference": "tutorial",
     "excerptBar": 9,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "E",
     "start": 14.50409,
     "end": 16.308602,
-    "screenshot": "IMG_0510",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 1,
@@ -498,14 +513,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 89,
+    "reference": "tutorial",
     "excerptBar": 10,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "G#m",
     "start": 16.308602,
     "end": 18.113113,
-    "screenshot": "IMG_0510",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -548,14 +570,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 90,
+    "reference": "tutorial",
     "excerptBar": 11,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 18.113113,
     "end": 19.917624,
-    "screenshot": "IMG_0510",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -598,14 +627,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 91,
+    "reference": "tutorial",
     "excerptBar": 12,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 19.917624,
     "end": 21.722135,
-    "screenshot": "IMG_0510",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -648,14 +684,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 92,
+    "reference": "tutorial",
     "excerptBar": 13,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "E",
     "start": 21.722135,
     "end": 23.526647,
-    "screenshot": "IMG_0510",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 1,
@@ -698,14 +741,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 93,
+    "reference": "tutorial",
     "excerptBar": 14,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "G#m",
     "start": 23.526647,
     "end": 25.331158,
-    "screenshot": "IMG_0510",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -748,14 +798,21 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 94,
+    "reference": "tutorial",
     "excerptBar": 15,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 25.331158,
     "end": 27.135669,
-    "screenshot": "IMG_0510",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -798,14 +855,22 @@
     }
   },
   {
-    "reference": "app",
-    "appBar": 95,
+    "reference": "tutorial",
     "excerptBar": 16,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 27.135669,
-    "end": 28.037925,
-    "screenshot": "IMG_0510",
+    "end": 28.94018,
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#",
+      "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -817,82 +882,32 @@
         6,
         6
       ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.726, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
-      "topTreble": [
-        "A#",
-        "F#",
-        "B",
-        "C#",
-        "D#"
-      ]
-    },
-    "evidence": {
-      "bassCqt": 6,
-      "bassCqtShare": 0.726,
-      "bassF0": 6,
-      "bassF0Share": 1.0,
-      "treble": [
-        0.111,
-        0.402,
-        0.093,
-        0.351,
-        0.047,
-        0.134,
-        0.546,
-        0.029,
-        0.047,
-        0.112,
-        1.0,
-        0.42
-      ]
-    }
-  },
-  {
-    "reference": "app",
-    "appBar": 95,
-    "excerptBar": 16,
-    "beat": 3,
-    "chord": "G#m",
-    "start": 28.037925,
-    "end": 28.94018,
-    "screenshot": "IMG_0510",
-    "score": {
-      "level": "low",
-      "rootVotes": 0,
-      "bassConflict": false,
-      "thirdOk": true,
-      "coverage": 1.0,
-      "extensionsOk": null,
-      "audioBass": [
-        6,
-        11
-      ],
-      "basis": "external chord G#m; audio bass F#/B (CQT F# share 0.205, pYIN B); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord F#; audio bass F# (CQT F# share 0.632, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "B",
         "A#",
         "F#",
         "D#",
-        "G#"
+        "C#"
       ]
     },
     "evidence": {
       "bassCqt": 6,
-      "bassCqtShare": 0.205,
-      "bassF0": 11,
-      "bassF0Share": 0.821,
+      "bassCqtShare": 0.632,
+      "bassF0": 6,
+      "bassF0Share": 0.564,
       "treble": [
-        0.079,
-        0.06,
-        0.042,
-        0.373,
-        0.019,
-        0.017,
-        0.38,
-        0.011,
-        0.159,
-        0.03,
-        0.431,
+        0.131,
+        0.309,
+        0.092,
+        0.501,
+        0.045,
+        0.101,
+        0.635,
+        0.027,
+        0.146,
+        0.096,
+        0.972,
         1.0
       ]
     }
@@ -909,6 +924,9 @@
     "unsupported": [],
     "otherReference": [
       "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "conflict",
@@ -963,6 +981,9 @@
     "unsupported": [],
     "otherReference": [
       "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "low",
@@ -1019,6 +1040,9 @@
       "F#",
       "F#"
     ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -1072,6 +1096,9 @@
     "unsupported": [],
     "otherReference": [
       "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "medium",
@@ -1127,6 +1154,9 @@
     "otherReference": [
       "E"
     ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 1,
@@ -1180,6 +1210,9 @@
     "unsupported": [],
     "otherReference": [
       "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "medium",
@@ -1236,6 +1269,9 @@
       "F#",
       "F#"
     ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -1289,6 +1325,9 @@
     "unsupported": [],
     "otherReference": [
       "E"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "high",
@@ -1344,6 +1383,9 @@
     "otherReference": [
       "E"
     ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "medium",
       "rootVotes": 1,
@@ -1397,6 +1439,9 @@
     "unsupported": [],
     "otherReference": [
       "G#m"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "medium",
@@ -1452,6 +1497,9 @@
     "otherReference": [
       "F#"
     ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -1505,6 +1553,9 @@
     "unsupported": [],
     "otherReference": [
       "E"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "high",
@@ -1560,6 +1611,9 @@
     "otherReference": [
       "G#m"
     ],
+    "otherReferenceIds": [
+      "app"
+    ],
     "score": {
       "level": "medium",
       "rootVotes": 2,
@@ -1614,6 +1668,9 @@
     "otherReference": [
       "F#",
       "F#"
+    ],
+    "otherReferenceIds": [
+      "app"
     ],
     "score": {
       "level": "high",

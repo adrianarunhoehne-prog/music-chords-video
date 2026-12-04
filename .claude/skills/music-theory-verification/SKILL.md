@@ -29,6 +29,10 @@ description: Verify detected chords against independent evidence, name keys, Rom
   `references` in crosscheck.json with `firstBeatAtExcerptBar` and the alignment basis. Chords
   that differ in root or third from another reference stay `needs_review` even when the audio
   agrees – the owner decides. `lbe chordchart <id>` gives the owner a phone-readable chart.
+- Tutorial screenshots (falling-note piano videos): read the sounding chord at the keyboard line and the
+  next one above it, write `analysis/<id>.json` in the decoded format (`manual-chords-v1`, notes and
+  screenshot per chord, durations with their basis), and add it to `references`; `repeats` only when the
+  owner says the cycle is the section's pattern – state that assumption in `alignmentBasis`.
 - The approval report (`analysis/ANALYSIS_REPORT.md`) must contain chord table with times,
   bass notes, notes, key + BPM, special harmonies, open uncertainties; add the reconstruction
   WAV and stills when sending it.

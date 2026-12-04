@@ -65,3 +65,25 @@ def test_hooktheory_decoding_of_degrees_sevenths_applied_and_rests():
     d = decode(clip)
     assert [c["symbol"] for c in d["chords"]] == ["Emaj7", "G#m7", "F#", "D#7", "C#m/E", None]
     assert d["chords"][3]["startBeat"] == 10.0 and d["lengthBeats"] == 16.0
+
+
+def test_reference_cycle_repeats_from_its_start_bar():
+    from lbe.verification.crosscheck import reference_spans
+    ref = {"id": "tutorial", "firstBeatAtExcerptBar": 1, "repeats": 2}
+    dec = {"lengthBeats": 8.0, "chords": [{"startBeat": 0.0, "durationBeats": 4.0, "symbol": "E"},
+                                          {"startBeat": 4.0, "durationBeats": 4.0, "symbol": "F#"}]}
+    sp, rests = reference_spans(ref, dec, bpm=120.0, offset=0.0, dur=100.0)   # bar 2 s
+    assert [(s["chord"], s["start"], s["excerptBar"]) for s in sp] == [("E", 0.0, 1), ("F#", 2.0, 2), ("E", 4.0, 3), ("F#", 6.0, 4)]
+    assert rests == []
+
+
+def test_precedence_records_the_replaced_reference_for_owner_decisions():
+    from lbe.verification.crosscheck import apply_precedence
+    app = [{"reference": "app", "chord": "G#m", "start": 0.0, "end": 2.0},
+           {"reference": "app", "chord": "G#m", "start": 2.0, "end": 4.0}]
+    tut = [{"reference": "tutorial", "chord": "G#m", "start": 0.0, "end": 2.0},
+           {"reference": "tutorial", "chord": "F#", "start": 2.0, "end": 4.0}]
+    out = apply_precedence(app, tut, [])
+    assert [s["reference"] for s in out] == ["tutorial", "tutorial"]
+    assert out[0]["otherReference"] == ["G#m"] and out[0]["otherReferenceIds"] == ["app"]
+    assert out[1]["otherReference"] == ["G#m"]          # differs: the owner decides, no carry-over

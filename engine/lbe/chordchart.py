@@ -8,7 +8,7 @@ from pathlib import Path
 STATUS_COLOURS = {"verified": "#2E7D5B", "approved": "#8A6D1F", "review": "#2F5D8A", "none": "#1A1A1D"}
 LEGEND = [("verified", "Zwei Quellen stimmen überein (bestätigt)"),
           ("approved", "App-Akkord nach deiner Entscheidung"),
-          ("review", "Hooktheory/Referenz – braucht dein OK"),
+          ("review", "Tutorial/Hooktheory – braucht dein OK"),
           ("none", "kein Akkord (Pause / Stopp)")]
 
 

@@ -79,6 +79,14 @@ it: its clipboard export is decoded exactly (scale degrees in the key) and takes
 chord app in the bars it covers. Differences between references in root or third are never resolved
 silently; simplifications (E vs Emaj7) are not counted as differences.
 
+Tutorial screenshots (e.g. a falling-note piano video) are recorded as a manual reference file
+(`manual-chords-v1`: the chords read from the screenshots, with the notes and screenshot names). When the
+screenshots show one cycle that the owner calls the chords of a section, the reference gets `repeats`
+in crosscheck.json; that placement is an assumption with a written basis, shown to the owner, and every
+repeated bar is still scored against the audio. A hand-made arrangement takes precedence over an automatic
+app. An owner decision for one reference ("the app is right") carries over to a higher-precedence reference
+only where both show exactly the same chord; where they differ, the owner decides again.
+
 Listening check by the owner (`lbe compare`): original excerpt and reconstruction played together (and
 left/right for headphones) with bar, song time and chord on screen. These files contain the original audio, so
 they are written to the git-ignored build/review/, labelled INTERN on screen, never packaged or exported, and
