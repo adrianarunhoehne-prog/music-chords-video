@@ -15,9 +15,10 @@ import librosa
 from . import bass as bass_mod
 from . import chords as chord_mod
 from . import key as key_mod
+from . import tempo as tempo_mod
 from . import transcribe as tr_mod
 
-STEP_VERSIONS = {"features": 1, "tempo": 2, "key": 2, "chords_lbe": 7, "chords_essentia": 1,
+STEP_VERSIONS = {"features": 1, "tempo": 3, "key": 2, "chords_lbe": 7, "chords_essentia": 1,
                  "bass": 5, "notes_basicpitch": 1}
 
 
@@ -71,9 +72,13 @@ def run(audio_path: str | Path, out_dir: str | Path, audio_sha: str, *, use_esse
     def tempo_step():
         f = get_feat()
         bt = librosa.frames_to_time(f["beats"], sr=sr, hop_length=f["hop"])
-        return {"bpm": round(f["tempo"], 2), "beatTimes": [round(float(t), 4) for t in bt],
-                "method": "librosa.beat.beat_track on percussive component",
-                "note": "bpm can be off by x2 or x0.5; check against the song"}
+        if len(bt) < 8:
+            return {"bpm": round(f["tempo"], 2), "beatTimes": [round(float(t), 4) for t in bt],
+                    "refined": False, "downbeatSec": None, "level": "low",
+                    "method": "librosa.beat.beat_track on percussive component",
+                    "note": "too few beats to refine; bpm can be off by x2 or x0.5; check against the song"}
+        chroma = np.log1p(100 * (f["chromaTreble"] + f["chromaBass"]) / max(float((f["chromaTreble"] + f["chromaBass"]).max()), 1e-9))
+        return tempo_mod.refine_grid(f["yPercussive"], sr, f["tempo"], bt, chroma, f["frameTimes"], len(y) / sr)
 
     tempo = _timed(cache, "tempo", tempo_step, log)
 

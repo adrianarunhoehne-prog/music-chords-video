@@ -1,0 +1,6627 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "housewife",
+  "revision": 2,
+  "title": "Housewife",
+  "kind": "song",
+  "source": {
+    "type": "audio",
+    "file": "source/a02625fc-Tate_McRae_-_Housewife_Lyric_Video_-_Tate_McRae.mp3",
+    "sha256": "1eb2baf83e869a05e7844e91f6d724ff59f71ec090e8c50953296ddf0e682712",
+    "excerpt": {
+      "start": 141.902,
+      "end": 208.669
+    },
+    "description": "analysed excerpt (66.767 s) repeated 1× as a seamless loop (lbe arrange)"
+  },
+  "timebase": {
+    "sampleRate": 48000,
+    "durationSec": 66.767007,
+    "loop": true
+  },
+  "tempo": {
+    "bpm": 133.0,
+    "beatsPerBar": 4,
+    "beatUnit": 4,
+    "offsetSec": 0.068,
+    "source": "analysis",
+    "confidence": {
+      "level": "medium",
+      "basis": "librosa.beat.beat_track (coarse) refined: onset autocorrelation on a 0.01 BPM grid, comb-fitted beat phase, downbeat = beat position where harmonic changes concentrate; constant tempo assumed (the tracker's beats lie on the grid, 90th-percentile residual 35 ms); downbeat contrast 1.97 – a rule-based estimate, not a downbeat model; check bar 1 against the song",
+      "score": null,
+      "calibrated": false
+    }
+  },
+  "key": {
+    "tonic": "C#",
+    "mode": "minor",
+    "source": "analysis",
+    "confidence": {
+      "level": "low",
+      "basis": "Krumhansl-Schmuckler C# minor (0.193); Essentia Ab minor",
+      "score": 0.193,
+      "calibrated": false
+    }
+  },
+  "voices": [
+    {
+      "id": "bass",
+      "role": "bass",
+      "label": "Bass",
+      "colorIndex": 0
+    },
+    {
+      "id": "v1",
+      "role": "harmony",
+      "label": "Voice 1",
+      "colorIndex": 1
+    },
+    {
+      "id": "v2",
+      "role": "harmony",
+      "label": "Voice 2",
+      "colorIndex": 2
+    },
+    {
+      "id": "v3",
+      "role": "harmony",
+      "label": "Voice 3",
+      "colorIndex": 3
+    },
+    {
+      "id": "v4",
+      "role": "harmony",
+      "label": "Voice 4",
+      "colorIndex": 4
+    }
+  ],
+  "chords": [
+    {
+      "id": "c001",
+      "start": 0.068,
+      "end": 1.872511,
+      "startBeat": 0.0,
+      "endBeat": 4.0,
+      "bar": 1,
+      "beatInBar": 1.0,
+      "symbol": "E",
+      "display": "E",
+      "root": "E",
+      "bass": "E",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        4,
+        8,
+        11
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "E"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "G#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "B"
+        }
+      ],
+      "function": {
+        "roman": "bIII",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 40,
+          "name": "E2",
+          "display": "E2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 64,
+          "name": "E4",
+          "display": "E4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "E",
+          "score": 0.6631,
+          "margin": 0.0125
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.807,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 5,
+          "chromaShare": 0.156,
+          "midi": 44,
+          "pcF0": 8,
+          "voicedRatio": 0.846,
+          "agreement": false,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Emaj7",
+          "score": 0.6506
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6227
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6212
+        },
+        {
+          "symbol": "Eaug",
+          "score": 0.6209
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "medium",
+        "basis": "template score 0.6631, margin to next label 0.0125; Essentia: Abm (strength 0.807); bass: G# (inversion_weak; bass pitch class is a chord tone (chroma share 0.156, chroma/f0 agreement False)); transcribed pitch classes [4, 8], chord-tone coverage 0.667, outside share 0.0; root evidence: low; chord-quality evidence: medium",
+        "score": 0.0125,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c002",
+      "start": 1.872511,
+      "end": 2.774767,
+      "startBeat": 4.0,
+      "endBeat": 6.0,
+      "bar": 1,
+      "beatInBar": 5.0,
+      "symbol": "G#maj9",
+      "display": "G♯maj9",
+      "root": "G#",
+      "bass": "G#",
+      "quality": "maj9",
+      "qualityName": "major ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        8,
+        0,
+        3,
+        7,
+        10
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "B#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D#"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "F##"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "A#"
+        }
+      ],
+      "function": {
+        "roman": "Vmaj9",
+        "function": "dominant",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 44,
+          "name": "G#2",
+          "display": "G♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 4
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "F##4",
+          "display": "F𝄪4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 72,
+          "name": "B#4",
+          "display": "B♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Abmaj9",
+          "score": 0.656,
+          "margin": 0.0006
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.807,
+          "sameRoot": true,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 3,
+          "chromaShare": 0.226,
+          "midi": 44,
+          "pcF0": 8,
+          "voicedRatio": 0.763,
+          "agreement": false,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abm",
+          "score": 0.6554
+        },
+        {
+          "symbol": "Abmaj7",
+          "score": 0.6353
+        },
+        {
+          "symbol": "Abdim",
+          "score": 0.6284
+        },
+        {
+          "symbol": "Abm9",
+          "score": 0.617
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.656, margin to next label 0.0006; Essentia: Abm (strength 0.807); bass: G# (root; bass pitch class equals chord root); transcribed pitch classes [8, 11], chord-tone coverage 0.2, outside share 0.288; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0006,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c003",
+      "start": 2.774767,
+      "end": 3.451459,
+      "startBeat": 6.0,
+      "endBeat": 7.5,
+      "bar": 2,
+      "beatInBar": 3.0,
+      "symbol": "C#sus2",
+      "display": "C♯sus2",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "sus2",
+      "qualityName": "suspended second",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        3,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "2",
+          "role": "sus2",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "Isus2",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 49,
+          "name": "C#3",
+          "display": "C♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "sus2",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Dbsus2",
+          "score": 0.6374,
+          "margin": 0.0045
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.807,
+          "sameRoot": false,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 3,
+          "chromaShare": 0.218,
+          "midi": 49,
+          "pcF0": 1,
+          "voicedRatio": 0.817,
+          "agreement": false,
+          "pc": 1
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Absus4",
+          "score": 0.6329
+        },
+        {
+          "symbol": "Csus2",
+          "score": 0.6104
+        },
+        {
+          "symbol": "Eb7sus4",
+          "score": 0.6004
+        },
+        {
+          "symbol": "Dbm9",
+          "score": 0.5924
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "medium",
+        "qualityLevel": "low",
+        "basis": "template score 0.6374, margin to next label 0.0045; Essentia: Abm (strength 0.807); bass: C# (root; bass pitch class equals chord root); transcribed pitch classes [1, 8], chord-tone coverage 0.667, outside share 0.0; root evidence: medium; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0045,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c004",
+      "start": 3.451459,
+      "end": 5.707098,
+      "startBeat": 7.5,
+      "endBeat": 12.5,
+      "bar": 2,
+      "beatInBar": 4.5,
+      "symbol": "G#sus2",
+      "display": "G♯sus2",
+      "root": "G#",
+      "bass": "G#",
+      "quality": "sus2",
+      "qualityName": "suspended second",
+      "inversion": 0,
+      "pitchClasses": [
+        8,
+        10,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G#"
+        },
+        {
+          "interval": "2",
+          "role": "sus2",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "Vsus2",
+        "function": "dominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 44,
+          "name": "G#2",
+          "display": "G♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "sus2",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -3
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Absus2",
+          "score": 0.6384,
+          "margin": 0.0013
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.807,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 10,
+          "chromaShare": 0.147,
+          "midi": 44,
+          "pcF0": 8,
+          "voicedRatio": 0.908,
+          "agreement": false,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebsus4",
+          "score": 0.6371
+        },
+        {
+          "symbol": "Abm9",
+          "score": 0.6187
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6018
+        },
+        {
+          "symbol": "Abm7",
+          "score": 0.5972
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "high",
+        "qualityLevel": "low",
+        "basis": "template score 0.6384, margin to next label 0.0013; Essentia: Abm (strength 0.807); bass: G# (root; bass pitch class equals chord root); transcribed pitch classes [3, 8], chord-tone coverage 0.667, outside share 0.0; root evidence: high; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0013,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c005",
+      "start": 5.707098,
+      "end": 7.286045,
+      "startBeat": 12.5,
+      "endBeat": 16.0,
+      "bar": 4,
+      "beatInBar": 1.5,
+      "symbol": "Bmaj7",
+      "display": "Bmaj7",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6,
+        10
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "A#"
+        }
+      ],
+      "function": {
+        "roman": "bVIImaj7",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 47,
+          "name": "B2",
+          "display": "B2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v1",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Bmaj7",
+          "score": 0.6689,
+          "margin": 0.0013
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Ebm",
+          "strength": 0.647,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 10,
+          "chromaShare": 0.172,
+          "midi": 46,
+          "pcF0": 10,
+          "voicedRatio": 0.904,
+          "agreement": true,
+          "pc": 10
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6676
+        },
+        {
+          "symbol": "B9",
+          "score": 0.618
+        },
+        {
+          "symbol": "B7",
+          "score": 0.6166
+        },
+        {
+          "symbol": "Bbsus4",
+          "score": 0.615
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6689, margin to next label 0.0013; Essentia: Ebm (strength 0.647); bass: A# (inversion_weak; bass pitch class is a chord tone (chroma share 0.172, chroma/f0 agreement True)); transcribed pitch classes [1, 3, 6, 10], chord-tone coverage 0.75, outside share 0.273; root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.0013,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c006",
+      "start": 7.286045,
+      "end": 9.541684,
+      "startBeat": 16.0,
+      "endBeat": 21.0,
+      "bar": 5,
+      "beatInBar": 1.0,
+      "symbol": "Emaj7",
+      "display": "Emaj7",
+      "root": "E",
+      "bass": "E",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        4,
+        8,
+        11,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "E"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "G#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "B"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "bIIImaj7",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 40,
+          "name": "E2",
+          "display": "E2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Emaj7",
+          "score": 0.6629,
+          "margin": 0.0059
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.775,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 3,
+          "chromaShare": 0.167,
+          "midi": 44,
+          "pcF0": 8,
+          "voicedRatio": 0.888,
+          "agreement": false,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "E",
+          "score": 0.657
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6384
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.632
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6262
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6629, margin to next label 0.0059; Essentia: Abm (strength 0.775); bass: G# (inversion_weak; bass pitch class is a chord tone (chroma share 0.167, chroma/f0 agreement False)); transcribed pitch classes [8], chord-tone coverage 0.25, outside share 0.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0059,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c007",
+      "start": 9.541684,
+      "end": 9.992812,
+      "startBeat": 21.0,
+      "endBeat": 22.0,
+      "bar": 6,
+      "beatInBar": 2.0,
+      "symbol": "Bmaj7",
+      "display": "Bmaj7",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6,
+        10
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "A#"
+        }
+      ],
+      "function": {
+        "roman": "bVIImaj7",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 47,
+          "name": "B2",
+          "display": "B2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Bmaj7",
+          "score": 0.6586,
+          "margin": 0.017
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.775,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 3,
+          "chromaShare": 0.22,
+          "midi": 47,
+          "pcF0": 11,
+          "voicedRatio": 0.889,
+          "agreement": false,
+          "pc": 11
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abm9",
+          "score": 0.6416
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6329
+        },
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6297
+        },
+        {
+          "symbol": "Baug",
+          "score": 0.6198
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6586, margin to next label 0.017; Essentia: Abm (strength 0.775); bass: B (root; bass pitch class equals chord root); transcribed pitch classes [11], chord-tone coverage 0.25, outside share 0.04; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.017,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c008",
+      "start": 9.992812,
+      "end": 10.895068,
+      "startBeat": 22.0,
+      "endBeat": 24.0,
+      "bar": 6,
+      "beatInBar": 3.0,
+      "symbol": "C#sus2",
+      "display": "C♯sus2",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "sus2",
+      "qualityName": "suspended second",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        3,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "2",
+          "role": "sus2",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "Isus2",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 49,
+          "name": "C#3",
+          "display": "C♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "sus2",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Dbsus2",
+          "score": 0.6081,
+          "margin": 0.0023
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.775,
+          "sameRoot": false,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 3,
+          "chromaShare": 0.183,
+          "midi": 49,
+          "pcF0": 1,
+          "voicedRatio": 0.975,
+          "agreement": false,
+          "pc": 1
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Csus2",
+          "score": 0.6058
+        },
+        {
+          "symbol": "Absus4",
+          "score": 0.6015
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5874
+        },
+        {
+          "symbol": "Bbm9",
+          "score": 0.5873
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6081, margin to next label 0.0023; Essentia: Abm (strength 0.775); bass: C# (root; bass pitch class equals chord root); transcribed pitch classes [1, 10], chord-tone coverage 0.333, outside share 0.103; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0023,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c009",
+      "start": 10.895068,
+      "end": 14.50409,
+      "startBeat": 24.0,
+      "endBeat": 32.0,
+      "bar": 7,
+      "beatInBar": 1.0,
+      "symbol": "Bmaj7",
+      "display": "Bmaj7",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6,
+        10
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "A#"
+        }
+      ],
+      "function": {
+        "roman": "bVIImaj7",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 35,
+          "name": "B1",
+          "display": "B1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -14
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Bmaj7",
+          "score": 0.6795,
+          "margin": 0.0282
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Ebm",
+          "strength": 0.778,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 3,
+          "chromaShare": 0.12,
+          "midi": 46,
+          "pcF0": 10,
+          "voicedRatio": 0.62,
+          "agreement": false,
+          "pc": 10
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6513
+        },
+        {
+          "symbol": "Ebm",
+          "score": 0.6241
+        },
+        {
+          "symbol": "B7",
+          "score": 0.6231
+        },
+        {
+          "symbol": "Ebm6",
+          "score": 0.6162
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6795, margin to next label 0.0282; Essentia: Ebm (strength 0.778); bass: A# (inversion_weak; bass pitch class is a chord tone (chroma share 0.12, chroma/f0 agreement False)); transcribed pitch classes [6, 10, 11], chord-tone coverage 0.75, outside share 0.0; root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.0282,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c010",
+      "start": 14.50409,
+      "end": 16.308602,
+      "startBeat": 32.0,
+      "endBeat": 36.0,
+      "bar": 9,
+      "beatInBar": 1.0,
+      "symbol": "Emaj7",
+      "display": "Emaj7",
+      "root": "E",
+      "bass": "E",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        4,
+        8,
+        11,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "E"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "G#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "B"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "bIIImaj7",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 28,
+          "name": "E1",
+          "display": "E1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Emaj7",
+          "score": 0.6656,
+          "margin": 0.0019
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "C#",
+          "strength": 0.69,
+          "sameRoot": false,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 4,
+          "chromaShare": 0.245,
+          "midi": 28,
+          "pcF0": 4,
+          "voicedRatio": 0.885,
+          "agreement": true,
+          "pc": 4
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "E",
+          "score": 0.6637
+        },
+        {
+          "symbol": "Eaug",
+          "score": 0.6365
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6363
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6216
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6656, margin to next label 0.0019; Essentia: C# (strength 0.69); bass: E (root; bass pitch class equals chord root); transcribed pitch classes [4, 8], chord-tone coverage 0.5, outside share 0.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0019,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c011",
+      "start": 16.308602,
+      "end": 18.113113,
+      "startBeat": 36.0,
+      "endBeat": 40.0,
+      "bar": 10,
+      "beatInBar": 1.0,
+      "symbol": "G#",
+      "display": "G♯",
+      "root": "G#",
+      "bass": "G#",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        8,
+        0,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "B#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "V",
+        "function": "dominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 32,
+          "name": "G#1",
+          "display": "G♯1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 4
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 72,
+          "name": "B#4",
+          "display": "B♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Ab",
+          "score": 0.6309,
+          "margin": 0.0101
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.7,
+          "sameRoot": true,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 8,
+          "chromaShare": 0.221,
+          "midi": 32,
+          "pcF0": 8,
+          "voicedRatio": 0.987,
+          "agreement": true,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6208
+        },
+        {
+          "symbol": "Abmaj7",
+          "score": 0.6178
+        },
+        {
+          "symbol": "Abadd9",
+          "score": 0.6172
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6086
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "medium",
+        "basis": "template score 0.6309, margin to next label 0.0101; Essentia: Abm (strength 0.7); bass: G# (root; bass pitch class equals chord root); transcribed pitch classes [1, 4, 8], chord-tone coverage 0.333, outside share 0.234; root evidence: low; chord-quality evidence: medium",
+        "score": 0.0101,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c012",
+      "start": 18.113113,
+      "end": 20.594316,
+      "startBeat": 40.0,
+      "endBeat": 45.5,
+      "bar": 11,
+      "beatInBar": 1.0,
+      "symbol": "F#m9",
+      "display": "F♯m9",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "min9",
+      "qualityName": "minor ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        9,
+        1,
+        4,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "A"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "E"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "iv9",
+        "function": "subdominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 30,
+          "name": "F#1",
+          "display": "F♯1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 64,
+          "name": "E4",
+          "display": "E4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "F#m9",
+          "score": 0.6079,
+          "margin": 0.0116
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "B",
+          "strength": 0.587,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.269,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.986,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "F#sus2",
+          "score": 0.5963
+        },
+        {
+          "symbol": "F#maj9",
+          "score": 0.5923
+        },
+        {
+          "symbol": "F#add9",
+          "score": 0.5887
+        },
+        {
+          "symbol": "F#9",
+          "score": 0.5861
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6079, margin to next label 0.0116; Essentia: B (strength 0.587); bass: F# (root; bass pitch class equals chord root); transcribed pitch classes [1, 6, 8], chord-tone coverage 0.6, outside share 0.012; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0116,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c013",
+      "start": 20.594316,
+      "end": 21.722135,
+      "startBeat": 45.5,
+      "endBeat": 48.0,
+      "bar": 12,
+      "beatInBar": 2.5,
+      "symbol": "Bmaj7",
+      "display": "Bmaj7",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6,
+        10
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "A#"
+        }
+      ],
+      "function": {
+        "roman": "bVIImaj7",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 35,
+          "name": "B1",
+          "display": "B1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Bmaj7",
+          "score": 0.6419,
+          "margin": 0.0048
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Ebm",
+          "strength": 0.598,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.201,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.89,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6371
+        },
+        {
+          "symbol": "F#aug",
+          "score": 0.619
+        },
+        {
+          "symbol": "F#6",
+          "score": 0.6182
+        },
+        {
+          "symbol": "F#",
+          "score": 0.6086
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6419, margin to next label 0.0048; Essentia: Ebm (strength 0.598); bass: F# (inversion_weak; bass pitch class is a chord tone (chroma share 0.201, chroma/f0 agreement True)); transcribed pitch classes [3, 6, 10], chord-tone coverage 0.75, outside share 0.0; root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.0048,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c014",
+      "start": 21.722135,
+      "end": 23.526647,
+      "startBeat": 48.0,
+      "endBeat": 52.0,
+      "bar": 12,
+      "beatInBar": 5.0,
+      "symbol": "Emaj7",
+      "display": "Emaj7",
+      "root": "E",
+      "bass": "E",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        4,
+        8,
+        11,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "E"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "G#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "B"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "bIIImaj7",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 28,
+          "name": "E1",
+          "display": "E1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Emaj7",
+          "score": 0.6709,
+          "margin": 0.0057
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "C#",
+          "strength": 0.707,
+          "sameRoot": false,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 4,
+          "chromaShare": 0.248,
+          "midi": 28,
+          "pcF0": 4,
+          "voicedRatio": 0.921,
+          "agreement": true,
+          "pc": 4
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "E",
+          "score": 0.6652
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6416
+        },
+        {
+          "symbol": "Eaug",
+          "score": 0.641
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6193
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6709, margin to next label 0.0057; Essentia: C# (strength 0.707); bass: E (root; bass pitch class equals chord root); transcribed pitch classes [4, 8], chord-tone coverage 0.5, outside share 0.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0057,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c015",
+      "start": 23.526647,
+      "end": 24.428902,
+      "startBeat": 52.0,
+      "endBeat": 54.0,
+      "bar": 14,
+      "beatInBar": 1.0,
+      "symbol": "G#m",
+      "display": "G♯m",
+      "root": "G#",
+      "bass": "G#",
+      "quality": "min",
+      "qualityName": "minor",
+      "inversion": 0,
+      "pitchClasses": [
+        8,
+        11,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "B"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "v",
+        "function": "dominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 32,
+          "name": "G#1",
+          "display": "G♯1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 4
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Abm",
+          "score": 0.6666,
+          "margin": 0.0127
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.708,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 8,
+          "chromaShare": 0.204,
+          "midi": 32,
+          "pcF0": 8,
+          "voicedRatio": 0.925,
+          "agreement": true,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6539
+        },
+        {
+          "symbol": "Abadd9",
+          "score": 0.6386
+        },
+        {
+          "symbol": "Abm9",
+          "score": 0.6357
+        },
+        {
+          "symbol": "Abdim",
+          "score": 0.628
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rootLevel": "high",
+        "qualityLevel": "high",
+        "basis": "template score 0.6666, margin to next label 0.0127; Essentia: Abm (strength 0.708); bass: G# (root; bass pitch class equals chord root); transcribed pitch classes [8, 11], chord-tone coverage 0.667, outside share 0.015; root evidence: high; chord-quality evidence: high",
+        "score": 0.0127,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c016",
+      "start": 24.428902,
+      "end": 25.331158,
+      "startBeat": 54.0,
+      "endBeat": 56.0,
+      "bar": 14,
+      "beatInBar": 3.0,
+      "symbol": "G#sus4",
+      "display": "G♯sus4",
+      "root": "G#",
+      "bass": "G#",
+      "quality": "sus4",
+      "qualityName": "suspended fourth",
+      "inversion": 0,
+      "pitchClasses": [
+        8,
+        1,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G#"
+        },
+        {
+          "interval": "4",
+          "role": "sus4",
+          "name": "C#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "Vsus4",
+        "function": "dominant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 32,
+          "name": "G#1",
+          "display": "G♯1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "sus4",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Absus4",
+          "score": 0.6329,
+          "margin": 0.012
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.708,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 8,
+          "chromaShare": 0.234,
+          "midi": 33,
+          "pcF0": 9,
+          "voicedRatio": 1.0,
+          "agreement": false,
+          "pc": 9
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbsus2",
+          "score": 0.6209
+        },
+        {
+          "symbol": "Ab",
+          "score": 0.6041
+        },
+        {
+          "symbol": "Csus2",
+          "score": 0.5945
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5937
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "medium",
+        "qualityLevel": "low",
+        "basis": "template score 0.6329, margin to next label 0.012; Essentia: Abm (strength 0.708); bass: A (non_chord_bass; bass pitch class not in chord (share 0.234): passing tone, pedal or misdetection); transcribed pitch classes [1, 8], chord-tone coverage 0.667, outside share 0.0; root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.012,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c017",
+      "start": 25.331158,
+      "end": 27.586797,
+      "startBeat": 56.0,
+      "endBeat": 61.0,
+      "bar": 15,
+      "beatInBar": 1.0,
+      "symbol": "F#6",
+      "display": "F♯6",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj6",
+      "qualityName": "major sixth",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        10,
+        1,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        },
+        {
+          "interval": "6",
+          "role": "sixth",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "IV6",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 30,
+          "name": "F#1",
+          "display": "F♯1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "sixth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "F#6",
+          "score": 0.6278,
+          "margin": 0.0022
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "F#",
+          "strength": 0.696,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.289,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.786,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6256
+        },
+        {
+          "symbol": "F#",
+          "score": 0.625
+        },
+        {
+          "symbol": "F#maj7",
+          "score": 0.6198
+        },
+        {
+          "symbol": "F#aug",
+          "score": 0.6109
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "medium",
+        "qualityLevel": "low",
+        "basis": "template score 0.6278, margin to next label 0.0022; Essentia: F# (strength 0.696); bass: F# (root; bass pitch class equals chord root); transcribed pitch classes [6, 8, 10], chord-tone coverage 0.5, outside share 0.052; root evidence: medium; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0022,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c018",
+      "start": 27.586797,
+      "end": 29.616872,
+      "startBeat": 61.0,
+      "endBeat": 65.5,
+      "bar": 16,
+      "beatInBar": 2.0,
+      "symbol": "Bmaj7",
+      "display": "Bmaj7",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6,
+        10
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "A#"
+        }
+      ],
+      "function": {
+        "roman": "bVIImaj7",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 47,
+          "name": "B2",
+          "display": "B2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 17
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Bmaj7",
+          "score": 0.6396,
+          "margin": 0.011
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.696,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.327,
+          "midi": 47,
+          "pcF0": 11,
+          "voicedRatio": 0.608,
+          "agreement": false,
+          "pc": 11
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abm9",
+          "score": 0.6286
+        },
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6183
+        },
+        {
+          "symbol": "Gmaj9",
+          "score": 0.5948
+        },
+        {
+          "symbol": "Bbsus2",
+          "score": 0.5821
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "medium",
+        "qualityLevel": "low",
+        "basis": "template score 0.6396, margin to next label 0.011; Essentia: Abm (strength 0.696); bass: B (root; bass pitch class equals chord root); transcribed pitch classes [6, 8, 10, 11], chord-tone coverage 0.75, outside share 0.069; root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.011,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c019",
+      "start": 30.293564,
+      "end": 31.19582,
+      "startBeat": 67.0,
+      "endBeat": 69.0,
+      "bar": 17,
+      "beatInBar": 4.0,
+      "symbol": "Cmaj9",
+      "display": "Cmaj9",
+      "root": "C",
+      "bass": "C",
+      "quality": "maj9",
+      "qualityName": "major ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        0,
+        4,
+        7,
+        11,
+        2
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D"
+        }
+      ],
+      "function": {
+        "roman": "bImaj9",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 48,
+          "name": "C3",
+          "display": "C3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 62,
+          "name": "D4",
+          "display": "D4",
+          "octave": 4,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 64,
+          "name": "E4",
+          "display": "E4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Cmaj9",
+          "score": 0.6015,
+          "margin": 0.0035
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "C#m",
+          "strength": 0.599,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 1,
+          "chromaShare": 0.225,
+          "midi": 49,
+          "pcF0": 1,
+          "voicedRatio": 0.562,
+          "agreement": true,
+          "pc": 1
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbm9",
+          "score": 0.598
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.5906
+        },
+        {
+          "symbol": "Dbm7",
+          "score": 0.582
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5809
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6015, margin to next label 0.0035; Essentia: C#m (strength 0.599); bass: C# (non_chord_bass; bass pitch class not in chord (share 0.225): passing tone, pedal or misdetection); transcribed pitch classes [1], chord-tone coverage 0.0, outside share 1.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0035,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c020",
+      "start": 31.19582,
+      "end": 33.902586,
+      "startBeat": 69.0,
+      "endBeat": 75.0,
+      "bar": 18,
+      "beatInBar": 2.0,
+      "symbol": "Csus2",
+      "display": "Csus2",
+      "root": "C",
+      "bass": "C",
+      "quality": "sus2",
+      "qualityName": "suspended second",
+      "inversion": 0,
+      "pitchClasses": [
+        0,
+        2,
+        7
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C"
+        },
+        {
+          "interval": "2",
+          "role": "sus2",
+          "name": "D"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G"
+        }
+      ],
+      "function": {
+        "roman": "bIsus2",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 48,
+          "name": "C3",
+          "display": "C3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 55,
+          "name": "G3",
+          "display": "G3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 62,
+          "name": "D4",
+          "display": "D4",
+          "octave": 4,
+          "role": "sus2",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v4",
+          "midi": 72,
+          "name": "C5",
+          "display": "C5",
+          "octave": 5,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Csus2",
+          "score": 0.6325,
+          "margin": 0.0184
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "C#m",
+          "strength": 0.626,
+          "sameRoot": false,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 7,
+          "chromaShare": 0.179,
+          "midi": 49,
+          "pcF0": 1,
+          "voicedRatio": 0.832,
+          "agreement": false,
+          "pc": 1
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.6141
+        },
+        {
+          "symbol": "Dbsus2",
+          "score": 0.6139
+        },
+        {
+          "symbol": "Dbmaj7",
+          "score": 0.6116
+        },
+        {
+          "symbol": "Absus4",
+          "score": 0.5967
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6325, margin to next label 0.0184; Essentia: C#m (strength 0.626); bass: C# (non_chord_bass; bass pitch class not in chord (share 0.179): passing tone, pedal or misdetection); transcribed pitch classes [1], chord-tone coverage 0.0, outside share 1.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0184,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c021",
+      "start": 33.902586,
+      "end": 38.413865,
+      "startBeat": 75.0,
+      "endBeat": 85.0,
+      "bar": 19,
+      "beatInBar": 4.0,
+      "symbol": "D#m9",
+      "display": "D♯m9",
+      "root": "D#",
+      "bass": "D#",
+      "quality": "min9",
+      "qualityName": "minor ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        3,
+        6,
+        10,
+        1,
+        5
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "D#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "F#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "A#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "C#"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "E#"
+        }
+      ],
+      "function": {
+        "roman": "ii9",
+        "function": "supertonic",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 39,
+          "name": "D#2",
+          "display": "D♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -9
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 65,
+          "name": "E#4",
+          "display": "E♯4",
+          "octave": 4,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Ebm9",
+          "score": 0.609,
+          "margin": 0.0083
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Ebm",
+          "strength": 0.733,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.128,
+          "midi": 28,
+          "pcF0": 4,
+          "voicedRatio": 0.575,
+          "agreement": false,
+          "pc": 4
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebm7",
+          "score": 0.6007
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.5951
+        },
+        {
+          "symbol": "Ebmaj9",
+          "score": 0.5908
+        },
+        {
+          "symbol": "Dmaj9",
+          "score": 0.5892
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.609, margin to next label 0.0083; Essentia: Ebm (strength 0.733); bass: E (non_chord_bass; bass pitch class not in chord (share 0.128): passing tone, pedal or misdetection); transcribed pitch classes [3, 4, 6], chord-tone coverage 0.4, outside share 0.07; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0083,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c022",
+      "start": 38.413865,
+      "end": 41.571759,
+      "startBeat": 85.0,
+      "endBeat": 92.0,
+      "bar": 22,
+      "beatInBar": 2.0,
+      "symbol": "Emaj7",
+      "display": "Emaj7",
+      "root": "E",
+      "bass": "E",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        4,
+        8,
+        11,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "E"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "G#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "B"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "bIIImaj7",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 28,
+          "name": "E1",
+          "display": "E1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -11
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 64,
+          "name": "E4",
+          "display": "E4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Emaj7",
+          "score": 0.6041,
+          "margin": 0.004
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.656,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 4,
+          "chromaShare": 0.119,
+          "midi": 28,
+          "pcF0": 4,
+          "voicedRatio": 0.621,
+          "agreement": true,
+          "pc": 4
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbm9",
+          "score": 0.6001
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.5982
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.5858
+        },
+        {
+          "symbol": "Dbsus2",
+          "score": 0.5837
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "medium",
+        "qualityLevel": "low",
+        "basis": "template score 0.6041, margin to next label 0.004; Essentia: Abm (strength 0.656); bass: E (root; bass pitch class equals chord root); transcribed pitch classes [3, 4, 6, 8], chord-tone coverage 0.75, outside share 0.058; root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.004,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c023",
+      "start": 41.571759,
+      "end": 45.180782,
+      "startBeat": 92.0,
+      "endBeat": 100.0,
+      "bar": 23,
+      "beatInBar": 5.0,
+      "symbol": "D#m9",
+      "display": "D♯m9",
+      "root": "D#",
+      "bass": "D#",
+      "quality": "min9",
+      "qualityName": "minor ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        3,
+        6,
+        10,
+        1,
+        5
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "D#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "F#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "A#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "C#"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "E#"
+        }
+      ],
+      "function": {
+        "roman": "ii9",
+        "function": "supertonic",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 39,
+          "name": "D#2",
+          "display": "D♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 11
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 65,
+          "name": "E#4",
+          "display": "E♯4",
+          "octave": 4,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Ebm9",
+          "score": 0.6053,
+          "margin": 0.0033
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Ebm",
+          "strength": 0.756,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.135,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.61,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebm7",
+          "score": 0.602
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.6001
+        },
+        {
+          "symbol": "Ebmaj9",
+          "score": 0.5905
+        },
+        {
+          "symbol": "Dmaj9",
+          "score": 0.5883
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6053, margin to next label 0.0033; Essentia: Ebm (strength 0.756); bass: F# (inversion_weak; bass pitch class is a chord tone (chroma share 0.135, chroma/f0 agreement True)); transcribed pitch classes [3, 6], chord-tone coverage 0.4, outside share 0.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0033,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c024",
+      "start": 45.180782,
+      "end": 50.594316,
+      "startBeat": 100.0,
+      "endBeat": 112.0,
+      "bar": 26,
+      "beatInBar": 1.0,
+      "symbol": "C#m9",
+      "display": "C♯m9",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min9",
+      "qualityName": "minor ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8,
+        11,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "i9",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 5
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 64,
+          "name": "E4",
+          "display": "E4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Dbm9",
+          "score": 0.5867,
+          "margin": 0.0111
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "C#",
+          "strength": 0.742,
+          "sameRoot": true,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 4,
+          "chromaShare": 0.113,
+          "midi": 28,
+          "pcF0": 4,
+          "voicedRatio": 0.694,
+          "agreement": true,
+          "pc": 4
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Cm9",
+          "score": 0.5756
+        },
+        {
+          "symbol": "Eb7sus4",
+          "score": 0.5671
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5637
+        },
+        {
+          "symbol": "Cmaj9",
+          "score": 0.5633
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.5867, margin to next label 0.0111; Essentia: C# (strength 0.742); bass: E (inversion_weak; bass pitch class is a chord tone (chroma share 0.113, chroma/f0 agreement True)); transcribed pitch classes [1, 3, 4, 8, 10, 11], chord-tone coverage 1.0, outside share 0.181; root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.0111,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c025",
+      "start": 50.594316,
+      "end": 52.398827,
+      "startBeat": 112.0,
+      "endBeat": 116.0,
+      "bar": 29,
+      "beatInBar": 1.0,
+      "symbol": "F#6",
+      "display": "F♯6",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj6",
+      "qualityName": "major sixth",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        10,
+        1,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        },
+        {
+          "interval": "6",
+          "role": "sixth",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "IV6",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 30,
+          "name": "F#1",
+          "display": "F♯1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "sixth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "F#6",
+          "score": 0.5937,
+          "margin": 0.0039
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Ebm",
+          "strength": 0.741,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.177,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.731,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebm9",
+          "score": 0.5898
+        },
+        {
+          "symbol": "Ebm7",
+          "score": 0.5857
+        },
+        {
+          "symbol": "Dmaj9",
+          "score": 0.5832
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.576
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.5937, margin to next label 0.0039; Essentia: Ebm (strength 0.741); bass: F# (root; bass pitch class equals chord root); transcribed pitch classes [3, 6], chord-tone coverage 0.5, outside share 0.0; root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.0039,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c026",
+      "start": 52.398827,
+      "end": 56.00785,
+      "startBeat": 116.0,
+      "endBeat": 124.0,
+      "bar": 30,
+      "beatInBar": 1.0,
+      "symbol": "Emaj7",
+      "display": "Emaj7",
+      "root": "E",
+      "bass": "E",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        4,
+        8,
+        11,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "E"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "G#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "B"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "D#"
+        }
+      ],
+      "function": {
+        "roman": "bIIImaj7",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 28,
+          "name": "E1",
+          "display": "E1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Emaj7",
+          "score": 0.6225,
+          "margin": 0.0094
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.748,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 4,
+          "chromaShare": 0.135,
+          "midi": 28,
+          "pcF0": 4,
+          "voicedRatio": 0.699,
+          "agreement": true,
+          "pc": 4
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Emaj9",
+          "score": 0.6131
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.6012
+        },
+        {
+          "symbol": "Dbm9",
+          "score": 0.5947
+        },
+        {
+          "symbol": "E7",
+          "score": 0.5878
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "medium",
+        "qualityLevel": "low",
+        "basis": "template score 0.6225, margin to next label 0.0094; Essentia: Abm (strength 0.748); bass: E (root; bass pitch class equals chord root); transcribed pitch classes [3, 4, 8], chord-tone coverage 0.75, outside share 0.0; root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.0094,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c027",
+      "start": 56.00785,
+      "end": 58.037925,
+      "startBeat": 124.0,
+      "endBeat": 128.5,
+      "bar": 32,
+      "beatInBar": 1.0,
+      "symbol": "D#m9",
+      "display": "D♯m9",
+      "root": "D#",
+      "bass": "D#",
+      "quality": "min9",
+      "qualityName": "minor ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        3,
+        6,
+        10,
+        1,
+        5
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "D#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "F#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "A#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "C#"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "E#"
+        }
+      ],
+      "function": {
+        "roman": "ii9",
+        "function": "supertonic",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 39,
+          "name": "D#2",
+          "display": "D♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 11
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 77,
+          "name": "E#5",
+          "display": "E♯5",
+          "octave": 5,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Ebm9",
+          "score": 0.6132,
+          "margin": 0.012
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Ebm",
+          "strength": 0.745,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.172,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.715,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dmaj9",
+          "score": 0.6012
+        },
+        {
+          "symbol": "Ebm7",
+          "score": 0.5921
+        },
+        {
+          "symbol": "F#7",
+          "score": 0.5886
+        },
+        {
+          "symbol": "F#6",
+          "score": 0.5879
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6132, margin to next label 0.012; Essentia: Ebm (strength 0.745); bass: F# (inversion_weak; bass pitch class is a chord tone (chroma share 0.172, chroma/f0 agreement True)); transcribed pitch classes [3, 4, 6], chord-tone coverage 0.4, outside share 0.076; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.012,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c028",
+      "start": 58.037925,
+      "end": 58.94018,
+      "startBeat": 128.5,
+      "endBeat": 130.5,
+      "bar": 33,
+      "beatInBar": 1.5,
+      "symbol": "F#",
+      "display": "F♯",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        10,
+        1
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        }
+      ],
+      "function": {
+        "roman": "IV",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": "V/VII",
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 30,
+          "name": "F#1",
+          "display": "F♯1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -9
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 78,
+          "name": "F#5",
+          "display": "F♯5",
+          "octave": 5,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "F#",
+          "score": 0.6441,
+          "margin": 0.0172
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "F#",
+          "strength": 0.804,
+          "sameRoot": true,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.236,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.812,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bbmaj9",
+          "score": 0.6269
+        },
+        {
+          "symbol": "F#maj7",
+          "score": 0.626
+        },
+        {
+          "symbol": "F#aug",
+          "score": 0.6155
+        },
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6152
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rootLevel": "high",
+        "qualityLevel": "high",
+        "basis": "template score 0.6441, margin to next label 0.0172; Essentia: F# (strength 0.804); bass: F# (root; bass pitch class equals chord root); transcribed pitch classes [6, 10], chord-tone coverage 0.667, outside share 0.0; root evidence: high; chord-quality evidence: high",
+        "score": 0.0172,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c029",
+      "start": 58.94018,
+      "end": 59.391308,
+      "startBeat": 130.5,
+      "endBeat": 131.5,
+      "bar": 33,
+      "beatInBar": 3.5,
+      "symbol": "Gsus2",
+      "display": "Gsus2",
+      "root": "G",
+      "bass": "G",
+      "quality": "sus2",
+      "qualityName": "suspended second",
+      "inversion": 0,
+      "pitchClasses": [
+        7,
+        9,
+        2
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "G"
+        },
+        {
+          "interval": "2",
+          "role": "sus2",
+          "name": "A"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "D"
+        }
+      ],
+      "function": {
+        "roman": "bVsus2",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 31,
+          "name": "G1",
+          "display": "G1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v1",
+          "midi": 57,
+          "name": "A3",
+          "display": "A3",
+          "octave": 3,
+          "role": "sus2",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 62,
+          "name": "D4",
+          "display": "D4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 67,
+          "name": "G4",
+          "display": "G4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 74,
+          "name": "D5",
+          "display": "D5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -4
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Gsus2",
+          "score": 0.615,
+          "margin": 0.0061
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "C#m",
+          "strength": 0.571,
+          "sameRoot": false,
+          "sameFamily": true
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 5,
+          "chromaShare": 0.176,
+          "midi": 44,
+          "pcF0": 8,
+          "voicedRatio": 0.7,
+          "agreement": false,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6089
+        },
+        {
+          "symbol": "Absus2",
+          "score": 0.5936
+        },
+        {
+          "symbol": "Abmaj7",
+          "score": 0.5932
+        },
+        {
+          "symbol": "Amaj7",
+          "score": 0.5908
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.615, margin to next label 0.0061; Essentia: C#m (strength 0.571); bass: G# (non_chord_bass; bass pitch class not in chord (share 0.176): passing tone, pedal or misdetection); transcribed pitch classes [8, 10], chord-tone coverage 0.0, outside share 1.0; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0061,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c030",
+      "start": 59.616872,
+      "end": 66.767007,
+      "startBeat": 132.0,
+      "endBeat": 147.8495,
+      "bar": 34,
+      "beatInBar": 1.0,
+      "symbol": "Bmaj7",
+      "display": "Bmaj7",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6,
+        10
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "A#"
+        }
+      ],
+      "function": {
+        "roman": "bVIImaj7",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "chromatic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 35,
+          "name": "B1",
+          "display": "B1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 4
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 63,
+          "name": "D#4",
+          "display": "D♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -3
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Bmaj7",
+          "score": 0.6558,
+          "margin": 0.0059
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "Abm",
+          "strength": 0.899,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 11,
+          "chromaShare": 0.348,
+          "midi": 32,
+          "pcF0": 8,
+          "voicedRatio": 0.888,
+          "agreement": false,
+          "pc": 8
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6499
+        },
+        {
+          "symbol": "B7",
+          "score": 0.6244
+        },
+        {
+          "symbol": "B",
+          "score": 0.6225
+        },
+        {
+          "symbol": "B9",
+          "score": 0.6201
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.6558, margin to next label 0.0059; Essentia: Abm (strength 0.899); bass: G# (non_chord_bass; bass pitch class not in chord (share 0.348): passing tone, pedal or misdetection); transcribed pitch classes [3, 6, 8, 10, 11], chord-tone coverage 1.0, outside share 0.146; root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)",
+        "score": 0.0059,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    }
+  ],
+  "noteEvents": [
+    {
+      "id": "n0001",
+      "voiceId": "bass",
+      "chordId": "c001",
+      "start": 0.068,
+      "end": 1.872511,
+      "midi": 40,
+      "name": "E2",
+      "display": "E2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0002",
+      "voiceId": "v1",
+      "chordId": "c001",
+      "start": 0.068,
+      "end": 1.872511,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0003",
+      "voiceId": "v2",
+      "chordId": "c001",
+      "start": 0.068,
+      "end": 1.872511,
+      "midi": 64,
+      "name": "E4",
+      "display": "E4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0004",
+      "voiceId": "v3",
+      "chordId": "c001",
+      "start": 0.068,
+      "end": 1.872511,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0005",
+      "voiceId": "v4",
+      "chordId": "c001",
+      "start": 0.068,
+      "end": 1.872511,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0006",
+      "voiceId": "bass",
+      "chordId": "c002",
+      "start": 1.872511,
+      "end": 2.774767,
+      "midi": 44,
+      "name": "G#2",
+      "display": "G♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0007",
+      "voiceId": "v1",
+      "chordId": "c002",
+      "start": 1.872511,
+      "end": 2.774767,
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0008",
+      "voiceId": "v2",
+      "chordId": "c002",
+      "start": 1.872511,
+      "end": 18.113113,
+      "midi": 63,
+      "name": "D#4",
+      "display": "D♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0009",
+      "voiceId": "v3",
+      "chordId": "c002",
+      "start": 1.872511,
+      "end": 2.774767,
+      "midi": 67,
+      "name": "F##4",
+      "display": "F𝄪4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0010",
+      "voiceId": "v4",
+      "chordId": "c002",
+      "start": 1.872511,
+      "end": 2.774767,
+      "midi": 72,
+      "name": "B#4",
+      "display": "B♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0011",
+      "voiceId": "bass",
+      "chordId": "c003",
+      "start": 2.774767,
+      "end": 3.451459,
+      "midi": 49,
+      "name": "C#3",
+      "display": "C♯3",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0012",
+      "voiceId": "v1",
+      "chordId": "c003",
+      "start": 2.774767,
+      "end": 5.707098,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0013",
+      "voiceId": "v3",
+      "chordId": "c003",
+      "start": 2.774767,
+      "end": 5.707098,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0014",
+      "voiceId": "v4",
+      "chordId": "c003",
+      "start": 2.774767,
+      "end": 3.451459,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0015",
+      "voiceId": "bass",
+      "chordId": "c004",
+      "start": 3.451459,
+      "end": 5.707098,
+      "midi": 44,
+      "name": "G#2",
+      "display": "G♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0016",
+      "voiceId": "v4",
+      "chordId": "c004",
+      "start": 3.451459,
+      "end": 7.286045,
+      "midi": 70,
+      "name": "A#4",
+      "display": "A♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0017",
+      "voiceId": "bass",
+      "chordId": "c005",
+      "start": 5.707098,
+      "end": 7.286045,
+      "midi": 47,
+      "name": "B2",
+      "display": "B2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0018",
+      "voiceId": "v1",
+      "chordId": "c005",
+      "start": 5.707098,
+      "end": 9.992812,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0019",
+      "voiceId": "v3",
+      "chordId": "c005",
+      "start": 5.707098,
+      "end": 7.286045,
+      "midi": 66,
+      "name": "F#4",
+      "display": "F♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0020",
+      "voiceId": "bass",
+      "chordId": "c006",
+      "start": 7.286045,
+      "end": 9.541684,
+      "midi": 40,
+      "name": "E2",
+      "display": "E2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0021",
+      "voiceId": "v3",
+      "chordId": "c006",
+      "start": 7.286045,
+      "end": 9.541684,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0022",
+      "voiceId": "v4",
+      "chordId": "c006",
+      "start": 7.286045,
+      "end": 9.992812,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0023",
+      "voiceId": "bass",
+      "chordId": "c007",
+      "start": 9.541684,
+      "end": 9.992812,
+      "midi": 47,
+      "name": "B2",
+      "display": "B2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0024",
+      "voiceId": "v3",
+      "chordId": "c007",
+      "start": 9.541684,
+      "end": 9.992812,
+      "midi": 70,
+      "name": "A#4",
+      "display": "A♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0025",
+      "voiceId": "bass",
+      "chordId": "c008",
+      "start": 9.992812,
+      "end": 10.895068,
+      "midi": 49,
+      "name": "C#3",
+      "display": "C♯3",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0026",
+      "voiceId": "v1",
+      "chordId": "c008",
+      "start": 9.992812,
+      "end": 10.895068,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0027",
+      "voiceId": "v3",
+      "chordId": "c008",
+      "start": 9.992812,
+      "end": 10.895068,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0028",
+      "voiceId": "v4",
+      "chordId": "c008",
+      "start": 9.992812,
+      "end": 10.895068,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0029",
+      "voiceId": "bass",
+      "chordId": "c009",
+      "start": 10.895068,
+      "end": 14.50409,
+      "midi": 35,
+      "name": "B1",
+      "display": "B1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0030",
+      "voiceId": "v1",
+      "chordId": "c009",
+      "start": 10.895068,
+      "end": 14.50409,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0031",
+      "voiceId": "v3",
+      "chordId": "c009",
+      "start": 10.895068,
+      "end": 14.50409,
+      "midi": 70,
+      "name": "A#4",
+      "display": "A♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0032",
+      "voiceId": "v4",
+      "chordId": "c009",
+      "start": 10.895068,
+      "end": 16.308602,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0033",
+      "voiceId": "bass",
+      "chordId": "c010",
+      "start": 14.50409,
+      "end": 16.308602,
+      "midi": 28,
+      "name": "E1",
+      "display": "E1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0034",
+      "voiceId": "v1",
+      "chordId": "c010",
+      "start": 14.50409,
+      "end": 20.594316,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0035",
+      "voiceId": "v3",
+      "chordId": "c010",
+      "start": 14.50409,
+      "end": 18.113113,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0036",
+      "voiceId": "bass",
+      "chordId": "c011",
+      "start": 16.308602,
+      "end": 18.113113,
+      "midi": 32,
+      "name": "G#1",
+      "display": "G♯1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0037",
+      "voiceId": "v4",
+      "chordId": "c011",
+      "start": 16.308602,
+      "end": 18.113113,
+      "midi": 72,
+      "name": "B#4",
+      "display": "B♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0038",
+      "voiceId": "bass",
+      "chordId": "c012",
+      "start": 18.113113,
+      "end": 20.594316,
+      "midi": 30,
+      "name": "F#1",
+      "display": "F♯1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0039",
+      "voiceId": "v2",
+      "chordId": "c012",
+      "start": 18.113113,
+      "end": 20.594316,
+      "midi": 64,
+      "name": "E4",
+      "display": "E4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0040",
+      "voiceId": "v3",
+      "chordId": "c012",
+      "start": 18.113113,
+      "end": 20.594316,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0041",
+      "voiceId": "v4",
+      "chordId": "c012",
+      "start": 18.113113,
+      "end": 20.594316,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0042",
+      "voiceId": "bass",
+      "chordId": "c013",
+      "start": 20.594316,
+      "end": 21.722135,
+      "midi": 35,
+      "name": "B1",
+      "display": "B1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0043",
+      "voiceId": "v1",
+      "chordId": "c013",
+      "start": 20.594316,
+      "end": 21.722135,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0044",
+      "voiceId": "v2",
+      "chordId": "c013",
+      "start": 20.594316,
+      "end": 29.616872,
+      "midi": 63,
+      "name": "D#4",
+      "display": "D♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0045",
+      "voiceId": "v3",
+      "chordId": "c013",
+      "start": 20.594316,
+      "end": 21.722135,
+      "midi": 70,
+      "name": "A#4",
+      "display": "A♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0046",
+      "voiceId": "v4",
+      "chordId": "c013",
+      "start": 20.594316,
+      "end": 24.428902,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0047",
+      "voiceId": "bass",
+      "chordId": "c014",
+      "start": 21.722135,
+      "end": 23.526647,
+      "midi": 28,
+      "name": "E1",
+      "display": "E1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0048",
+      "voiceId": "v1",
+      "chordId": "c014",
+      "start": 21.722135,
+      "end": 25.331158,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0049",
+      "voiceId": "v3",
+      "chordId": "c014",
+      "start": 21.722135,
+      "end": 25.331158,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0050",
+      "voiceId": "bass",
+      "chordId": "c015",
+      "start": 23.526647,
+      "end": 24.428902,
+      "midi": 32,
+      "name": "G#1",
+      "display": "G♯1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0051",
+      "voiceId": "bass",
+      "chordId": "c016",
+      "start": 24.428902,
+      "end": 25.331158,
+      "midi": 32,
+      "name": "G#1",
+      "display": "G♯1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0052",
+      "voiceId": "v4",
+      "chordId": "c016",
+      "start": 24.428902,
+      "end": 27.586797,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0053",
+      "voiceId": "bass",
+      "chordId": "c017",
+      "start": 25.331158,
+      "end": 27.586797,
+      "midi": 30,
+      "name": "F#1",
+      "display": "F♯1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0054",
+      "voiceId": "v1",
+      "chordId": "c017",
+      "start": 25.331158,
+      "end": 29.616872,
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0055",
+      "voiceId": "v3",
+      "chordId": "c017",
+      "start": 25.331158,
+      "end": 29.616872,
+      "midi": 66,
+      "name": "F#4",
+      "display": "F♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0056",
+      "voiceId": "bass",
+      "chordId": "c018",
+      "start": 27.586797,
+      "end": 29.616872,
+      "midi": 47,
+      "name": "B2",
+      "display": "B2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0057",
+      "voiceId": "v4",
+      "chordId": "c018",
+      "start": 27.586797,
+      "end": 29.616872,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0058",
+      "voiceId": "bass",
+      "chordId": "c019",
+      "start": 30.293564,
+      "end": 31.19582,
+      "midi": 48,
+      "name": "C3",
+      "display": "C3",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0059",
+      "voiceId": "v1",
+      "chordId": "c019",
+      "start": 30.293564,
+      "end": 33.902586,
+      "midi": 55,
+      "name": "G3",
+      "display": "G3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0060",
+      "voiceId": "v2",
+      "chordId": "c019",
+      "start": 30.293564,
+      "end": 33.902586,
+      "midi": 62,
+      "name": "D4",
+      "display": "D4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0061",
+      "voiceId": "v3",
+      "chordId": "c019",
+      "start": 30.293564,
+      "end": 31.19582,
+      "midi": 64,
+      "name": "E4",
+      "display": "E4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0062",
+      "voiceId": "v4",
+      "chordId": "c019",
+      "start": 30.293564,
+      "end": 31.19582,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0063",
+      "voiceId": "bass",
+      "chordId": "c020",
+      "start": 31.19582,
+      "end": 33.902586,
+      "midi": 48,
+      "name": "C3",
+      "display": "C3",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0064",
+      "voiceId": "v3",
+      "chordId": "c020",
+      "start": 31.19582,
+      "end": 33.902586,
+      "midi": 67,
+      "name": "G4",
+      "display": "G4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0065",
+      "voiceId": "v4",
+      "chordId": "c020",
+      "start": 31.19582,
+      "end": 33.902586,
+      "midi": 72,
+      "name": "C5",
+      "display": "C5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0066",
+      "voiceId": "bass",
+      "chordId": "c021",
+      "start": 33.902586,
+      "end": 38.413865,
+      "midi": 39,
+      "name": "D#2",
+      "display": "D♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0067",
+      "voiceId": "v1",
+      "chordId": "c021",
+      "start": 33.902586,
+      "end": 38.413865,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0068",
+      "voiceId": "v2",
+      "chordId": "c021",
+      "start": 33.902586,
+      "end": 56.00785,
+      "midi": 63,
+      "name": "D#4",
+      "display": "D♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0069",
+      "voiceId": "v3",
+      "chordId": "c021",
+      "start": 33.902586,
+      "end": 38.413865,
+      "midi": 65,
+      "name": "E#4",
+      "display": "E♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0070",
+      "voiceId": "v4",
+      "chordId": "c021",
+      "start": 33.902586,
+      "end": 38.413865,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0071",
+      "voiceId": "bass",
+      "chordId": "c022",
+      "start": 38.413865,
+      "end": 41.571759,
+      "midi": 28,
+      "name": "E1",
+      "display": "E1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0072",
+      "voiceId": "v1",
+      "chordId": "c022",
+      "start": 38.413865,
+      "end": 41.571759,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0073",
+      "voiceId": "v3",
+      "chordId": "c022",
+      "start": 38.413865,
+      "end": 41.571759,
+      "midi": 64,
+      "name": "E4",
+      "display": "E4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0074",
+      "voiceId": "v4",
+      "chordId": "c022",
+      "start": 38.413865,
+      "end": 41.571759,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0075",
+      "voiceId": "bass",
+      "chordId": "c023",
+      "start": 41.571759,
+      "end": 45.180782,
+      "midi": 39,
+      "name": "D#2",
+      "display": "D♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0076",
+      "voiceId": "v1",
+      "chordId": "c023",
+      "start": 41.571759,
+      "end": 45.180782,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0077",
+      "voiceId": "v3",
+      "chordId": "c023",
+      "start": 41.571759,
+      "end": 45.180782,
+      "midi": 65,
+      "name": "E#4",
+      "display": "E♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0078",
+      "voiceId": "v4",
+      "chordId": "c023",
+      "start": 41.571759,
+      "end": 52.398827,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0079",
+      "voiceId": "bass",
+      "chordId": "c024",
+      "start": 45.180782,
+      "end": 50.594316,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0080",
+      "voiceId": "v1",
+      "chordId": "c024",
+      "start": 45.180782,
+      "end": 50.594316,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0081",
+      "voiceId": "v3",
+      "chordId": "c024",
+      "start": 45.180782,
+      "end": 50.594316,
+      "midi": 64,
+      "name": "E4",
+      "display": "E4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0082",
+      "voiceId": "bass",
+      "chordId": "c025",
+      "start": 50.594316,
+      "end": 52.398827,
+      "midi": 30,
+      "name": "F#1",
+      "display": "F♯1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0083",
+      "voiceId": "v1",
+      "chordId": "c025",
+      "start": 50.594316,
+      "end": 52.398827,
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0084",
+      "voiceId": "v3",
+      "chordId": "c025",
+      "start": 50.594316,
+      "end": 52.398827,
+      "midi": 66,
+      "name": "F#4",
+      "display": "F♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0085",
+      "voiceId": "bass",
+      "chordId": "c026",
+      "start": 52.398827,
+      "end": 56.00785,
+      "midi": 28,
+      "name": "E1",
+      "display": "E1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0086",
+      "voiceId": "v1",
+      "chordId": "c026",
+      "start": 52.398827,
+      "end": 56.00785,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0087",
+      "voiceId": "v3",
+      "chordId": "c026",
+      "start": 52.398827,
+      "end": 56.00785,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0088",
+      "voiceId": "v4",
+      "chordId": "c026",
+      "start": 52.398827,
+      "end": 56.00785,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0089",
+      "voiceId": "bass",
+      "chordId": "c027",
+      "start": 56.00785,
+      "end": 58.037925,
+      "midi": 39,
+      "name": "D#2",
+      "display": "D♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0090",
+      "voiceId": "v1",
+      "chordId": "c027",
+      "start": 56.00785,
+      "end": 58.94018,
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0091",
+      "voiceId": "v2",
+      "chordId": "c027",
+      "start": 56.00785,
+      "end": 58.94018,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0092",
+      "voiceId": "v3",
+      "chordId": "c027",
+      "start": 56.00785,
+      "end": 58.94018,
+      "midi": 66,
+      "name": "F#4",
+      "display": "F♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0093",
+      "voiceId": "v4",
+      "chordId": "c027",
+      "start": 56.00785,
+      "end": 58.037925,
+      "midi": 77,
+      "name": "E#5",
+      "display": "E♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0094",
+      "voiceId": "bass",
+      "chordId": "c028",
+      "start": 58.037925,
+      "end": 58.94018,
+      "midi": 30,
+      "name": "F#1",
+      "display": "F♯1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0095",
+      "voiceId": "v4",
+      "chordId": "c028",
+      "start": 58.037925,
+      "end": 58.94018,
+      "midi": 78,
+      "name": "F#5",
+      "display": "F♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0096",
+      "voiceId": "bass",
+      "chordId": "c029",
+      "start": 58.94018,
+      "end": 59.391308,
+      "midi": 31,
+      "name": "G1",
+      "display": "G1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0097",
+      "voiceId": "v1",
+      "chordId": "c029",
+      "start": 58.94018,
+      "end": 59.391308,
+      "midi": 57,
+      "name": "A3",
+      "display": "A3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0098",
+      "voiceId": "v2",
+      "chordId": "c029",
+      "start": 58.94018,
+      "end": 59.391308,
+      "midi": 62,
+      "name": "D4",
+      "display": "D4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0099",
+      "voiceId": "v3",
+      "chordId": "c029",
+      "start": 58.94018,
+      "end": 59.391308,
+      "midi": 67,
+      "name": "G4",
+      "display": "G4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0100",
+      "voiceId": "v4",
+      "chordId": "c029",
+      "start": 58.94018,
+      "end": 59.391308,
+      "midi": 74,
+      "name": "D5",
+      "display": "D5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0101",
+      "voiceId": "bass",
+      "chordId": "c030",
+      "start": 59.616872,
+      "end": 66.767007,
+      "midi": 35,
+      "name": "B1",
+      "display": "B1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0102",
+      "voiceId": "v1",
+      "chordId": "c030",
+      "start": 59.616872,
+      "end": 66.767007,
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0103",
+      "voiceId": "v2",
+      "chordId": "c030",
+      "start": 59.616872,
+      "end": 66.767007,
+      "midi": 63,
+      "name": "D#4",
+      "display": "D♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0104",
+      "voiceId": "v3",
+      "chordId": "c030",
+      "start": 59.616872,
+      "end": 66.767007,
+      "midi": 66,
+      "name": "F#4",
+      "display": "F♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0105",
+      "voiceId": "v4",
+      "chordId": "c030",
+      "start": 59.616872,
+      "end": 66.767007,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "bridge + final chorus (from 2:21) (1/1)",
+      "start": 0.0,
+      "end": 66.767007,
+      "arrangement": "sustain"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "date": "2026-12-04T05:48:14+00:00",
+      "author": "lbe.analyze",
+      "change": "draft from automatic analysis"
+    },
+    {
+      "revision": 2,
+      "date": "2026-12-04T05:48:14+00:00",
+      "author": "lbe.arrange",
+      "change": "excerpt repeated 1× (66.767 s) as a seamless loop; chords, classifications and confidence unchanged; voicings re-optimised cyclically"
+    }
+  ]
+}

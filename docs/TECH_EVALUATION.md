@@ -23,7 +23,7 @@ Testing). All versions are pinned (`requirements.lock`, `package-lock.json`).
 | Theory cross-check | music21 10.5.2 | BSD-3 | Available; own theory module is used in the pipeline. |
 | Validation | jsonschema 4.26.0 | MIT | Music data schema. |
 | Images | Pillow 13.0.0 | MIT-CMU | Contact sheets. |
-| Tests | pytest, vitest 3.2.4, TypeScript 5.9.3 | MIT | 55 Python + 11 TypeScript tests. |
+| Tests | pytest, vitest 3.2.4, TypeScript 5.9.3 | MIT | 57 Python + 11 TypeScript tests. |
 
 ## Evaluated, not used (yet)
 

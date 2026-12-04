@@ -8,7 +8,7 @@
       "estKeyKS": "A minor",
       "estKeyEssentia": "A minor",
       "keyCorrect": true,
-      "estBpm": 99.38,
+      "estBpm": 96.0,
       "chordScores": {
         "thirds": 0.9334,
         "tetrads": 0.4369,
@@ -90,7 +90,7 @@
       "estKeyKS": "Eb major",
       "estKeyEssentia": "Eb major",
       "keyCorrect": true,
-      "estBpm": 86.13,
+      "estBpm": 84.0,
       "chordScores": {
         "thirds": 0.8715,
         "tetrads": 0.7461,
@@ -163,7 +163,7 @@
       "estKeyKS": "E major",
       "estKeyEssentia": "B major",
       "keyCorrect": true,
-      "estBpm": 107.67,
+      "estBpm": 109.96,
       "chordScores": {
         "thirds": 0.4988,
         "tetrads": 0.1247,

@@ -9,7 +9,14 @@ description: Import a song file and analyse tempo, beats, key, chords, bass line
 - Analyse: `lbe analyze <id>` – results cached by audio hash + step version
   (`engine/lbe/analysis/pipeline.py`, `STEP_VERSIONS`); re-running unchanged audio is free.
   - Tempo/beats: librosa beat tracking on the percussive part (can be off ×2/×0.5; fails
-    without drums – check against the song).
+    without drums – check against the song). Its tempo comes in coarse steps (129.2 / 143.6
+    around 133), so `analysis/tempo.py` refines it to 0.01 BPM, fits the beat phase and puts
+    bar 1 where chord changes concentrate; `tempo.json` shows `refined`, `downbeatSec` and the
+    evidence. If a constant grid does not fit, the coarse result is kept and flagged. With a
+    refined grid, chord boundaries snap to eighth notes (`cli.snap_to_grid`).
+  - Real mixes with vocals: the treble chroma mostly shows the melody, and 808 bass glides give
+    in-between pitches. Expect mostly `unverified_hypothesis` and plan an independent cross-check
+    (example: Housewife, `episodes/housewife/analysis/REVIEW.md`).
   - Key: Krumhansl-Schmuckler on chroma + Essentia KeyExtractor (AGPL, second opinion).
   - Chords: `analysis/chords.py` – linear CQT chroma (treble/bass), half-beat grid, template
     cosine with complexity prior, bass support, HMM Viterbi; Essentia ChordsDetection as a

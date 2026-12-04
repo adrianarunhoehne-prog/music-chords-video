@@ -8,7 +8,7 @@ Every number below was measured in this session; re-run with the commands given.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Python unit tests (`python -m pytest`) | PASS | 55 passed |
+| Python unit tests (`python -m pytest`) | PASS | 57 passed (2026-12-04, after the tempo refinement) |
 | TypeScript unit tests (`npm test`) | PASS | 11 passed |
 | TypeScript typecheck (`npm run typecheck`) | PASS | 0 errors |
 | Internal test episode, preview 540×960@30 – render + QA | PASS | 39 PASS, 0 WARNING, 0 FAIL, 5 NOT TESTED |
@@ -29,7 +29,7 @@ Every number below was measured in this session; re-run with the commands given.
 
 ## 2. Unit tests
 
-**Python (55 tests, `tests/`)** – theory (note parsing, accidentals, chord pitch classes, slash
+**Python (57 tests, `tests/`)** – theory (note parsing, accidentals, chord pitch classes, slash
 chords, inversions, borrowed chords, secondary dominants); schema + semantic validation
 (calibrated confidence, unknown classification, overlapping chords, wrong bass, two notes in one
 voice all rejected; committed test music valid; build deterministic); voice leading (bass lowest
@@ -139,13 +139,15 @@ are an upper bound, not a promise for real songs.**
 
 | Case | Preset | True key → estimated (KS / Essentia) | True → est. BPM | Root | Maj/min | Sevenths | MIREX | Note F1 | Levels high/med/low |
 |---|---|---|---|---|---|---|---|---|---|
-| bench-a-minor-triads | orchestral | A minor → A minor / A minor ✓ | 96 → 99.38 | 0.933 | 0.933 | 0.437 | 0.995 | 0.102 | 5/1/9 |
-| bench-eb-sevenths | signature_emotional | Eb major → Eb major / Eb major ✓ | 84 → 86.13 | 0.997 | 0.854 | 0.711 | 0.873 | 0.128 | 0/0/16 |
-| bench-e-inversions | digital_atmos | E major → E major / B major ✓ | 110 → 107.67 | 0.623 | 0.570 | 0.142 | 0.499 | 0.283 | 2/4/8 |
+| bench-a-minor-triads | orchestral | A minor → A minor / A minor ✓ | 96 → 96.0 | 0.933 | 0.933 | 0.437 | 0.995 | 0.102 | 5/1/9 |
+| bench-eb-sevenths | signature_emotional | Eb major → Eb major / Eb major ✓ | 84 → 84.0 | 0.997 | 0.854 | 0.711 | 0.873 | 0.128 | 0/0/16 |
+| bench-e-inversions | digital_atmos | E major → E major / B major ✓ | 110 → 109.96 | 0.623 | 0.570 | 0.142 | 0.499 | 0.283 | 2/4/8 |
 | bench-d-color | signature_emotional | D major → B minor / B minor ✗ | 76 → 76.0 | 0.831 | 0.794 | 0.753 | 0.956 | 0.157 | 0/4/12 |
 
 **Means:** root 0.846 · maj/min 0.788 · sevenths 0.511 · MIREX 0.831 ·
 key accuracy 0.75 (3 of 4) · note F1 0.168. Runtime 59 s for all four cases.
+Tempo after the refinement step (`lbe.analysis.tempo`, 2026-12-04): 4 of 4 within 0.05 BPM
+(before: 99.38 / 86.13 / 107.67 – librosa's coarse tempo steps). Chord scores are unchanged by it.
 
 **Are the confidence levels ordered?** high: 7/7 exact, 7/7 root · medium: 5/9 exact, 7/9 root · low:
 14/45 exact, 40/45 root. Yes – *high* was always right, *medium* about half the time exactly (root mostly
@@ -202,7 +204,7 @@ no drums):
 | | Result | Confidence shown |
 |---|---|---|
 | Key | G major (26.7 s excerpt: F major) – wrong; Essentia said C major | low |
-| Tempo | 99.38 BPM – wrong (no drums) | warning "can be off ×2/×0.5" |
+| Tempo | 99.38 BPM – wrong (no drums); the refinement step rejects a constant grid here and says so | warning "can be off ×2/×0.5" |
 | Cmaj7 | Cmaj7 ✓ | low · needs_review |
 | Am7 | Am9 (root ✓) | low · needs_review |
 | Dm9 | Dm9 ✓ | medium · needs_review |

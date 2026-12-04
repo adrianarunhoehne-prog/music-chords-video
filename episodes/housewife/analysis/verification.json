@@ -1,0 +1,2209 @@
+{
+  "rows": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 0.068,
+      "symbol": "N",
+      "skipped": "no chord"
+    },
+    {
+      "index": 1,
+      "start": 0.068,
+      "end": 1.872511,
+      "symbol": "E",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "medium",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6631, margin to next label 0.0125",
+        "Essentia: Abm (strength 0.807)",
+        "bass: G# (inversion_weak; bass pitch class is a chord tone (chroma share 0.156, chroma/f0 agreement False))",
+        "transcribed pitch classes [4, 8], chord-tone coverage 0.667, outside share 0.0",
+        "root evidence: low; chord-quality evidence: medium"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Emaj7",
+          "score": 0.6506
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6227
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6212
+        },
+        {
+          "symbol": "Eaug",
+          "score": 0.6209
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.807,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          4,
+          8
+        ],
+        "coverage": 0.667,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Caug",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "C#m",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "E",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "start": 1.872511,
+      "end": 2.774767,
+      "symbol": "G#maj9",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.656, margin to next label 0.0006",
+        "Essentia: Abm (strength 0.807)",
+        "bass: G# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [8, 11], chord-tone coverage 0.2, outside share 0.288",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abm",
+          "score": 0.6554
+        },
+        {
+          "symbol": "Abmaj7",
+          "score": 0.6353
+        },
+        {
+          "symbol": "Abdim",
+          "score": 0.6284
+        },
+        {
+          "symbol": "Abm9",
+          "score": 0.617
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.807,
+        "sameRoot": true,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          8,
+          11
+        ],
+        "coverage": 0.2,
+        "outsideShare": 0.288,
+        "identifyFromNotes": [
+          {
+            "symbol": "E",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Fdim",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Abm",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "start": 2.774767,
+      "end": 3.451459,
+      "symbol": "C#sus2",
+      "level": "low",
+      "rootLevel": "medium",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 2,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6374, margin to next label 0.0045",
+        "Essentia: Abm (strength 0.807)",
+        "bass: C# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [1, 8], chord-tone coverage 0.667, outside share 0.0",
+        "root evidence: medium; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Absus4",
+          "score": 0.6329
+        },
+        {
+          "symbol": "Csus2",
+          "score": 0.6104
+        },
+        {
+          "symbol": "Eb7sus4",
+          "score": 0.6004
+        },
+        {
+          "symbol": "Dbm9",
+          "score": 0.5924
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.807,
+        "sameRoot": false,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1,
+          8
+        ],
+        "coverage": 0.667,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#5",
+            "score": 1.96,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "C#",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "C#m",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "start": 3.451459,
+      "end": 5.707098,
+      "symbol": "G#sus2",
+      "level": "low",
+      "rootLevel": "high",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 3,
+      "disagree": 0,
+      "evidence": [
+        "template score 0.6384, margin to next label 0.0013",
+        "Essentia: Abm (strength 0.807)",
+        "bass: G# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [3, 8], chord-tone coverage 0.667, outside share 0.0",
+        "root evidence: high; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebsus4",
+          "score": 0.6371
+        },
+        {
+          "symbol": "Abm9",
+          "score": 0.6187
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6018
+        },
+        {
+          "symbol": "Abm7",
+          "score": 0.5972
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.807,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          8
+        ],
+        "coverage": 0.667,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Ab5",
+            "score": 1.96,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "C#sus2",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ebsus4",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "start": 5.707098,
+      "end": 7.286045,
+      "symbol": "Bmaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6689, margin to next label 0.0013",
+        "Essentia: Ebm (strength 0.647)",
+        "bass: A# (inversion_weak; bass pitch class is a chord tone (chroma share 0.172, chroma/f0 agreement True))",
+        "transcribed pitch classes [1, 3, 6, 10], chord-tone coverage 0.75, outside share 0.273",
+        "root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6676
+        },
+        {
+          "symbol": "B9",
+          "score": 0.618
+        },
+        {
+          "symbol": "B7",
+          "score": 0.6166
+        },
+        {
+          "symbol": "Bbsus4",
+          "score": 0.615
+        }
+      ],
+      "essentia": {
+        "symbol": "Ebm",
+        "strength": 0.647,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1,
+          3,
+          6,
+          10
+        ],
+        "coverage": 0.75,
+        "outsideShare": 0.273,
+        "identifyFromNotes": [
+          {
+            "symbol": "Ebm7",
+            "score": 3.92,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "F#6",
+            "score": 3.92,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Ebm9",
+            "score": 3.3,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "start": 7.286045,
+      "end": 9.541684,
+      "symbol": "Emaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "conflict",
+      "agree": 0,
+      "disagree": 2,
+      "evidence": [
+        "template score 0.6629, margin to next label 0.0059",
+        "Essentia: Abm (strength 0.775)",
+        "bass: G# (inversion_weak; bass pitch class is a chord tone (chroma share 0.167, chroma/f0 agreement False))",
+        "transcribed pitch classes [8], chord-tone coverage 0.25, outside share 0.0",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "E",
+          "score": 0.657
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6384
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.632
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6262
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.775,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          8
+        ],
+        "coverage": 0.25,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ab5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Caug",
+            "score": -0.26,
+            "extra": 0,
+            "missingRequired": 2
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "start": 9.541684,
+      "end": 9.992812,
+      "symbol": "Bmaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "conflict",
+      "agree": 1,
+      "disagree": 2,
+      "evidence": [
+        "template score 0.6586, margin to next label 0.017",
+        "Essentia: Abm (strength 0.775)",
+        "bass: B (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [11], chord-tone coverage 0.25, outside share 0.04",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abm9",
+          "score": 0.6416
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6329
+        },
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6297
+        },
+        {
+          "symbol": "Baug",
+          "score": 0.6198
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.775,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          11
+        ],
+        "coverage": 0.25,
+        "outsideShare": 0.04,
+        "identifyFromNotes": [
+          {
+            "symbol": "E5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "B5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ebaug",
+            "score": -0.26,
+            "extra": 0,
+            "missingRequired": 2
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "start": 9.992812,
+      "end": 10.895068,
+      "symbol": "C#sus2",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "conflict",
+      "agree": 1,
+      "disagree": 2,
+      "evidence": [
+        "template score 0.6081, margin to next label 0.0023",
+        "Essentia: Abm (strength 0.775)",
+        "bass: C# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [1, 10], chord-tone coverage 0.333, outside share 0.103",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Csus2",
+          "score": 0.6058
+        },
+        {
+          "symbol": "Absus4",
+          "score": 0.6015
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5874
+        },
+        {
+          "symbol": "Bbm9",
+          "score": 0.5873
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.775,
+        "sameRoot": false,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1,
+          10
+        ],
+        "coverage": 0.333,
+        "outsideShare": 0.103,
+        "identifyFromNotes": [
+          {
+            "symbol": "F#",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Gdim",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Bbm",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "start": 10.895068,
+      "end": 14.50409,
+      "symbol": "Bmaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6795, margin to next label 0.0282",
+        "Essentia: Ebm (strength 0.778)",
+        "bass: A# (inversion_weak; bass pitch class is a chord tone (chroma share 0.12, chroma/f0 agreement False))",
+        "transcribed pitch classes [6, 10, 11], chord-tone coverage 0.75, outside share 0.0",
+        "root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6513
+        },
+        {
+          "symbol": "Ebm",
+          "score": 0.6241
+        },
+        {
+          "symbol": "B7",
+          "score": 0.6231
+        },
+        {
+          "symbol": "Ebm6",
+          "score": 0.6162
+        }
+      ],
+      "essentia": {
+        "symbol": "Ebm",
+        "strength": 0.778,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          6,
+          10,
+          11
+        ],
+        "coverage": 0.75,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "F#add11",
+            "score": 2.67,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Bmaj7",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Bm(maj7)",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "start": 14.50409,
+      "end": 16.308602,
+      "symbol": "Emaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6656, margin to next label 0.0019",
+        "Essentia: C# (strength 0.69)",
+        "bass: E (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [4, 8], chord-tone coverage 0.5, outside share 0.0",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "E",
+          "score": 0.6637
+        },
+        {
+          "symbol": "Eaug",
+          "score": 0.6365
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6363
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6216
+        }
+      ],
+      "essentia": {
+        "symbol": "C#",
+        "strength": 0.69,
+        "sameRoot": false,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          4,
+          8
+        ],
+        "coverage": 0.5,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Caug",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "C#m",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "E",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "start": 16.308602,
+      "end": 18.113113,
+      "symbol": "G#",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "medium",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6309, margin to next label 0.0101",
+        "Essentia: Abm (strength 0.7)",
+        "bass: G# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [1, 4, 8], chord-tone coverage 0.333, outside share 0.234",
+        "root evidence: low; chord-quality evidence: medium"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6208
+        },
+        {
+          "symbol": "Abmaj7",
+          "score": 0.6178
+        },
+        {
+          "symbol": "Abadd9",
+          "score": 0.6172
+        },
+        {
+          "symbol": "Abm",
+          "score": 0.6086
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.7,
+        "sameRoot": true,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1,
+          4,
+          8
+        ],
+        "coverage": 0.333,
+        "outsideShare": 0.234,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#m",
+            "score": 2.94,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "E6",
+            "score": 2.67,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "C#m6",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "start": 18.113113,
+      "end": 20.594316,
+      "symbol": "F#m9",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6079, margin to next label 0.0116",
+        "Essentia: B (strength 0.587)",
+        "bass: F# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [1, 6, 8], chord-tone coverage 0.6, outside share 0.012",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "F#sus2",
+          "score": 0.5963
+        },
+        {
+          "symbol": "F#maj9",
+          "score": 0.5923
+        },
+        {
+          "symbol": "F#add9",
+          "score": 0.5887
+        },
+        {
+          "symbol": "F#9",
+          "score": 0.5861
+        }
+      ],
+      "essentia": {
+        "symbol": "B",
+        "strength": 0.587,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1,
+          6,
+          8
+        ],
+        "coverage": 0.6,
+        "outsideShare": 0.012,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#sus4",
+            "score": 2.94,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "F#sus2",
+            "score": 2.94,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Ab7sus4",
+            "score": 2.67,
+            "extra": 0,
+            "missingRequired": 0
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "start": 20.594316,
+      "end": 21.722135,
+      "symbol": "Bmaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6419, margin to next label 0.0048",
+        "Essentia: Ebm (strength 0.598)",
+        "bass: F# (inversion_weak; bass pitch class is a chord tone (chroma share 0.201, chroma/f0 agreement True))",
+        "transcribed pitch classes [3, 6, 10], chord-tone coverage 0.75, outside share 0.0",
+        "root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6371
+        },
+        {
+          "symbol": "F#aug",
+          "score": 0.619
+        },
+        {
+          "symbol": "F#6",
+          "score": 0.6182
+        },
+        {
+          "symbol": "F#",
+          "score": 0.6086
+        }
+      ],
+      "essentia": {
+        "symbol": "Ebm",
+        "strength": 0.598,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          6,
+          10
+        ],
+        "coverage": 0.75,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Ebm",
+            "score": 2.94,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "F#6",
+            "score": 2.67,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Cm7b5",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "start": 21.722135,
+      "end": 23.526647,
+      "symbol": "Emaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6709, margin to next label 0.0057",
+        "Essentia: C# (strength 0.707)",
+        "bass: E (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [4, 8], chord-tone coverage 0.5, outside share 0.0",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "E",
+          "score": 0.6652
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.6416
+        },
+        {
+          "symbol": "Eaug",
+          "score": 0.641
+        },
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6193
+        }
+      ],
+      "essentia": {
+        "symbol": "C#",
+        "strength": 0.707,
+        "sameRoot": false,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          4,
+          8
+        ],
+        "coverage": 0.5,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Caug",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "C#m",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "E",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "start": 23.526647,
+      "end": 24.428902,
+      "symbol": "G#m",
+      "level": "high",
+      "rootLevel": "high",
+      "qualityLevel": "high",
+      "status": "verified",
+      "agree": 3,
+      "disagree": 0,
+      "evidence": [
+        "template score 0.6666, margin to next label 0.0127",
+        "Essentia: Abm (strength 0.708)",
+        "bass: G# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [8, 11], chord-tone coverage 0.667, outside share 0.015",
+        "root evidence: high; chord-quality evidence: high"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6539
+        },
+        {
+          "symbol": "Abadd9",
+          "score": 0.6386
+        },
+        {
+          "symbol": "Abm9",
+          "score": 0.6357
+        },
+        {
+          "symbol": "Abdim",
+          "score": 0.628
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.708,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          8,
+          11
+        ],
+        "coverage": 0.667,
+        "outsideShare": 0.015,
+        "identifyFromNotes": [
+          {
+            "symbol": "E",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Fdim",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Abm",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "start": 24.428902,
+      "end": 25.331158,
+      "symbol": "G#sus4",
+      "level": "low",
+      "rootLevel": "medium",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 2,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6329, margin to next label 0.012",
+        "Essentia: Abm (strength 0.708)",
+        "bass: A (non_chord_bass; bass pitch class not in chord (share 0.234): passing tone, pedal or misdetection)",
+        "transcribed pitch classes [1, 8], chord-tone coverage 0.667, outside share 0.0",
+        "root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbsus2",
+          "score": 0.6209
+        },
+        {
+          "symbol": "Ab",
+          "score": 0.6041
+        },
+        {
+          "symbol": "Csus2",
+          "score": 0.5945
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5937
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.708,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1,
+          8
+        ],
+        "coverage": 0.667,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#5",
+            "score": 1.96,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "C#",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "C#m",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "start": 25.331158,
+      "end": 27.586797,
+      "symbol": "F#6",
+      "level": "low",
+      "rootLevel": "medium",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 2,
+      "disagree": 0,
+      "evidence": [
+        "template score 0.6278, margin to next label 0.0022",
+        "Essentia: F# (strength 0.696)",
+        "bass: F# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [6, 8, 10], chord-tone coverage 0.5, outside share 0.052",
+        "root evidence: medium; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6256
+        },
+        {
+          "symbol": "F#",
+          "score": 0.625
+        },
+        {
+          "symbol": "F#maj7",
+          "score": 0.6198
+        },
+        {
+          "symbol": "F#aug",
+          "score": 0.6109
+        }
+      ],
+      "essentia": {
+        "symbol": "F#",
+        "strength": 0.696,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          6,
+          8,
+          10
+        ],
+        "coverage": 0.5,
+        "outsideShare": 0.052,
+        "identifyFromNotes": [
+          {
+            "symbol": "F#add9",
+            "score": 2.67,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Bb7#5",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#6/9",
+            "score": 2.05,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "start": 27.586797,
+      "end": 29.616872,
+      "symbol": "Bmaj7",
+      "level": "low",
+      "rootLevel": "medium",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 2,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6396, margin to next label 0.011",
+        "Essentia: Abm (strength 0.696)",
+        "bass: B (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [6, 8, 10, 11], chord-tone coverage 0.75, outside share 0.069",
+        "root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abm9",
+          "score": 0.6286
+        },
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6183
+        },
+        {
+          "symbol": "Gmaj9",
+          "score": 0.5948
+        },
+        {
+          "symbol": "Bbsus2",
+          "score": 0.5821
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.696,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          6,
+          8,
+          10,
+          11
+        ],
+        "coverage": 0.75,
+        "outsideShare": 0.069,
+        "identifyFromNotes": [
+          {
+            "symbol": "Abm9",
+            "score": 3.65,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Abm11",
+            "score": 3.03,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Abm13",
+            "score": 3.03,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "start": 29.616872,
+      "end": 30.293564,
+      "symbol": "N",
+      "skipped": "no chord"
+    },
+    {
+      "index": 20,
+      "start": 30.293564,
+      "end": 31.19582,
+      "symbol": "Cmaj9",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "conflict",
+      "agree": 0,
+      "disagree": 3,
+      "evidence": [
+        "template score 0.6015, margin to next label 0.0035",
+        "Essentia: C#m (strength 0.599)",
+        "bass: C# (non_chord_bass; bass pitch class not in chord (share 0.225): passing tone, pedal or misdetection)",
+        "transcribed pitch classes [1], chord-tone coverage 0.0, outside share 1.0",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbm9",
+          "score": 0.598
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.5906
+        },
+        {
+          "symbol": "Dbm7",
+          "score": 0.582
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5809
+        }
+      ],
+      "essentia": {
+        "symbol": "C#m",
+        "strength": 0.599,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1
+        ],
+        "coverage": 0.0,
+        "outsideShare": 1.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "C#",
+            "score": -0.26,
+            "extra": 0,
+            "missingRequired": 2
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "start": 31.19582,
+      "end": 33.902586,
+      "symbol": "Csus2",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "conflict",
+      "agree": 0,
+      "disagree": 3,
+      "evidence": [
+        "template score 0.6325, margin to next label 0.0184",
+        "Essentia: C#m (strength 0.626)",
+        "bass: C# (non_chord_bass; bass pitch class not in chord (share 0.179): passing tone, pedal or misdetection)",
+        "transcribed pitch classes [1], chord-tone coverage 0.0, outside share 1.0",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.6141
+        },
+        {
+          "symbol": "Dbsus2",
+          "score": 0.6139
+        },
+        {
+          "symbol": "Dbmaj7",
+          "score": 0.6116
+        },
+        {
+          "symbol": "Absus4",
+          "score": 0.5967
+        }
+      ],
+      "essentia": {
+        "symbol": "C#m",
+        "strength": 0.626,
+        "sameRoot": false,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1
+        ],
+        "coverage": 0.0,
+        "outsideShare": 1.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#5",
+            "score": 0.36,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "C#",
+            "score": -0.26,
+            "extra": 0,
+            "missingRequired": 2
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "start": 33.902586,
+      "end": 38.413865,
+      "symbol": "D#m9",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.609, margin to next label 0.0083",
+        "Essentia: Ebm (strength 0.733)",
+        "bass: E (non_chord_bass; bass pitch class not in chord (share 0.128): passing tone, pedal or misdetection)",
+        "transcribed pitch classes [3, 4, 6], chord-tone coverage 0.4, outside share 0.07",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebm7",
+          "score": 0.6007
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.5951
+        },
+        {
+          "symbol": "Ebmaj9",
+          "score": 0.5908
+        },
+        {
+          "symbol": "Dmaj9",
+          "score": 0.5892
+        }
+      ],
+      "essentia": {
+        "symbol": "Ebm",
+        "strength": 0.733,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          4,
+          6
+        ],
+        "coverage": 0.4,
+        "outsideShare": 0.07,
+        "identifyFromNotes": [
+          {
+            "symbol": "Badd11",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Emaj9",
+            "score": 2.05,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#13",
+            "score": 1.78,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "start": 38.413865,
+      "end": 41.571759,
+      "symbol": "Emaj7",
+      "level": "low",
+      "rootLevel": "medium",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 2,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6041, margin to next label 0.004",
+        "Essentia: Abm (strength 0.656)",
+        "bass: E (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [3, 4, 6, 8], chord-tone coverage 0.75, outside share 0.058",
+        "root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbm9",
+          "score": 0.6001
+        },
+        {
+          "symbol": "Emaj9",
+          "score": 0.5982
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.5858
+        },
+        {
+          "symbol": "Dbsus2",
+          "score": 0.5837
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.656,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "coverage": 0.75,
+        "outsideShare": 0.058,
+        "identifyFromNotes": [
+          {
+            "symbol": "Emaj9",
+            "score": 3.65,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Emaj13",
+            "score": 3.03,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#13",
+            "score": 3.03,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "start": 41.571759,
+      "end": 45.180782,
+      "symbol": "D#m9",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 0,
+      "evidence": [
+        "template score 0.6053, margin to next label 0.0033",
+        "Essentia: Ebm (strength 0.756)",
+        "bass: F# (inversion_weak; bass pitch class is a chord tone (chroma share 0.135, chroma/f0 agreement True))",
+        "transcribed pitch classes [3, 6], chord-tone coverage 0.4, outside share 0.0",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebm7",
+          "score": 0.602
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.6001
+        },
+        {
+          "symbol": "Ebmaj9",
+          "score": 0.5905
+        },
+        {
+          "symbol": "Dmaj9",
+          "score": 0.5883
+        }
+      ],
+      "essentia": {
+        "symbol": "Ebm",
+        "strength": 0.756,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          6
+        ],
+        "coverage": 0.4,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Cdim",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ebm",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ebdim",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "start": 45.180782,
+      "end": 50.594316,
+      "symbol": "C#m9",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 0,
+      "evidence": [
+        "template score 0.5867, margin to next label 0.0111",
+        "Essentia: C# (strength 0.742)",
+        "bass: E (inversion_weak; bass pitch class is a chord tone (chroma share 0.113, chroma/f0 agreement True))",
+        "transcribed pitch classes [1, 3, 4, 8, 10, 11], chord-tone coverage 1.0, outside share 0.181",
+        "root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Cm9",
+          "score": 0.5756
+        },
+        {
+          "symbol": "Eb7sus4",
+          "score": 0.5671
+        },
+        {
+          "symbol": "Dbmaj9",
+          "score": 0.5637
+        },
+        {
+          "symbol": "Cmaj9",
+          "score": 0.5633
+        }
+      ],
+      "essentia": {
+        "symbol": "C#",
+        "strength": 0.742,
+        "sameRoot": true,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          1,
+          3,
+          4,
+          8,
+          10,
+          11
+        ],
+        "coverage": 1.0,
+        "outsideShare": 0.181,
+        "identifyFromNotes": [
+          {
+            "symbol": "C#m13",
+            "score": 5.88,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "C#m9",
+            "score": 3.7,
+            "extra": 1,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Emaj7#11",
+            "score": 3.7,
+            "extra": 1,
+            "missingRequired": 0
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "start": 50.594316,
+      "end": 52.398827,
+      "symbol": "F#6",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.5937, margin to next label 0.0039",
+        "Essentia: Ebm (strength 0.741)",
+        "bass: F# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [3, 6], chord-tone coverage 0.5, outside share 0.0",
+        "root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Ebm9",
+          "score": 0.5898
+        },
+        {
+          "symbol": "Ebm7",
+          "score": 0.5857
+        },
+        {
+          "symbol": "Dmaj9",
+          "score": 0.5832
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.576
+        }
+      ],
+      "essentia": {
+        "symbol": "Ebm",
+        "strength": 0.741,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          6
+        ],
+        "coverage": 0.5,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Cdim",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ebm",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ebdim",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "start": 52.398827,
+      "end": 56.00785,
+      "symbol": "Emaj7",
+      "level": "low",
+      "rootLevel": "medium",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 2,
+      "disagree": 1,
+      "evidence": [
+        "template score 0.6225, margin to next label 0.0094",
+        "Essentia: Abm (strength 0.748)",
+        "bass: E (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [3, 4, 8], chord-tone coverage 0.75, outside share 0.0",
+        "root evidence: medium; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Emaj9",
+          "score": 0.6131
+        },
+        {
+          "symbol": "Cm9",
+          "score": 0.6012
+        },
+        {
+          "symbol": "Dbm9",
+          "score": 0.5947
+        },
+        {
+          "symbol": "E7",
+          "score": 0.5878
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.748,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          4,
+          8
+        ],
+        "coverage": 0.75,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Emaj7",
+            "score": 2.67,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "C#madd9",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Emaj9",
+            "score": 2.05,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "start": 56.00785,
+      "end": 58.037925,
+      "symbol": "D#m9",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "needs_review",
+      "agree": 1,
+      "disagree": 0,
+      "evidence": [
+        "template score 0.6132, margin to next label 0.012",
+        "Essentia: Ebm (strength 0.745)",
+        "bass: F# (inversion_weak; bass pitch class is a chord tone (chroma share 0.172, chroma/f0 agreement True))",
+        "transcribed pitch classes [3, 4, 6], chord-tone coverage 0.4, outside share 0.076",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dmaj9",
+          "score": 0.6012
+        },
+        {
+          "symbol": "Ebm7",
+          "score": 0.5921
+        },
+        {
+          "symbol": "F#7",
+          "score": 0.5886
+        },
+        {
+          "symbol": "F#6",
+          "score": 0.5879
+        }
+      ],
+      "essentia": {
+        "symbol": "Ebm",
+        "strength": 0.745,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          4,
+          6
+        ],
+        "coverage": 0.4,
+        "outsideShare": 0.076,
+        "identifyFromNotes": [
+          {
+            "symbol": "Badd11",
+            "score": 2.32,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Emaj9",
+            "score": 2.05,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#13",
+            "score": 1.78,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "start": 58.037925,
+      "end": 58.94018,
+      "symbol": "F#",
+      "level": "high",
+      "rootLevel": "high",
+      "qualityLevel": "high",
+      "status": "verified",
+      "agree": 3,
+      "disagree": 0,
+      "evidence": [
+        "template score 0.6441, margin to next label 0.0172",
+        "Essentia: F# (strength 0.804)",
+        "bass: F# (root; bass pitch class equals chord root)",
+        "transcribed pitch classes [6, 10], chord-tone coverage 0.667, outside share 0.0",
+        "root evidence: high; chord-quality evidence: high"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bbmaj9",
+          "score": 0.6269
+        },
+        {
+          "symbol": "F#maj7",
+          "score": 0.626
+        },
+        {
+          "symbol": "F#aug",
+          "score": 0.6155
+        },
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6152
+        }
+      ],
+      "essentia": {
+        "symbol": "F#",
+        "strength": 0.804,
+        "sameRoot": true,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          6,
+          10
+        ],
+        "coverage": 0.667,
+        "outsideShare": 0.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Daug",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Ebm",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "start": 58.94018,
+      "end": 59.391308,
+      "symbol": "Gsus2",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "conflict",
+      "agree": 0,
+      "disagree": 3,
+      "evidence": [
+        "template score 0.615, margin to next label 0.0061",
+        "Essentia: C#m (strength 0.571)",
+        "bass: G# (non_chord_bass; bass pitch class not in chord (share 0.176): passing tone, pedal or misdetection)",
+        "transcribed pitch classes [8, 10], chord-tone coverage 0.0, outside share 1.0",
+        "root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Abmaj9",
+          "score": 0.6089
+        },
+        {
+          "symbol": "Absus2",
+          "score": 0.5936
+        },
+        {
+          "symbol": "Abmaj7",
+          "score": 0.5932
+        },
+        {
+          "symbol": "Amaj7",
+          "score": 0.5908
+        }
+      ],
+      "essentia": {
+        "symbol": "C#m",
+        "strength": 0.571,
+        "sameRoot": false,
+        "sameFamily": true
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          8,
+          10
+        ],
+        "coverage": 0.0,
+        "outsideShare": 1.0,
+        "identifyFromNotes": [
+          {
+            "symbol": "Ebsus4",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "Absus2",
+            "score": 1.34,
+            "extra": 0,
+            "missingRequired": 1
+          },
+          {
+            "symbol": "F#add9",
+            "score": 1.07,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "start": 59.391308,
+      "end": 59.616872,
+      "symbol": "N",
+      "skipped": "no chord"
+    },
+    {
+      "index": 32,
+      "start": 59.616872,
+      "end": 66.780589569161,
+      "symbol": "Bmaj7",
+      "level": "low",
+      "rootLevel": "low",
+      "qualityLevel": "low",
+      "status": "conflict",
+      "agree": 1,
+      "disagree": 2,
+      "evidence": [
+        "template score 0.6558, margin to next label 0.0059",
+        "Essentia: Abm (strength 0.899)",
+        "bass: G# (non_chord_bass; bass pitch class not in chord (share 0.348): passing tone, pedal or misdetection)",
+        "transcribed pitch classes [3, 6, 8, 10, 11], chord-tone coverage 1.0, outside share 0.146",
+        "root evidence: low; chord-quality evidence: low (extension tones confirmed in transcription)"
+      ],
+      "alternatives": [
+        {
+          "symbol": "Bmaj9",
+          "score": 0.6499
+        },
+        {
+          "symbol": "B7",
+          "score": 0.6244
+        },
+        {
+          "symbol": "B",
+          "score": 0.6225
+        },
+        {
+          "symbol": "B9",
+          "score": 0.6201
+        }
+      ],
+      "essentia": {
+        "symbol": "Abm",
+        "strength": 0.899,
+        "sameRoot": false,
+        "sameFamily": false
+      },
+      "noteCoverage": {
+        "pcsPresent": [
+          3,
+          6,
+          8,
+          10,
+          11
+        ],
+        "coverage": 1.0,
+        "outsideShare": 0.146,
+        "identifyFromNotes": [
+          {
+            "symbol": "Abm9",
+            "score": 4.9,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Bmaj13",
+            "score": 4.63,
+            "extra": 0,
+            "missingRequired": 0
+          },
+          {
+            "symbol": "Abm11",
+            "score": 4.28,
+            "extra": 0,
+            "missingRequired": 1
+          }
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "segments": 33,
+    "noChord": 3,
+    "meanMargin": 0.0083
+  },
+  "log": [
+    {
+      "step": "tempo",
+      "cached": false,
+      "seconds": 7.75
+    },
+    {
+      "step": "key",
+      "cached": false,
+      "seconds": 0.86
+    },
+    {
+      "step": "chords_lbe",
+      "cached": false,
+      "seconds": 0.03
+    },
+    {
+      "step": "chords_essentia",
+      "cached": false,
+      "seconds": 0.12
+    },
+    {
+      "step": "bass",
+      "cached": false,
+      "seconds": 3.98
+    },
+    {
+      "step": "notes_basicpitch",
+      "cached": false,
+      "seconds": 1.11
+    }
+  ]
+}

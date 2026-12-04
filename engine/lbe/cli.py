@@ -151,6 +151,27 @@ def cmd_import(a) -> None:
     _print({k: info[k] for k in info if k in ("stored", "sha256", "probe", "midi", "analysisCopy")})
 
 
+def snap_to_grid(segments, rows: list[dict], tempo: dict, dur: float):
+    """With a confirmed constant-tempo grid, chord boundaries snap to the nearest eighth note
+    (the beat-synchronous detector reports them up to ~0.1 s off the grid). Timing only: no
+    chord is changed; a segment shorter than an eighth that collapses is dropped from both."""
+    if not tempo.get("refined"):
+        return segments, rows
+    eighth = 30.0 / float(tempo["bpm"])
+    phase = float(tempo["beatPhaseSec"])
+
+    def snap(t: float) -> float:
+        if t <= 1e-6 or t >= dur - 1e-6:
+            return t
+        return round(min(max(phase + round((t - phase) / eighth) * eighth, 0.0), dur), 6)
+
+    for s in segments:
+        s.start, s.end = snap(s.start), snap(s.end)
+    rows = [{**r, "start": snap(r["start"]), "end": snap(r["end"])} for r in rows]
+    return ([s for s in segments if s.end - s.start > 1e-6],
+            [r for r in rows if r["end"] - r["start"] > 1e-6])
+
+
 def analysis_music(ep: Path, summary: dict, segments, episode: dict) -> dict:
     """Draft music.json from verified analysis segments. Unverified segments keep their
     classification and status; gaps (no chord / too short) stay gaps – nothing is invented."""
@@ -164,12 +185,12 @@ def analysis_music(ep: Path, summary: dict, segments, episode: dict) -> dict:
     for s in segments:
         s.end = min(s.end, dur)
     kc = key_consensus(summary["key"])
-    beats = summary["tempo"]["beatTimes"]
-    bpm = float(summary["tempo"]["bpm"])
-    # Beat 0 = first detected beat, moved back by whole bars until it is at or before the first
-    # chord, so a chord before the first beat (pickup) still lands in bar 1. Downbeats are not
-    # detected: bar numbers assume the first beat is a downbeat (stated in tempoConfidence).
-    offset = beats[0] if beats else 0.0
+    tempo = summary["tempo"]
+    beats = tempo["beatTimes"]
+    bpm = float(tempo["bpm"])
+    # Beat 0 = first downbeat (refined grid) or first detected beat, moved back by whole bars
+    # until it is at or before the first chord, so a pickup chord still lands in bar 1.
+    offset = tempo["downbeatSec"] if tempo.get("downbeatSec") is not None else (beats[0] if beats else 0.0)
     first = min((s.start for s in segments), default=0.0)
     while offset > first + 1e-6:
         offset -= 4 * 60.0 / bpm
@@ -178,8 +199,7 @@ def analysis_music(ep: Path, summary: dict, segments, episode: dict) -> dict:
         "key": f"{kc['tonic']} {kc['mode']}", "keySource": "analysis", "keyConfidence": kc["confidence"],
         "bpm": bpm, "beatsPerBar": 4, "offsetSec": round(offset, 6),
         "tempoSource": "analysis",
-        "tempoConfidence": {"level": "medium", "basis": summary["tempo"]["method"] + "; " + summary["tempo"]["note"]
-                            + "; bar lines assume the first detected beat is a downbeat (downbeats not detected)",
+        "tempoConfidence": {"level": tempo.get("level", "medium"), "basis": tempo["method"] + "; " + tempo["note"],
                             "score": None, "calibrated": False},
         "durationSec": round(dur, 6),
         "sections": [{"id": "s1", "label": episode["section"].get("label") or "excerpt", "start": 0.0,
@@ -240,6 +260,8 @@ def cmd_analyze(a) -> None:
     summary = pipeline.run(wav, ep / "work" / "analysis", sha256_file(wav),
                            use_essentia=not a.no_essentia, use_basic_pitch=not a.no_basic_pitch)
     segments, rows = verify(summary)
+    import soundfile as sf
+    segments, rows = snap_to_grid(segments, rows, summary["tempo"], sf.info(str(wav)).duration)
     if not segments:
         sys.exit("no chord segments recognised – nothing to approve; check the excerpt")
     music = analysis_music(ep, summary, segments, episode)

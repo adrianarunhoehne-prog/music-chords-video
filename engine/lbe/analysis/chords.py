@@ -60,7 +60,7 @@ def features(y: np.ndarray, sr: int, hop: int = 2048) -> dict:
     times = librosa.frames_to_time(np.arange(C.shape[1]), sr=sr, hop_length=hop)
     return {"chromaTreble": chroma_treble, "chromaBass": chroma_bass, "frameTimes": times,
             "beats": beats, "tempo": float(np.atleast_1d(tempo)[0]), "hop": hop, "sr": sr,
-            "rms": librosa.feature.rms(y=y, hop_length=hop)[0]}
+            "rms": librosa.feature.rms(y=y, hop_length=hop)[0], "yPercussive": y_p}
 
 
 def _norm(x: np.ndarray) -> np.ndarray:
