@@ -30,6 +30,7 @@ Workflow (PROJECT_SPEC §25). Commands marked ⏸ stop for the user:
   lbe crosscheck <id>                      score analysis/crosscheck.json (external chords) against the audio
   lbe chordchart <id> [--out PNG]          chord chart of music.json for the owner (phone portrait)
   lbe compare <id> [--label L]             INTERNAL: original + reconstruction together, chord on screen
+  lbe soundcompare <id>                    measured sound comparison with the original -> SOUND_COMPARE.md
 
 Approvals are never given by Claude on its own: `approve-*` may only be run after the user
 explicitly approved in the conversation, and the name recorded is the user's.
@@ -499,6 +500,38 @@ def cmd_compare(a) -> None:
         print(f"comparison (INTERN, contains original audio): {o.relative_to(ROOT)}")
 
 
+def cmd_soundcompare(a) -> None:
+    """Measured comparison of the reconstruction's sound with the original section (numbers only,
+    no audio is written to the repository): episodes/<id>/SOUND_COMPARE.md."""
+    from .audio.compare import BANDS, compare
+    from .review import arranged_original
+    ep = _ep(a.id)
+    music = _read(ep, "music.json")
+    recon, orig = ep / "build" / "audio" / "reconstruction.wav", ep / "work" / "analysis.wav"
+    if not recon.exists() or not orig.exists():
+        sys.exit("needs work/analysis.wav (lbe import) and build/audio/reconstruction.wav (lbe audio)")
+    meta = read_json(ep / "build" / "audio" / "audio-meta.json")
+    if meta.get("musicRevision") != music.get("revision"):
+        sys.exit("the reconstruction is older than music.json – run `lbe build` and `lbe audio` first")
+    (ep / "work" / "sound").mkdir(parents=True, exist_ok=True)
+    o = arranged_original(orig, music, ep / "work" / "sound" / "original_arranged.wav")
+    c = compare(o, recon, music)
+    O, R, D = c["original"], c["reconstruction"], c["reconstructionMinusOriginal"]
+    lines = [f"# Sound comparison – {a.id} (preset `{meta['preset']}`)", "",
+             f"Reconstruction revision {music['revision']} vs. the original section in the same bar order. "
+             f"Caveat: {c['caveat']}. Guide values, not a match score.", "",
+             "| Measure | Original | Reconstruction | Difference |", "|---|---|---|---|"]
+    for k in BANDS:
+        lines.append(f"| band {k} (dB of total, harmonic part) | {O['bandsDb'][k]} | {R['bandsDb'][k]} | {D['bandsDb'][k]:+} |")
+    lines.append(f"| centroid above 250 Hz (Hz) | {O['centroidHz']} | {R['centroidHz']} | {D['centroidHz']:+} |")
+    for k in O["widthDb"]:
+        lines.append(f"| stereo width {k} (side/mid dB) | {O['widthDb'][k]} | {R['widthDb'][k]} | {D['widthDb'][k]:+} |")
+    if O.get("stopTailDb"):
+        lines.append(f"| level 0.25–0.6 s into the stops (dB) | {O['stopTailDb']} | {R['stopTailDb']} | – |")
+    (ep / "SOUND_COMPARE.md").write_text("\n".join(lines) + "\n")
+    print(f"written: {(ep / 'SOUND_COMPARE.md').relative_to(ROOT)}")
+
+
 def cmd_approve(a, which: str) -> None:
     ep = _ep(a.id)
     episode = _episode(ep)
@@ -817,6 +850,9 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("id")
     s.add_argument("--label")
     s.set_defaults(fn=cmd_compare)
+    s = sub.add_parser("soundcompare")
+    s.add_argument("id")
+    s.set_defaults(fn=cmd_soundcompare)
     s = sub.add_parser("chordchart")
     s.add_argument("id")
     s.add_argument("--out")

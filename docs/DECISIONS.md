@@ -100,6 +100,12 @@ left/right for headphones) with bar, song time and chord on screen. These files 
 they are written to the git-ignored build/review/, labelled INTERN on screen, never packaged or exported, and
 only sent privately to the owner, who supplied the source file.
 
+Sound design per episode: a preset may follow the original's genre (e.g. `analog_pop` for 2000s electronic
+pop) and is checked with `lbe soundcompare` against the original section. The written notes are never moved
+to imitate the record: where the original bass sits an octave lower, a sub-oscillator adds depth while the
+written bass note stays the defined pitch shown in the video. Presets are generic designs; no claim that
+they reproduce a specific instrument.
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness

@@ -77,6 +77,7 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
             buf = synth.render_notes(sel, layer["synth"], layer.get("params", {}), sr, total, pan=cfg.get("pan"))
         else:
             buf = fluid.render_program(sel, layer["program"], sr, total, gain=layer.get("fluidGain", 0.5))
+        buf = effects.layer_fx(buf, sr, layer.get("fx"), loop_len=dur if loop else None)
         stems[layer["id"]] = buf * layer["gain"]
     mix = sum(stems.values())
     rv = cfg.get("reverb", {})

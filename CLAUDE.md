@@ -57,6 +57,8 @@ lbe analyze <id>                                         # phases 3–4 -> analy
 lbe approve-analysis <id> --by <owner name>              # phase 5
 edit creative.json (hook, question, 2–4 options, reveal)  # phase 6
 lbe build <id> && lbe audio <id> && lbe storyboard <id>  # phase 7
+#   sound: preset in episode.json soundPreset (config/audio/instruments.json); `lbe soundcompare <id>`
+#   measures it against the original section -> SOUND_COMPARE.md (guide values, the original has vocals)
 lbe render <id> --preset preview && lbe qa <id> --preset preview   # phase 8 (full length)
   ⏸ send preview MP4 + weaknesses -> explicit approval
 lbe approve-preview <id> --by <owner name>               # phase 9

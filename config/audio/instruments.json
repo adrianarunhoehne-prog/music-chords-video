@@ -179,6 +179,116 @@
         "targetLufs": -14.0,
         "ceilingDb": -1.0
       }
+    },
+    "analog_pop": {
+      "description": "2000s electronic pop: warm analog-style poly synth leads the chords (defined but smooth attack, subtle stereo chorus), a quiet analog string-machine layer underneath, clean deep synth bass; controlled reverb. Generic subtractive synthesis, not a model of any specific instrument.",
+      "layers": [
+        {
+          "id": "poly",
+          "type": "synth",
+          "synth": "poly_synth",
+          "voices": "upper",
+          "gain": 1.0,
+          "params": {
+            "attack": 0.012,
+            "decay": 0.9,
+            "sustain": 0.82,
+            "release": 0.5,
+            "cutoffHz": 2400,
+            "keyTrack": 0.5,
+            "filterEnvAmount": 2.2,
+            "filterAttack": 0.004,
+            "filterDecay": 0.32,
+            "detuneCents": 5,
+            "driftCents": 2.0,
+            "driftRate": 0.23,
+            "pwmDepth": 0.12,
+            "pwmRate": 0.37,
+            "sawLevel": 0.55,
+            "pulseLevel": 0.45,
+            "drive": 1.5,
+            "airLevel": 0.25
+          },
+          "fx": {
+            "highpassHz": 110,
+            "chorus": {
+              "mix": 0.55,
+              "delay_ms": 7.5,
+              "depth_ms": 2.2,
+              "rate": 0.5
+            }
+          }
+        },
+        {
+          "id": "strings",
+          "type": "synth",
+          "synth": "string_machine",
+          "voices": "upper",
+          "gain": 0.4,
+          "params": {
+            "attack": 0.35,
+            "decay": 1.0,
+            "sustain": 1.0,
+            "release": 0.9,
+            "cutoffHz": 4500,
+            "detuneCents": 6
+          },
+          "fx": {
+            "highpassHz": 280,
+            "lowpassHz": 9000,
+            "ensemble": {
+              "mix": 0.75,
+              "delay_ms": 9.0,
+              "slow_ms": 1.6,
+              "fast_ms": 0.35,
+              "slow_rate": 0.6,
+              "fast_rate": 5.8
+            }
+          }
+        },
+        {
+          "id": "bass",
+          "type": "synth",
+          "synth": "analog_bass",
+          "voices": "bass",
+          "gain": 0.46,
+          "params": {
+            "attack": 0.005,
+            "decay": 0.5,
+            "sustain": 0.85,
+            "release": 0.12,
+            "cutoffHz": 240,
+            "filterEnvAmount": 3.0,
+            "filterDecay": 0.12,
+            "subLevel": 1.0,
+            "sawLevel": 0.35,
+            "drive": 1.1,
+            "presence": 0.35,
+            "presenceLowHz": 180,
+            "presenceHighHz": 1400,
+            "subOctave": 0.7
+          }
+        }
+      ],
+      "pan": {
+        "bass": 0.0,
+        "v1": -0.25,
+        "v2": 0.15,
+        "v3": -0.15,
+        "v4": 0.28,
+        "v5": -0.25,
+        "v6": 0.25
+      },
+      "reverb": {
+        "wet": 0.26,
+        "decay": 3.0,
+        "predelay": 0.03,
+        "damping_hz": 6000
+      },
+      "master": {
+        "targetLufs": -14.0,
+        "ceilingDb": -1.0
+      }
     }
   }
 }

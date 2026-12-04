@@ -36,6 +36,69 @@ def reverb(x: np.ndarray, sr: int, wet: float, **ir_kw) -> np.ndarray:
     return x + wet * w
 
 
+def _loop_rate(rate: float, loop_len: float | None) -> float:
+    """LFO rate rounded to a whole number of cycles per loop, so modulation is seamless at the seam."""
+    return max(1, round(rate * loop_len)) / loop_len if loop_len else rate
+
+
+def _mod_delay(x: np.ndarray, sr: int, delay_ms: np.ndarray) -> np.ndarray:
+    """Fractional (linear-interpolated) delay of a mono signal by a per-sample delay in ms."""
+    n = len(x)
+    idx = np.arange(n) - delay_ms * sr / 1000.0
+    i0 = np.floor(idx).astype(np.int64)
+    frac = idx - i0
+    valid0 = (i0 >= 0) & (i0 < n)
+    valid1 = (i0 + 1 >= 0) & (i0 + 1 < n)
+    a = np.where(valid0, x[np.clip(i0, 0, n - 1)], 0.0)
+    b = np.where(valid1, x[np.clip(i0 + 1, 0, n - 1)], 0.0)
+    return a * (1 - frac) + b * frac
+
+
+def chorus(x: np.ndarray, sr: int, *, mix: float = 0.4, delay_ms: float = 7.5, depth_ms: float = 1.8,
+           rate: float = 0.5, loop_len: float | None = None) -> np.ndarray:
+    """Subtle stereo chorus (classic two-channel, opposite-phase modulated delay). Dry level is
+    kept; left and right are modulated in opposite phase, so the mono sum stays close to the dry
+    signal plus a gently moving copy."""
+    t = np.arange(len(x)) / sr
+    lfo = np.sin(2 * np.pi * _loop_rate(rate, loop_len) * t)
+    out = np.empty_like(x)
+    for ch, sign in ((0, 1.0), (1, -1.0)):
+        wet = _mod_delay(x[:, ch], sr, delay_ms + sign * depth_ms * lfo)
+        out[:, ch] = (x[:, ch] + mix * wet) / (1 + mix)
+    return out
+
+
+def ensemble(x: np.ndarray, sr: int, *, mix: float = 0.7, delay_ms: float = 9.0, slow_ms: float = 1.6,
+             fast_ms: float = 0.35, slow_rate: float = 0.6, fast_rate: float = 5.8,
+             loop_len: float | None = None) -> np.ndarray:
+    """String-machine ensemble: three modulated delay taps 120° apart (slow + fast LFO), spread
+    over left and right."""
+    t = np.arange(len(x)) / sr
+    sr_, fr_ = _loop_rate(slow_rate, loop_len), _loop_rate(fast_rate, loop_len)
+    mono = x.mean(axis=1)
+    taps = [_mod_delay(mono, sr, delay_ms + slow_ms * np.sin(2 * np.pi * sr_ * t + k * 2 * np.pi / 3)
+                       + fast_ms * np.sin(2 * np.pi * fr_ * t + k * 2 * np.pi / 3)) for k in range(3)]
+    left = (taps[0] + 0.5 * taps[1]) / 1.5
+    right = (taps[2] + 0.5 * taps[1]) / 1.5
+    wet = np.stack([left, right], axis=1)
+    return (x * (1 - mix) + wet * mix)
+
+
+def layer_fx(x: np.ndarray, sr: int, fx: dict | None, *, loop_len: float | None = None) -> np.ndarray:
+    """Per-layer processing from the preset: highpass, lowpass, ensemble, chorus (in that order)."""
+    if not fx:
+        return x
+    if fx.get("highpassHz"):
+        x = highpass(x, sr, fx["highpassHz"])
+    if fx.get("lowpassHz"):
+        x = sosfilt(butter(2, fx["lowpassHz"], "low", fs=sr, output="sos"), x, axis=0)
+    if fx.get("ensemble"):
+        x = ensemble(x, sr, loop_len=loop_len, **fx["ensemble"])
+    if fx.get("chorus"):
+        x = chorus(x, sr, loop_len=loop_len, **fx["chorus"])
+    return x
+
+
 def highpass(x: np.ndarray, sr: int, hz: float, order: int = 2) -> np.ndarray:
     return sosfilt(butter(order, hz, "high", fs=sr, output="sos"), x, axis=0)
 
