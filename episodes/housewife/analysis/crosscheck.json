@@ -364,10 +364,10 @@
   "app bar 96 (excerpt bar 17, the near-silent bar)"
  ],
  "key": {
-  "tonic": "B",
-  "mode": "major",
+  "tonic": "G#",
+  "mode": "minor",
   "level": "medium",
-  "basis": "chord app shows key B and Roman numerals IV-vi-V; Essentia: Ab minor (= G# minor, the relative key); every cross-checked chord is diatonic to B major / G# minor; Krumhansl-Schmuckler C# minor (0.19) rejected"
+  "basis": "Hooktheory transcription: G# minor; Essentia: Ab minor; the excerpt ends on G#m7; the chord app shows B (relative major, same notes) - G# minor chosen as the tonal centre, the chord spellings are identical"
  },
  "ownerDecisions": [
   {
@@ -379,7 +379,23 @@
     "low",
     "medium"
    ],
-   "effect": "the app's chord is used and marked approved by the owner; the measured agreement level stays as measured"
+   "effect": "the app's chord is used and marked approved by the owner; the measured agreement level stays as measured",
+   "reference": "app"
   }
- ]
+ ],
+ "references": [
+  {
+   "id": "hooktheory",
+   "file": "hooktheory.json",
+   "firstBeatAtExcerptBar": 18,
+   "precedence": "replaces the app's chords in the time it covers (human transcription); the app's chords are listed for comparison",
+   "alignmentBasis": "its 16 bars match excerpt bars 18-33: E|C#m7|G#m|F# in its bars 9-12 equals the audio's bass E|C#|G#|F# in bars 26-29 (the bar where the app said E and the audio C#m7), its 4-bar phrases E|G#m|F#|F# match bars 22-25 and 30-33, its D#7 at the end of bar 4 matches the audio's D# bass in the second half of bar 21, and its closing rest matches the stop at the end of bar 33"
+  }
+ ],
+ "barLabels": {
+  "1": "Bridge",
+  "17": "Pause",
+  "18": "Refrain",
+  "34": "Schluss"
+ }
 }

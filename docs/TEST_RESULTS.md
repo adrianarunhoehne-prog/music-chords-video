@@ -8,7 +8,7 @@ Every number below was measured in this session; re-run with the commands given.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Python unit tests (`python -m pytest`) | PASS | 63 passed (2026-12-04, after the tempo refinement and the cross-check scoring) |
+| Python unit tests (`python -m pytest`) | PASS |  passed (2026-12-04, after the tempo refinement, cross-check scoring and Hooktheory decoder) |
 | TypeScript unit tests (`npm test`) | PASS | 11 passed |
 | TypeScript typecheck (`npm run typecheck`) | PASS | 0 errors |
 | Internal test episode, preview 540×960@30 – render + QA | PASS | 39 PASS, 0 WARNING, 0 FAIL, 5 NOT TESTED |
@@ -29,7 +29,7 @@ Every number below was measured in this session; re-run with the commands given.
 
 ## 2. Unit tests
 
-**Python (63 tests, `tests/`)** – theory (note parsing, accidentals, chord pitch classes, slash
+**Python ( tests, `tests/`)** – theory (note parsing, accidentals, chord pitch classes, slash
 chords, inversions, borrowed chords, secondary dominants); schema + semantic validation
 (calibrated confidence, unknown classification, overlapping chords, wrong bass, two notes in one
 voice all rejected; committed test music valid; build deterministic); voice leading (bass lowest

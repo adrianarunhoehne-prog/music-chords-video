@@ -1,5 +1,6 @@
 [
   {
+    "reference": "app",
     "appBar": 80,
     "excerptBar": 1,
     "beat": 1,
@@ -49,6 +50,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 81,
     "excerptBar": 2,
     "beat": 1,
@@ -98,6 +100,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 82,
     "excerptBar": 3,
     "beat": 1,
@@ -147,6 +150,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 83,
     "excerptBar": 4,
     "beat": 1,
@@ -195,6 +199,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 83,
     "excerptBar": 4,
     "beat": 2,
@@ -244,6 +249,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 84,
     "excerptBar": 5,
     "beat": 1,
@@ -292,6 +298,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 85,
     "excerptBar": 6,
     "beat": 1,
@@ -341,6 +348,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 86,
     "excerptBar": 7,
     "beat": 1,
@@ -390,6 +398,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 87,
     "excerptBar": 8,
     "beat": 1,
@@ -439,6 +448,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 88,
     "excerptBar": 9,
     "beat": 1,
@@ -488,6 +498,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 89,
     "excerptBar": 10,
     "beat": 1,
@@ -537,6 +548,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 90,
     "excerptBar": 11,
     "beat": 1,
@@ -586,6 +598,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 91,
     "excerptBar": 12,
     "beat": 1,
@@ -635,6 +648,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 92,
     "excerptBar": 13,
     "beat": 1,
@@ -684,6 +698,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 93,
     "excerptBar": 14,
     "beat": 1,
@@ -733,6 +748,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 94,
     "excerptBar": 15,
     "beat": 1,
@@ -782,6 +798,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 95,
     "excerptBar": 16,
     "beat": 1,
@@ -831,6 +848,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 95,
     "excerptBar": 16,
     "beat": 3,
@@ -880,25 +898,30 @@
     }
   },
   {
-    "appBar": 97,
+    "reference": "hooktheory",
     "excerptBar": 18,
-    "beat": 1,
-    "chord": "G#m",
+    "beat": 1.0,
+    "chord": "Emaj7",
     "start": 30.744692,
     "end": 32.549203,
-    "screenshot": "IMG_0506",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
     "score": {
       "level": "conflict",
       "rootVotes": 0,
       "bassConflict": true,
-      "thirdOk": false,
-      "coverage": 0.67,
-      "extensionsOk": null,
+      "thirdOk": true,
+      "coverage": 0.33,
+      "extensionsOk": true,
       "audioBass": [
         0,
         9
       ],
-      "basis": "external chord G#m; audio bass C/A (CQT C share 0.117, pYIN A); root votes 0/2; third NOT confirmed; chord tones in top 5: 0.67; extensions confirmed",
+      "basis": "external chord Emaj7; audio bass C/A (CQT C share 0.117, pYIN A); root votes 0/2; third present; chord tones in top 5: 0.33; extensions confirmed",
       "topTreble": [
         "C#",
         "C",
@@ -929,25 +952,30 @@
     }
   },
   {
-    "appBar": 98,
+    "reference": "hooktheory",
     "excerptBar": 19,
-    "beat": 1,
-    "chord": "G#m",
+    "beat": 1.0,
+    "chord": "G#m7",
     "start": 32.549203,
     "end": 34.353714,
-    "screenshot": "IMG_0506",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
     "score": {
-      "level": "conflict",
+      "level": "low",
       "rootVotes": 0,
-      "bassConflict": true,
+      "bassConflict": false,
       "thirdOk": false,
-      "coverage": 0.33,
-      "extensionsOk": null,
+      "coverage": 0.0,
+      "extensionsOk": false,
       "audioBass": [
         6,
         9
       ],
-      "basis": "external chord G#m; audio bass F#/A (CQT F# share 0.164, pYIN A); root votes 0/2; third NOT confirmed; chord tones in top 5: 0.33; extensions confirmed",
+      "basis": "external chord G#m7; audio bass F#/A (CQT F# share 0.164, pYIN A); root votes 0/2; third NOT confirmed; chord tones in top 5: 0.00; extensions NOT confirmed",
       "topTreble": [
         "C#",
         "D",
@@ -978,13 +1006,19 @@
     }
   },
   {
-    "appBar": 99,
+    "reference": "hooktheory",
     "excerptBar": 20,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 34.353714,
-    "end": 36.158226,
-    "screenshot": "IMG_0506",
+    "end": 37.060481,
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#",
+      "F#"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -996,105 +1030,115 @@
         6,
         6
       ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.241, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord F#; audio bass F# (CQT F# share 0.235, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
-        "A#",
-        "C#",
         "D#",
+        "C#",
+        "A#",
         "F#",
         "D"
       ]
     },
     "evidence": {
       "bassCqt": 6,
-      "bassCqtShare": 0.241,
+      "bassCqtShare": 0.235,
       "bassF0": 6,
-      "bassF0Share": 0.731,
+      "bassF0Share": 0.795,
       "treble": [
-        0.204,
-        0.958,
-        0.23,
-        0.729,
-        0.138,
-        0.143,
-        0.679,
-        0.086,
-        0.064,
-        0.054,
+        0.211,
+        0.88,
+        0.248,
         1.0,
-        0.192
+        0.152,
+        0.124,
+        0.6,
+        0.074,
+        0.058,
+        0.044,
+        0.746,
+        0.137
       ]
     }
   },
   {
-    "appBar": 100,
+    "reference": "hooktheory",
     "excerptBar": 21,
-    "beat": 1,
-    "chord": "F#",
-    "start": 36.158226,
+    "beat": 3.0,
+    "chord": "D#7",
+    "start": 37.060481,
     "end": 37.962737,
-    "screenshot": "IMG_0506",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#"
+    ],
     "score": {
-      "level": "high",
+      "level": "medium",
       "rootVotes": 2,
       "bassConflict": false,
-      "thirdOk": true,
-      "coverage": 1.0,
-      "extensionsOk": null,
+      "thirdOk": false,
+      "coverage": 0.67,
+      "extensionsOk": true,
       "audioBass": [
-        6,
-        6
+        3,
+        3
       ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.152, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord D#7; audio bass D# (CQT D# share 0.225, pYIN D#); root votes 2/2; third NOT confirmed; chord tones in top 5: 0.67; extensions confirmed",
       "topTreble": [
         "D#",
         "C#",
         "A#",
-        "F#",
-        "D"
+        "D",
+        "E"
       ]
     },
     "evidence": {
-      "bassCqt": 6,
-      "bassCqtShare": 0.152,
-      "bassF0": 6,
-      "bassF0Share": 0.532,
+      "bassCqt": 3,
+      "bassCqtShare": 0.225,
+      "bassF0": 3,
+      "bassF0Share": 0.395,
       "treble": [
-        0.138,
-        0.435,
-        0.202,
+        0.118,
+        0.317,
+        0.207,
         1.0,
-        0.147,
-        0.078,
+        0.169,
+        0.087,
+        0.131,
+        0.104,
+        0.066,
+        0.043,
         0.24,
-        0.072,
-        0.051,
-        0.032,
-        0.257,
-        0.036
+        0.03
       ]
     }
   },
   {
-    "appBar": 101,
+    "reference": "hooktheory",
     "excerptBar": 22,
-    "beat": 1,
-    "chord": "E",
+    "beat": 1.0,
+    "chord": "Emaj7",
     "start": 37.962737,
     "end": 39.767248,
-    "screenshot": "IMG_0506",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 1,
       "bassConflict": false,
       "thirdOk": true,
       "coverage": 1.0,
-      "extensionsOk": null,
+      "extensionsOk": true,
       "audioBass": [
         4,
         5
       ],
-      "basis": "external chord E; audio bass E/F (CQT E share 0.219, pYIN F); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord Emaj7; audio bass E/F (CQT E share 0.219, pYIN F); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "D#",
         "E",
@@ -1125,25 +1169,30 @@
     }
   },
   {
-    "appBar": 102,
+    "reference": "hooktheory",
     "excerptBar": 23,
-    "beat": 1,
-    "chord": "G#m",
+    "beat": 1.0,
+    "chord": "G#m7",
     "start": 39.767248,
     "end": 41.571759,
-    "screenshot": "IMG_0506",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
     "score": {
-      "level": "high",
+      "level": "medium",
       "rootVotes": 2,
       "bassConflict": false,
       "thirdOk": true,
-      "coverage": 1.0,
-      "extensionsOk": null,
+      "coverage": 0.67,
+      "extensionsOk": false,
       "audioBass": [
         8,
         8
       ],
-      "basis": "external chord G#m; audio bass G# (CQT G# share 0.207, pYIN G#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord G#m7; audio bass G# (CQT G# share 0.207, pYIN G#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions NOT confirmed",
       "topTreble": [
         "D#",
         "G#",
@@ -1174,62 +1223,19 @@
     }
   },
   {
-    "appBar": 103,
+    "reference": "hooktheory",
     "excerptBar": 24,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 41.571759,
-    "end": 43.376271,
-    "screenshot": "IMG_0506",
-    "score": {
-      "level": "high",
-      "rootVotes": 2,
-      "bassConflict": false,
-      "thirdOk": true,
-      "coverage": 1.0,
-      "extensionsOk": null,
-      "audioBass": [
-        6,
-        6
-      ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.225, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
-      "topTreble": [
-        "D#",
-        "C#",
-        "A#",
-        "F#",
-        "B"
-      ]
-    },
-    "evidence": {
-      "bassCqt": 6,
-      "bassCqtShare": 0.225,
-      "bassF0": 6,
-      "bassF0Share": 0.731,
-      "treble": [
-        0.199,
-        0.917,
-        0.269,
-        1.0,
-        0.153,
-        0.121,
-        0.719,
-        0.112,
-        0.123,
-        0.049,
-        0.756,
-        0.271
-      ]
-    }
-  },
-  {
-    "appBar": 104,
-    "excerptBar": 25,
-    "beat": 1,
-    "chord": "F#",
-    "start": 43.376271,
     "end": 45.180782,
-    "screenshot": "IMG_0506",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#",
+      "F#"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -1241,7 +1247,7 @@
         6,
         6
       ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.151, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord F#; audio bass F# (CQT F# share 0.185, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "D#",
         "C#",
@@ -1252,45 +1258,50 @@
     },
     "evidence": {
       "bassCqt": 6,
-      "bassCqtShare": 0.151,
+      "bassCqtShare": 0.185,
       "bassF0": 6,
-      "bassF0Share": 0.532,
+      "bassF0Share": 0.632,
       "treble": [
-        0.172,
-        0.541,
-        0.23,
+        0.183,
+        0.695,
+        0.246,
         1.0,
-        0.151,
-        0.083,
-        0.293,
-        0.109,
-        0.078,
-        0.045,
-        0.33,
-        0.062
+        0.152,
+        0.098,
+        0.467,
+        0.11,
+        0.097,
+        0.047,
+        0.505,
+        0.148
       ]
     }
   },
   {
-    "appBar": 105,
+    "reference": "hooktheory",
     "excerptBar": 26,
-    "beat": 1,
-    "chord": "E",
+    "beat": 1.0,
+    "chord": "Emaj7",
     "start": 45.180782,
     "end": 46.985293,
-    "screenshot": "IMG_0507",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
       "bassConflict": false,
       "thirdOk": true,
       "coverage": 1.0,
-      "extensionsOk": null,
+      "extensionsOk": true,
       "audioBass": [
         4,
         4
       ],
-      "basis": "external chord E; audio bass E (CQT E share 0.277, pYIN E); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord Emaj7; audio bass E (CQT E share 0.277, pYIN E); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "C#",
         "E",
@@ -1321,25 +1332,30 @@
     }
   },
   {
-    "appBar": 106,
+    "reference": "hooktheory",
     "excerptBar": 27,
-    "beat": 1,
-    "chord": "E",
+    "beat": 1.0,
+    "chord": "C#m7",
     "start": 46.985293,
     "end": 48.789805,
-    "screenshot": "IMG_0507",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
     "score": {
-      "level": "conflict",
-      "rootVotes": 0,
-      "bassConflict": true,
+      "level": "medium",
+      "rootVotes": 1,
+      "bassConflict": false,
       "thirdOk": true,
       "coverage": 1.0,
-      "extensionsOk": null,
+      "extensionsOk": true,
       "audioBass": [
         1,
         2
       ],
-      "basis": "external chord E; audio bass C#/D (CQT C# share 0.186, pYIN D); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord C#m7; audio bass C#/D (CQT C# share 0.186, pYIN D); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "C#",
         "G#",
@@ -1370,25 +1386,30 @@
     }
   },
   {
-    "appBar": 107,
+    "reference": "hooktheory",
     "excerptBar": 28,
-    "beat": 1,
-    "chord": "G#m",
+    "beat": 1.0,
+    "chord": "G#m7",
     "start": 48.789805,
     "end": 50.594316,
-    "screenshot": "IMG_0507",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
     "score": {
-      "level": "high",
+      "level": "medium",
       "rootVotes": 2,
       "bassConflict": false,
       "thirdOk": true,
-      "coverage": 1.0,
-      "extensionsOk": null,
+      "coverage": 0.67,
+      "extensionsOk": false,
       "audioBass": [
         8,
         8
       ],
-      "basis": "external chord G#m; audio bass G# (CQT G# share 0.278, pYIN G#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord G#m7; audio bass G# (CQT G# share 0.278, pYIN G#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions NOT confirmed",
       "topTreble": [
         "D#",
         "A#",
@@ -1419,13 +1440,18 @@
     }
   },
   {
-    "appBar": 108,
+    "reference": "hooktheory",
     "excerptBar": 29,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 50.594316,
     "end": 52.398827,
-    "screenshot": "IMG_0507",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -1468,25 +1494,30 @@
     }
   },
   {
-    "appBar": 109,
+    "reference": "hooktheory",
     "excerptBar": 30,
-    "beat": 1,
-    "chord": "E",
+    "beat": 1.0,
+    "chord": "Emaj7",
     "start": 52.398827,
     "end": 54.203338,
-    "screenshot": "IMG_0507",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "E"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
       "bassConflict": false,
       "thirdOk": true,
       "coverage": 1.0,
-      "extensionsOk": null,
+      "extensionsOk": true,
       "audioBass": [
         4,
         4
       ],
-      "basis": "external chord E; audio bass E (CQT E share 0.276, pYIN E); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord Emaj7; audio bass E (CQT E share 0.276, pYIN E); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
         "D#",
         "B",
@@ -1517,25 +1548,30 @@
     }
   },
   {
-    "appBar": 110,
+    "reference": "hooktheory",
     "excerptBar": 31,
-    "beat": 1,
-    "chord": "G#m",
+    "beat": 1.0,
+    "chord": "G#m7",
     "start": 54.203338,
     "end": 56.00785,
-    "screenshot": "IMG_0507",
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "G#m"
+    ],
     "score": {
-      "level": "high",
+      "level": "medium",
       "rootVotes": 2,
       "bassConflict": false,
       "thirdOk": true,
-      "coverage": 1.0,
-      "extensionsOk": null,
+      "coverage": 0.67,
+      "extensionsOk": false,
       "audioBass": [
         8,
         8
       ],
-      "basis": "external chord G#m; audio bass G# (CQT G# share 0.27, pYIN G#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord G#m7; audio bass G# (CQT G# share 0.27, pYIN G#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions NOT confirmed",
       "topTreble": [
         "D#",
         "B",
@@ -1566,13 +1602,19 @@
     }
   },
   {
-    "appBar": 111,
+    "reference": "hooktheory",
     "excerptBar": 32,
-    "beat": 1,
+    "beat": 1.0,
     "chord": "F#",
     "start": 56.00785,
-    "end": 57.812361,
-    "screenshot": "IMG_0508",
+    "end": 58.376271,
+    "appBar": null,
+    "screenshot": null,
+    "unsupported": [],
+    "otherReference": [
+      "F#",
+      "F#"
+    ],
     "score": {
       "level": "high",
       "rootVotes": 2,
@@ -1584,86 +1626,38 @@
         6,
         6
       ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.254, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+      "basis": "external chord F#; audio bass F# (CQT F# share 0.275, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
       "topTreble": [
+        "C#",
         "D#",
-        "C#",
-        "A#",
-        "E",
-        "F#"
-      ]
-    },
-    "evidence": {
-      "bassCqt": 6,
-      "bassCqtShare": 0.254,
-      "bassF0": 6,
-      "bassF0Share": 0.818,
-      "treble": [
-        0.205,
-        0.849,
-        0.309,
-        1.0,
-        0.515,
-        0.16,
-        0.508,
-        0.061,
-        0.077,
-        0.035,
-        0.617,
-        0.09
-      ]
-    }
-  },
-  {
-    "appBar": 112,
-    "excerptBar": 33,
-    "beat": 1,
-    "chord": "F#",
-    "start": 57.812361,
-    "end": 59.616872,
-    "screenshot": "IMG_0508",
-    "score": {
-      "level": "high",
-      "rootVotes": 2,
-      "bassConflict": false,
-      "thirdOk": true,
-      "coverage": 1.0,
-      "extensionsOk": null,
-      "audioBass": [
-        6,
-        6
-      ],
-      "basis": "external chord F#; audio bass F# (CQT F# share 0.321, pYIN F#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
-      "topTreble": [
-        "A#",
         "F#",
-        "C#",
-        "G#",
-        "A"
+        "A#",
+        "E"
       ]
     },
     "evidence": {
       "bassCqt": 6,
-      "bassCqtShare": 0.321,
+      "bassCqtShare": 0.275,
       "bassF0": 6,
-      "bassF0Share": 0.449,
+      "bassF0Share": 0.863,
       "treble": [
-        0.132,
-        0.459,
-        0.093,
-        0.13,
-        0.091,
-        0.101,
-        0.516,
-        0.082,
-        0.384,
-        0.156,
+        0.239,
         1.0,
-        0.13
+        0.321,
+        0.937,
+        0.501,
+        0.173,
+        0.704,
+        0.072,
+        0.084,
+        0.04,
+        0.673,
+        0.089
       ]
     }
   },
   {
+    "reference": "app",
     "appBar": 113,
     "excerptBar": 34,
     "beat": 1,
@@ -1713,6 +1707,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 114,
     "excerptBar": 35,
     "beat": 1,
@@ -1762,6 +1757,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 114,
     "excerptBar": 35,
     "beat": 4,
@@ -1811,6 +1807,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 115,
     "excerptBar": 36,
     "beat": 1,
@@ -1860,6 +1857,7 @@
     }
   },
   {
+    "reference": "app",
     "appBar": 116,
     "excerptBar": 37,
     "beat": 1,

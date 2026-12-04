@@ -23,6 +23,12 @@ description: Verify detected chords against independent evidence, name keys, Rom
   treble chroma) → `analysis/CROSSCHECK.md`, `music.crosschecked.json`, re-arranged music.json.
   high = two independent sources agree; conflict = audio bass outside the external chord. An
   automatic chord app is a second machine opinion, not a human transcription – say so.
+- Hooktheory clipboard export (`hooktheory-clipboard-v1`): `verification/hooktheory.decode()`
+  turns degrees/types/inversions/applied chords into symbols (unsupported features are listed,
+  never guessed); store the decoded file in `analysis/`, the raw paste in `work/`, and add it to
+  `references` in crosscheck.json with `firstBeatAtExcerptBar` and the alignment basis. Chords
+  that differ in root or third from another reference stay `needs_review` even when the audio
+  agrees – the owner decides. `lbe chordchart <id>` gives the owner a phone-readable chart.
 - The approval report (`analysis/ANALYSIS_REPORT.md`) must contain chord table with times,
   bass notes, notes, key + BPM, special harmonies, open uncertainties; add the reconstruction
   WAV and stills when sending it.

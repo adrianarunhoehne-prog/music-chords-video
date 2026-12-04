@@ -118,6 +118,14 @@ def score(symbol: str, ev: dict) -> dict:
             "basis": basis, "topTreble": [NAMES[i] for i in order[:5]]}
 
 
+def compatible(a: str, b: str) -> bool:
+    """Same root and same third (E vs Emaj7 is a simplification, E vs C♯m7 a contradiction)."""
+    ca, cb = parse_chord(a), parse_chord(b)
+    third = lambda c: next(((c.pitch_classes[0] + (3 if t.interval == "b3" else 4)) % 12
+                            for t in c.tones if t.role == "third"), None)
+    return ca.pitch_classes[0] == cb.pitch_classes[0] and third(ca) == third(cb)
+
+
 def external_spans(xc: dict, *, bpm: float, offset: float, dur: float) -> list[dict]:
     """crosscheck.json entries -> time spans in the excerpt (bar grid, optional beat splits)."""
     shift = int(xc["alignment"]["appBarMinusExcerptBar"])
@@ -134,9 +142,51 @@ def external_spans(xc: dict, *, bpm: float, offset: float, dur: float) -> list[d
             b = a0 + (parts[i + 1]["beat"] - 1) * beat if i + 1 < len(parts) else a0 + bar
             a, b = max(a, 0.0), min(b, dur)
             if b - a > 1e-3:
-                spans.append({"appBar": e["appBar"], "excerptBar": k, "beat": p["beat"], "chord": p["chord"],
-                              "start": round(a, 6), "end": round(b, 6), "screenshot": e.get("screenshot")})
+                spans.append({"reference": "app", "appBar": e["appBar"], "excerptBar": k, "beat": p["beat"],
+                              "chord": p["chord"], "start": round(a, 6), "end": round(b, 6),
+                              "screenshot": e.get("screenshot")})
     return spans
+
+
+def reference_spans(ref: dict, decoded: dict, *, bpm: float, offset: float, dur: float) -> tuple[list[dict], list[tuple[float, float]]]:
+    """A decoded beat-based reference (e.g. Hooktheory) placed from an excerpt bar on.
+    Returns chord spans and rest spans (no chord)."""
+    bar, beat = 240.0 / bpm, 60.0 / bpm
+    t0 = offset + (int(ref["firstBeatAtExcerptBar"]) - 1) * bar
+    spans, rests = [], []
+    for c in decoded["chords"]:
+        a = max(t0 + c["startBeat"] * beat, 0.0)
+        b = min(t0 + (c["startBeat"] + c["durationBeats"]) * beat, dur)
+        if b - a <= 1e-3:
+            continue
+        if not c["symbol"]:
+            rests.append((round(a, 6), round(b, 6)))
+            continue
+        k = int((a - offset + 1e-6) // bar) + 1
+        spans.append({"reference": ref["id"], "excerptBar": k, "beat": round((a - offset - (k - 1) * bar) / beat + 1, 2),
+                      "chord": c["symbol"], "start": round(a, 6), "end": round(b, 6), "appBar": None,
+                      "screenshot": None, "unsupported": c.get("unsupported", [])})
+    return spans, rests
+
+
+def apply_precedence(base: list[dict], over: list[dict], over_rests: list[tuple[float, float]]) -> list[dict]:
+    """Spans of a higher-precedence reference replace the base spans in the time they cover
+    (rests included); the replaced base chords are attached for comparison."""
+    lo = min([s["start"] for s in over] + [a for a, _ in over_rests], default=None)
+    hi = max([s["end"] for s in over] + [b for _, b in over_rests], default=None)
+    if lo is None:
+        return base
+    for s in over:
+        s["otherReference"] = [b["chord"] for b in base if b["start"] < s["end"] - 1e-3 and b["end"] > s["start"] + 1e-3]
+    kept = []
+    for b in base:
+        if b["end"] <= lo + 1e-3 or b["start"] >= hi - 1e-3:
+            kept.append(b)
+        elif b["start"] < lo:
+            kept.append({**b, "end": lo})
+        elif b["end"] > hi:
+            kept.append({**b, "start": hi})
+    return sorted(kept + over, key=lambda x: x["start"])
 
 
 def quiet_spans(feat: dict, *, bpm: float, offset: float, dur: float, below_median_db: float = 18.0) -> list[tuple[float, float]]:
@@ -161,15 +211,24 @@ def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str,
                    quiet: list[tuple[float, float]] | None = None) -> dict:
     """Excerpt music.json with the cross-checked chords in place of the automatic ones."""
     auto = segments_from_music(music)
-    src_ref = {"type": "external_reference", "method": "owner screenshots", "description": xc["source"]["kind"]}
+    ref_desc = {"app": xc["source"]["kind"]}
+    for r in xc.get("references", []):
+        ref_desc[r["id"]] = r.get("description") or r["id"]
     ext_segs = []
     for s in scored:
         sc = s["score"]
         lvl = sc["level"]
         cls = "detected_chord" if lvl in ("high", "medium") else "unverified_hypothesis"
         status = {"high": "verified", "medium": "needs_review", "low": "needs_review", "conflict": "conflict"}[lvl]
-        decision = next((d for d in xc.get("ownerDecisions", []) if lvl in d.get("appliesTo", [])), None)
-        note = f"app bar {s['appBar']} ({s['screenshot']}) vs audio"
+        ref = s.get("reference", "app")
+        decision = next((d for d in xc.get("ownerDecisions", [])
+                         if lvl in d.get("appliesTo", []) and d.get("reference", "app") == ref), None)
+        note = (f"app bar {s['appBar']} ({s['screenshot']}) vs audio" if ref == "app"
+                else f"{ref} reference vs audio" + (f"; app showed {', '.join(s['otherReference'])}" if s.get("otherReference") else ""))
+        if s.get("unsupported"):
+            note += f"; reference features not decoded: {s['unsupported']}"
+        if s.get("otherReference") and not all(compatible(o, s["chord"]) for o in s["otherReference"]) and status == "verified":
+            status = "needs_review"   # agrees with the audio but contradicts the other reference: owner decides
         if decision:
             # the owner's explicit choice: the chord is the reference's detection, confirmed by the
             # owner; the measured audio agreement is NOT raised by this
@@ -184,7 +243,9 @@ def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str,
             confidence={"level": "low" if lvl == "conflict" else lvl, "basis": "cross-check: " + sc["basis"],
                         "score": None, "calibrated": False},
             verification={"status": status, "notes": note},
-            sources=[{**src_ref, "appBar": s["appBar"], "screenshot": s["screenshot"]},
+            sources=[{"type": "external_reference", "reference": ref, "description": ref_desc.get(ref, ref),
+                      **({"appBar": s["appBar"], "screenshot": s["screenshot"]} if ref == "app" else {}),
+                      **({"otherReference": s["otherReference"]} if s.get("otherReference") else {})},
                      {"type": "audio_evidence", "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
                       "audioBass": [NAMES[p] for p in sc["audioBass"]], "topTreble": sc["topTreble"]}],
             alternatives=alts))

@@ -45,7 +45,10 @@ lbe analyze <id>                                         # phases 3–4 -> analy
                                                          # (lbe arrange <id> [--repeats N] to redo)
 #   real mixes: record an external chord reference (owner screenshots of a chart/app) in
 #   analysis/crosscheck.json, then `lbe crosscheck <id>` scores it bar by bar against the audio
-#   -> analysis/CROSSCHECK.md + music.json (conflicts stay conflicts; the owner decides)
+#   -> analysis/CROSSCHECK.md + music.json (conflicts stay conflicts; the owner decides).
+#   A Hooktheory clipboard export (human TheoryTab) is decoded by lbe.verification.hooktheory
+#   and added under "references" (placed from an excerpt bar, takes precedence where it covers).
+#   `lbe chordchart <id>` draws the owner's chord chart (PNG) of music.json.
   ⏸ owner reviews report + `lbe audio` reconstruction + stills -> explicit approval
 lbe approve-analysis <id> --by <owner name>              # phase 5
 edit creative.json (hook, question, 2–4 options, reveal)  # phase 6

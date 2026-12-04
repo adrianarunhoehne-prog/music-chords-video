@@ -82,6 +82,34 @@ is approved. The owner has not reviewed it yet.
   - loopSeam: the seam level change is −2.7 dB; the interior range starts at −0.5 dB.
   - All other checks PASS.
 
+## Second reference: Hooktheory (2026-12-04)
+- The owner pasted a Hooktheory clipboard export: 16 bars in G♯ minor, a human transcription. The section
+  label and page are not confirmed yet.
+  - Decoded progression: Emaj7 | G♯m7 | F♯ | F♯ → D♯7 | Emaj7 | G♯m7 | F♯ | F♯ | Emaj7 | C♯m7 | G♯m7 | F♯ |
+    Emaj7 | G♯m7 | F♯ | F♯, then a rest.
+- It aligns with excerpt bars 18–33, the chorus from 2:52.6. The basis is recorded in `crosscheck.json`.
+  - Its C♯m7 in bar 27 is what the audio measured (the app said E).
+  - Its D♯7 at the end of bar 21 matches the audio's D♯ bass.
+  - Its closing rest matches the stop at the end of bar 33.
+  - The D♯ of Emaj7 is confirmed by the audio in bars 22, 26 and 30.
+  - The F♯ of G♯m7 is not confirmed (level medium).
+- Hooktheory replaces the app in bars 18–33. The structure is now: bridge 1–16, stop 17, chorus 18–33
+  (quiet start in 18–19), outro 34–37.
+- Key now **G♯ minor**, from Hooktheory and Essentia; the app showed the relative B major. Spellings are
+  identical.
+- music.json: 37 chords.
+  - 16 verified.
+  - 14 approved: app chords by the owner's decision.
+  - 7 Hooktheory chords waiting for the owner's OK. Three of them contradict the app:
+    - bar 18: Emaj7, app G♯m;
+    - bar 21: D♯7 on beats 3–4, app F♯;
+    - bar 27: C♯m7, app E.
+- Reconstruction v2: audio QA WARNING.
+  - clicks: re-entries after the stop at 30.76 s and 59.63 s; both are fast attacks after silence.
+  - loop seam: −2.7 dB.
+  - All other checks PASS.
+
 ## What is needed before approval
-1. Optional: screenshot of app bar 96. If the app shows a chord there, bar 17 gets it.
-2. The owner listens to the reconstruction and gives explicit approval of the analysis (phase 5).
+1. The owner chooses: Hooktheory in the chorus (v2, recommended: the audio supports its C♯m7 and D♯7), or
+   the app everywhere (v1).
+2. Explicit approval of the analysis (phase 5), with name.

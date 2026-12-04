@@ -1,0 +1,133 @@
+{
+ "source": {
+  "kind": "Hooktheory clipboard export pasted by the owner (TheoryTab data: a human transcription; section label and page not yet confirmed)",
+  "date": "2026-12-04",
+  "rawKeptLocally": "episodes/housewife/work/crosscheck/hooktheory_clipboard.json (gitignored)"
+ },
+ "format": "hooktheory-clipboard-v1",
+ "key": "G# minor",
+ "tonic": "G#",
+ "mode": "minor",
+ "chords": [
+  {
+   "startBeat": 0.0,
+   "durationBeats": 4.0,
+   "symbol": "Emaj7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVImaj7"
+  },
+  {
+   "startBeat": 4.0,
+   "durationBeats": 4.0,
+   "symbol": "G#m7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "i7"
+  },
+  {
+   "startBeat": 8.0,
+   "durationBeats": 6.0,
+   "symbol": "F#",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVII"
+  },
+  {
+   "startBeat": 14.0,
+   "durationBeats": 2.0,
+   "symbol": "D#7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "V7"
+  },
+  {
+   "startBeat": 16.0,
+   "durationBeats": 4.0,
+   "symbol": "Emaj7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVImaj7"
+  },
+  {
+   "startBeat": 20.0,
+   "durationBeats": 4.0,
+   "symbol": "G#m7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "i7"
+  },
+  {
+   "startBeat": 24.0,
+   "durationBeats": 8.0,
+   "symbol": "F#",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVII"
+  },
+  {
+   "startBeat": 32.0,
+   "durationBeats": 4.0,
+   "symbol": "Emaj7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVImaj7"
+  },
+  {
+   "startBeat": 36.0,
+   "durationBeats": 4.0,
+   "symbol": "C#m7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "iv7"
+  },
+  {
+   "startBeat": 40.0,
+   "durationBeats": 4.0,
+   "symbol": "G#m7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "i7"
+  },
+  {
+   "startBeat": 44.0,
+   "durationBeats": 4.0,
+   "symbol": "F#",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVII"
+  },
+  {
+   "startBeat": 48.0,
+   "durationBeats": 4.0,
+   "symbol": "Emaj7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVImaj7"
+  },
+  {
+   "startBeat": 52.0,
+   "durationBeats": 4.0,
+   "symbol": "G#m7",
+   "rest": false,
+   "unsupported": [],
+   "roman": "i7"
+  },
+  {
+   "startBeat": 56.0,
+   "durationBeats": 5.25,
+   "symbol": "F#",
+   "rest": false,
+   "unsupported": [],
+   "roman": "bVII"
+  },
+  {
+   "startBeat": 61.25,
+   "durationBeats": 2.75,
+   "symbol": null,
+   "rest": true,
+   "unsupported": []
+  }
+ ],
+ "lengthBeats": 64.0
+}

@@ -28,6 +28,7 @@ Workflow (PROJECT_SPEC §25). Commands marked ⏸ stop for the user:
   lbe test-episode                         full internal test with synthetic data
   lbe benchmark                            chord-recognition benchmark (synthetic)
   lbe crosscheck <id>                      score analysis/crosscheck.json (external chords) against the audio
+  lbe chordchart <id> [--out PNG]          chord chart of music.json for the owner (phone portrait)
 
 Approvals are never given by Claude on its own: `approve-*` may only be run after the user
 explicitly approved in the conversation, and the name recorded is the user's.
@@ -349,20 +350,30 @@ def cmd_crosscheck(a) -> None:
         np.savez_compressed(cache, **feat)
     tempo, dur = music["tempo"], music["timebase"]["durationSec"]
     spans = xc_mod.external_spans(xc, bpm=tempo["bpm"], offset=tempo.get("offsetSec", 0.0), dur=dur)
+    ref_rests: list[tuple[float, float]] = []
+    for ref in xc.get("references", []):
+        decoded = read_json(ep / "analysis" / ref["file"])
+        r_spans, r_rests = xc_mod.reference_spans(ref, decoded, bpm=tempo["bpm"], offset=tempo.get("offsetSec", 0.0), dur=dur)
+        ref["description"] = decoded.get("source", {}).get("kind", ref["id"])
+        spans = xc_mod.apply_precedence(spans, r_spans, r_rests)
+        ref_rests += r_rests
     for sp in spans:
         sp["evidence"] = xc_mod.span_evidence(feat, sp["start"], sp["end"])
         sp["score"] = xc_mod.score(sp["chord"], sp["evidence"])
     t0 = read_json(ep / "work" / "import.json").get("analysisCopy", {}).get("excerpt", {}).get("start", 0.0)
     bar = 240.0 / tempo["bpm"]
     nbars = int(round((dur - tempo.get("offsetSec", 0.0)) / bar + 0.49))
-    covered = {sp["excerptBar"] for sp in spans}
+    off0 = tempo.get("offsetSec", 0.0)
+    ranges = [(sp["start"], sp["end"]) for sp in spans] + ref_rests
+    covered = {k for k in range(1, nbars + 1)
+               if any(a < off0 + k * bar - 1e-3 and b > off0 + (k - 1) * bar + 1e-3 for a, b in ranges)}
     lines = ["# Cross-check: external chord reference vs audio", "",
              f"Reference: {xc['source']['kind']}.", "",
              "Each external chord is scored against the audio of its bar (bass by CQT chroma and pYIN, "
              "third and chord tones from the treble chroma). Levels are rule-based agreement levels, not "
              "probabilities. **Nothing here is approved**; the owner decides at the analysis approval.", "",
-             "| Bar | App bar | Song time | External | Audio bass | Strongest treble | 3rd | Tones | Level | Status |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| Bar | Ref (app bar) | Song time | External | Other ref | Audio bass | Strongest treble | 3rd | Tones | Ext | Level |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     status = {"high": "verified", "medium": "needs_review", "low": "needs_review", "conflict": "conflict"}
     for sp in spans:
         sc = sp["score"]
@@ -370,8 +381,11 @@ def cmd_crosscheck(a) -> None:
         third = "–" if sc["thirdOk"] is None else ("yes" if sc["thirdOk"] else "NO")
         bass = "/".join(xc_mod.NAMES[p] for p in dict.fromkeys(sc["audioBass"])) or "–"
         beat = f" (beat {sp['beat']})" if sp["beat"] != 1 else ""
-        lines.append(f"| {sp['excerptBar']}{beat} | {sp['appBar']} | {int(m)}:{sec:04.1f} | {sp['chord']} | {bass} | "
-                     f"{' '.join(sc['topTreble'])} | {third} | {sc['coverage']:.2f} | **{sc['level']}** | {status[sc['level']]} |")
+        ref = sp.get("reference", "app") + (f" ({sp['appBar']})" if sp.get("appBar") else "")
+        other = ", ".join(sp.get("otherReference", [])) or "–"
+        ext = "–" if sc["extensionsOk"] is None else ("yes" if sc["extensionsOk"] else "NO")
+        lines.append(f"| {sp['excerptBar']}{beat} | {ref} | {int(m)}:{sec:04.1f} | {sp['chord']} | {other} | {bass} | "
+                     f"{' '.join(sc['topTreble'])} | {third} | {sc['coverage']:.2f} | {ext} | **{sc['level']}** |")
     missing = [k for k in range(1, nbars + 1) if k not in covered]
     counts = {lv: sum(1 for sp in spans if sp["score"]["level"] == lv) for lv in ("high", "medium", "low", "conflict")}
     lines += ["", f"Summary: {len(spans)} chord spans – high {counts['high']}, medium {counts['medium']}, "
@@ -381,9 +395,12 @@ def cmd_crosscheck(a) -> None:
     write_json(ep / "analysis" / "crosscheck_result.json",
                [{k: v for k, v in sp.items() if k != "evidence"} | {"evidence": {k: v for k, v in sp["evidence"].items()}}
                 for sp in spans])
-    covered_t = [(sp["start"], sp["end"]) for sp in spans]
+    covered_t = [(sp["start"], sp["end"]) for sp in spans] + ref_rests
     quiet = [q for q in xc_mod.quiet_spans(feat, bpm=tempo["bpm"], offset=tempo.get("offsetSec", 0.0), dur=dur)
              if not any(a < q[1] and b > q[0] for a, b in covered_t)]
+    if ref_rests:
+        with open(ep / "analysis" / "CROSSCHECK.md", "a") as fh:
+            fh.write("Rests in a reference (no chord): " + ", ".join(f"{a:.2f}–{b:.2f} s" for a, b in ref_rests) + ".\n")
     if quiet:
         lines_q = ", ".join(f"{a:.2f}–{b:.2f} s" for a, b in quiet)
         with open(ep / "analysis" / "CROSSCHECK.md", "a") as fh:
@@ -394,7 +411,7 @@ def cmd_crosscheck(a) -> None:
             for d in decisions:
                 fh.write(f"\nOwner decision {d['date']}: \"{d['quote']}\" – {d['effect']} "
                          f"(applies to levels: {', '.join(d['appliesTo'])}).\n")
-    merged = xc_mod.merge_external(music, spans, xc, date=_now(), quiet=quiet)
+    merged = xc_mod.merge_external(music, spans, xc, date=_now(), quiet=quiet + ref_rests)
     errs = validate_music(merged)
     if errs:
         sys.exit("cross-checked music.json is invalid:\n  " + "\n  ".join(errs[:10]))
@@ -407,6 +424,23 @@ def cmd_crosscheck(a) -> None:
         print("note: music.json changes – the analysis approval no longer matches and must be given again")
     _arrange(ep, repeats=None)
     print("⏸ STOP: the owner must review the cross-check and approve the analysis before anything is rendered.")
+
+
+def cmd_chordchart(a) -> None:
+    """Owner-facing chord chart PNG of music.json (build/<id>_akkorde.png)."""
+    from .chordchart import chord_chart, german_key
+    ep = _ep(a.id)
+    music = _read(ep, "music.json")
+    episode = _episode(ep)
+    start = read_json(ep / "work" / "import.json").get("analysisCopy", {}).get("excerpt", {}).get("start", 0.0) \
+        if (ep / "work" / "import.json").exists() else 0.0
+    xc = ep / "analysis" / "crosscheck.json"
+    labels = read_json(xc).get("barLabels") if xc.exists() else None
+    out = Path(a.out) if a.out else ep / "build" / f"{a.id}_akkorde.png"
+    title = f"{episode.get('title') or a.id} – Akkorde"
+    chord_chart(music, out, song_start=start, title=title, bar_labels=labels,
+                key_text=german_key(music["key"]["tonic"], music["key"]["mode"]))
+    print(f"chord chart: {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
 
 
 def cmd_approve(a, which: str) -> None:
@@ -723,6 +757,10 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--no-essentia", action="store_true")
     s.add_argument("--no-basic-pitch", action="store_true")
     s.set_defaults(fn=cmd_analyze)
+    s = sub.add_parser("chordchart")
+    s.add_argument("id")
+    s.add_argument("--out")
+    s.set_defaults(fn=cmd_chordchart)
     s = sub.add_parser("crosscheck")
     s.add_argument("id")
     s.set_defaults(fn=cmd_crosscheck)

@@ -74,6 +74,11 @@ reference does not show are not added (a D♯ over E is usually the vocal, not t
 cross-check chroma uses 3 CQT bins per semitone (centre bin) because with 12 bins a loud vocal note
 leaked into both neighbours and faked "wrong third" results.
 
+Hooktheory (TheoryTab, human transcriptions) is the preferred external reference where the owner can copy
+it: its clipboard export is decoded exactly (scale degrees in the key) and takes precedence over an automatic
+chord app in the bars it covers. Differences between references in root or third are never resolved
+silently; simplifications (E vs Emaj7) are not counted as differences.
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness
