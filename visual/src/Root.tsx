@@ -42,6 +42,8 @@ export const Root: React.FC = () => (
         const sizes: Record<string, [number, number]> = {
           primary: [1600, 520],
           profile: [1080, 1080],
+          profileHd: [2160, 2160],
+          profileHdName: [2160, 2160],
           mono: [1024, 1024],
           transparent: [1024, 1024],
           small: [256, 256],

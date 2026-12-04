@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender} from 'remotion';
 import {BrandSymbol, Wordmark} from '../components/Brand';
 
-export type LogoVariant = 'primary' | 'profile' | 'mono' | 'transparent' | 'small';
+export type LogoVariant = 'primary' | 'profile' | 'profileHd' | 'profileHdName' | 'mono' | 'transparent' | 'small';
 
 /** Static logo exports (rendered with renderStill, transparent PNG where needed). */
 export const LogoSheet: React.FC<{variant: LogoVariant}> = ({variant}) => {
@@ -23,6 +23,25 @@ export const LogoSheet: React.FC<{variant: LogoVariant}> = ({variant}) => {
       <AbsoluteFill style={{backgroundColor: '#000', alignItems: 'center', justifyContent: 'center'}}>
         <div style={{position: 'absolute', width: 900, height: 900, borderRadius: 450, background: 'radial-gradient(circle, rgba(76,168,255,0.16) 0%, rgba(124,108,255,0.06) 45%, rgba(0,0,0,0) 70%)'}} />
         <BrandSymbol size={660} idSuffix="pp" />
+      </AbsoluteFill>
+    );
+  }
+  // HD profile pictures (2160x2160). Platforms crop avatars to a circle: the symbol's rounded square is sized
+  // so its corners stay about 130 px inside that circle.
+  if (variant === 'profileHd') {
+    return (
+      <AbsoluteFill style={{backgroundColor: '#000', alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{position: 'absolute', width: 2000, height: 2000, borderRadius: 1000, background: 'radial-gradient(circle, rgba(76,168,255,0.16) 0%, rgba(124,108,255,0.06) 45%, rgba(0,0,0,0) 70%)'}} />
+        <BrandSymbol size={1640} idSuffix="phd" />
+      </AbsoluteFill>
+    );
+  }
+  if (variant === 'profileHdName') {
+    return (
+      <AbsoluteFill style={{backgroundColor: '#000', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 30}}>
+        <div style={{position: 'absolute', width: 2000, height: 2000, borderRadius: 1000, background: 'radial-gradient(circle, rgba(76,168,255,0.14) 0%, rgba(124,108,255,0.05) 45%, rgba(0,0,0,0) 70%)'}} />
+        <div style={{marginTop: -120}}><BrandSymbol size={1080} idSuffix="phn" /></div>
+        <Wordmark fontSize={148} />
       </AbsoluteFill>
     );
   }
