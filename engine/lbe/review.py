@@ -40,13 +40,13 @@ def subtitles(music: dict, *, song_start: float, label: str) -> str:
             "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n") % (W, H)
     ev = [f"Dialogue: 0,{_ass_time(0)},{_ass_time(dur)},Warn,,0,0,120,,INTERN – enthält Originalton – nicht veröffentlichen",
           f"Dialogue: 0,{_ass_time(0)},{_ass_time(dur)},Info,,0,0,200,,Original + Nachbau ({label})"]
-    k, t = 1, off
+    from .arrangement import bar_sources
     if off > 1e-3:
         ev.append(f"Dialogue: 0,{_ass_time(0)},{_ass_time(off)},Info,,0,0,330,,Takt 0")
-    while t < dur - 1e-3:
-        e = min(t + bar, dur)
-        ev.append(f"Dialogue: 0,{_ass_time(t)},{_ass_time(e)},Info,,0,0,330,,Takt {k}  ·  Original {_mmss(song_start + t)}")
-        k, t = k + 1, e
+    for b in bar_sources(music):
+        t, e = b["start"], min(b["start"] + bar, dur)
+        ev.append(f"Dialogue: 0,{_ass_time(t)},{_ass_time(e)},Info,,0,0,330,,"
+                  f"Takt {b['bar']}  ·  Original {_mmss(song_start + b['sourceStart'])}")
     chords = sorted(music["chords"], key=lambda c: c["start"])
     cursor = 0.0
     for i, c in enumerate(chords):
@@ -62,12 +62,32 @@ def subtitles(music: dict, *, song_start: float, label: str) -> str:
     return head + "\n".join(ev) + "\n"
 
 
+def arranged_original(original_wav: Path, music: dict, out_wav: Path) -> Path:
+    """The original excerpt cut and joined in the bar order of music.json (lbe arrange --bars), so it
+    lines up with the reconstruction. A section cut short by the end of the excerpt is padded with
+    silence. Without a bar plan the excerpt is used as it is."""
+    secs = [s for s in music.get("sections") or [] if "sourceStart" in s]
+    if not secs:
+        return original_wav
+    parts, labels = [], []
+    for i, s in enumerate(secs):
+        length = s["end"] - s["start"]
+        parts.append(f"[0:a]atrim=start={s['sourceStart']:.6f}:end={s['sourceEnd']:.6f},asetpts=PTS-STARTPTS,"
+                     f"aresample=48000,apad=whole_dur={length:.6f}[p{i}]")
+        labels.append(f"[p{i}]")
+    graph = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(secs)}:v=0:a=1[a]"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(original_wav), "-filter_complex", graph,
+                    "-map", "[a]", "-c:a", "pcm_s16le", str(out_wav)], check=True)
+    return out_wav
+
+
 def comparison_videos(original_wav: Path, recon_wav: Path, music: dict, out_dir: Path, *, song_start: float,
                       label: str, stem: str) -> list[Path]:
     """Two MP4s: both mixed together, and original left / reconstruction right (headphones)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     ass = out_dir / f"{stem}.ass"
     ass.write_text(subtitles(music, song_start=song_start, label=label))
+    original_wav = arranged_original(original_wav, music, out_dir / f"{stem}_original_arranged.wav")
     dur = music["timebase"]["durationSec"]
     norm = "aresample=48000,loudnorm=I=-18:TP=-3:LRA=11"
     mixes = {

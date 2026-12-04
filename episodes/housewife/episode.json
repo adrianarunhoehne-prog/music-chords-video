@@ -5,7 +5,7 @@
   "artist": "Tate McRae",
   "title": "Housewife",
   "section": {
-    "label": "bridge + final chorus (from 2:21)",
+    "label": "final chorus (from 2:52.6) twice + ending; analysed excerpt from 2:21.9 (bridge included for reference)",
     "start": 141.902,
     "end": 208.669
   },
@@ -27,9 +27,31 @@
   },
   "rights": {
     "audioSource": "MP3 (320 kb/s, no shop metadata) provided by the owner; the file name 'Tate_McRae_-_Housewife_Lyric_Video_-_Tate_McRae.mp3' indicates a conversion of the official YouTube lyric video. Claude pointed out on 2026-12-04 that such conversions circumvent YouTube's protection and recommended a purchased download; the owner explicitly decided to use this file anyway. Used for analysis only, never published.",
-    "musicalMaterial": "Chords and bass of the bridge + final chorus, re-synthesised; no melody, no original audio in the video.",
+    "musicalMaterial": "Chords and bass of the final chorus and the ending, re-synthesised; no melody, no original audio in the video.",
     "images": "none",
     "risk": "Source of the analysis audio is likely not lawful (stream conversion). Reconstructed chords of a current hit can still be relevant under copyright; platforms may flag or mute. No legal clearance.",
     "note": "fill in before publishing; no automatic legal clearance"
+  },
+  "arrangement": {
+    "bars": [
+      [
+        18,
+        33
+      ],
+      [
+        18,
+        33
+      ],
+      [
+        34,
+        37
+      ]
+    ],
+    "labels": [
+      "chorus (1/2)",
+      "chorus (2/2)",
+      "ending"
+    ],
+    "set": "2026-12-04T06:50:04+00:00"
   }
 }

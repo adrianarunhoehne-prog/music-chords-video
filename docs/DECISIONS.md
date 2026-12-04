@@ -87,6 +87,14 @@ repeated bar is still scored against the audio. A hand-made arrangement takes pr
 app. An owner decision for one reference ("the app is right") carries over to a higher-precedence reference
 only where both show exactly the same chord; where they differ, the owner decides again.
 
+Bar-plan arrangement (`lbe arrange <id> --bars 18-33,18-33,34-37`): when the owner wants the episode to
+start at a later section and a whole-number repeat of the excerpt does not fit 61–70 s, bar ranges of the
+analysed excerpt are played in order. Chords and their evidence are copied from the bars they come from;
+every range is whole bars (a range cut by the end of the excerpt holds its last chord to the bar line). The
+plan is stored in episode.json `arrangement` and survives re-arranging; each section records its source
+time (`sourceStart`/`sourceEnd`), so the chord chart and the comparison show the original song time and
+`lbe compare` joins the original audio in the same bar order.
+
 Listening check by the owner (`lbe compare`): original excerpt and reconstruction played together (and
 left/right for headphones) with bar, song time and chord on screen. These files contain the original audio, so
 they are written to the git-ignored build/review/, labelled INTERN on screen, never packaged or exported, and

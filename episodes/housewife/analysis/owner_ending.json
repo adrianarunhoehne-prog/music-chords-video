@@ -1,0 +1,47 @@
+{
+ "source": {
+  "kind": "owner statement (2026-12-04): the ending keeps the chorus progression; replaces the app's Emaj7 | G#m->C#7 | G#m7 | G#m7 in excerpt bars 34-37",
+  "date": "2026-12-04",
+  "quote": "Und am Ende wechselt das ja nochmal zu C Sharp Moll. Das ist falsch, das bleibt einfach die gleiche Chord Progression wie in der Chorus am Ende.",
+  "reading": "'C Sharp' at the end = the app's C#7 on beat 4 of bar 35 (the only C# chord in the ending); the chorus progression is the Hooktheory phrase Emaj7 | G#m7 | F# | F# (excerpt bars 22-25 and 30-33). The C#m7 inside the chorus (bar 27, Hooktheory + audio) is not changed by this statement."
+ },
+ "format": "manual-chords-v1",
+ "key": "G# minor",
+ "tonic": "G#",
+ "mode": "minor",
+ "chords": [
+  {
+   "startBeat": 0.0,
+   "durationBeats": 4.0,
+   "symbol": "Emaj7",
+   "roman": "VImaj7",
+   "rest": false,
+   "unsupported": []
+  },
+  {
+   "startBeat": 4.0,
+   "durationBeats": 4.0,
+   "symbol": "G#m7",
+   "roman": "i7",
+   "rest": false,
+   "unsupported": []
+  },
+  {
+   "startBeat": 8.0,
+   "durationBeats": 4.0,
+   "symbol": "F#",
+   "roman": "VII",
+   "rest": false,
+   "unsupported": []
+  },
+  {
+   "startBeat": 12.0,
+   "durationBeats": 4.0,
+   "symbol": "F#",
+   "roman": "VII",
+   "rest": false,
+   "unsupported": []
+  }
+ ],
+ "lengthBeats": 16.0
+}

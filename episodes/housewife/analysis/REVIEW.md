@@ -131,8 +131,29 @@ is approved. The owner has not reviewed it yet.
 - Reconstruction v3: audio QA WARNING (clicks = re-entries after the stops at 30.76 s and 59.63 s; loop seam
   −2.7 dB); all other checks PASS. Comparison videos v3 (INTERN) sent to the owner.
 
+## Owner decision: the video starts at the chorus (2026-12-04)
+- The owner wrote: "Okay, ich will das Video doch nur so machen, dass es bei der Chorus anfängt und das soll auch
+  schon länger als 1 Minute sein, das Video."
+  - From the chorus (2:52.6) to the end of the song is only 20 bars = 36.1 s, and the chorus twice is 57.7 s.
+  - So the loop is: chorus (bars 18–33), chorus again (bars 18–33), ending (bars 34–37) = 36 bars = **64.96 s**
+    (`lbe arrange housewife --bars 18-33,18-33,34-37`). The end leads back into the start of the chorus. The bridge
+    stays in the analysis but is not in the video.
+- The owner also wrote: "Und am Ende wechselt das ja nochmal zu C Sharp Moll. Das ist falsch, das bleibt einfach die
+  gleiche Chord Progression wie in der Chorus am Ende."
+  - Read as: the C♯7 the app showed on beat 4 of bar 35 (the only C♯ chord in the ending). The ending is now the
+    chorus phrase **Emaj7 | G♯m7 | F♯ | F♯**, approved by the owner (`analysis/owner_ending.json`).
+  - Audio: in bars 36–37 all three tones of F♯ (F♯ A♯ C♯) are among the strongest; the G♯ of the app's G♯m7 was
+    not. The bass there reads A♯/D♯, so the level is low (the bass is not the root, but it is not a conflict).
+  - The C♯m7 inside the chorus (bar 27 of the excerpt, 3:08.9) is not changed: Hooktheory and the audio (C♯ bass)
+    both show it. The owner is asked whether they meant that one.
+- music.json revision 3: 32 chords, 64.96 s. 14 verified, 4 approved (the ending), 14 waiting for the owner's OK
+  (the Hooktheory chords, now twice each). The bridge decisions (tutorial) are kept in the analysis.
+- Reconstruction v4: audio QA WARNING. The clicks are the re-entries after the stop at the end of each chorus,
+  at 28.89 s and 57.76 s. The loop seam is now PASS. All other checks PASS.
+- Comparison videos v4 (INTERN): the original is cut and joined in the same bar order; its alignment was checked by
+  correlating it with the excerpt (1.00, 1.00, 0.996).
+
 ## What is needed before approval
-1. The owner listens to the v3 comparison and confirms the bridge as in the tutorial (bars 3, 4, 16) and the
-   chorus as in Hooktheory (bars 18, 21, 27), or names the bars that clash.
-2. The owner confirms that the tutorial plays E – G♯m – F♯ – F♯ in all four rounds, also at the start.
-3. Explicit approval of the analysis (phase 5), with name.
+1. The owner listens to the v4 comparison. They confirm the chorus as in Hooktheory: bar 1 (Emaj7, the app said
+   G♯m), bar 4 (D♯7 on beats 3–4) and bar 10 (C♯m7, 3:08.9; the app said E). Or they name the bars that clash.
+2. Explicit approval of the analysis (phase 5), with name.

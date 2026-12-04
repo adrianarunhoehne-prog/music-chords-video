@@ -4597,10 +4597,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 113,
-          "screenshot": "IMG_0508"
+          "reference": "owner",
+          "description": "owner statement (2026-12-04): the ending keeps the chorus progression; replaces the app's Emaj7 | G#m->C#7 | G#m7 | G#m7 in excerpt bars 34-37",
+          "otherReference": [
+            "Emaj7"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -4627,29 +4628,30 @@
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 113 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: medium)"
+        "notes": "owner reference vs audio; app showed Emaj7; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: medium, app showed the same chord)"
       },
       "notes": ""
     },
     {
       "id": "c032",
       "start": 61.421383,
-      "end": 62.774767,
+      "end": 63.225895,
       "startBeat": 136.0,
-      "endBeat": 139.0,
+      "endBeat": 140.0,
       "bar": 34,
       "beatInBar": 5.0,
-      "symbol": "G#m",
-      "display": "G♯m",
+      "symbol": "G#m7",
+      "display": "G♯m7",
       "root": "G#",
       "bass": "G#",
-      "quality": "min",
-      "qualityName": "minor",
+      "quality": "min7",
+      "qualityName": "minor seventh",
       "inversion": 0,
       "pitchClasses": [
         8,
         11,
-        3
+        3,
+        6
       ],
       "tones": [
         {
@@ -4666,10 +4668,15 @@
           "interval": "5",
           "role": "fifth",
           "name": "D#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "F#"
         }
       ],
       "function": {
-        "roman": "i",
+        "roman": "i7",
         "function": "tonic",
         "diatonic": true,
         "borrowed": false,
@@ -4714,304 +4721,6 @@
         },
         {
           "voiceId": "v3",
-          "midi": 68,
-          "name": "G#4",
-          "display": "G♯4",
-          "octave": 4,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 71,
-          "name": "B4",
-          "display": "B4",
-          "octave": 4,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        }
-      ],
-      "voicingClassification": "reconstructed_voicing",
-      "classification": "detected_chord",
-      "sources": [
-        {
-          "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 114,
-          "screenshot": "IMG_0508"
-        },
-        {
-          "type": "audio_evidence",
-          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
-          "audioBass": [
-            "B",
-            "C"
-          ],
-          "topTreble": [
-            "B",
-            "G#",
-            "D#",
-            "A#",
-            "C#"
-          ]
-        }
-      ],
-      "alternatives": [],
-      "confidence": {
-        "level": "low",
-        "basis": "cross-check: external chord G#m; audio bass B/C (CQT B share 0.255, pYIN C); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
-        "score": null,
-        "calibrated": false
-      },
-      "verification": {
-        "status": "approved",
-        "notes": "app bar 114 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
-      },
-      "notes": ""
-    },
-    {
-      "id": "c033",
-      "start": 62.774767,
-      "end": 63.225895,
-      "startBeat": 139.0,
-      "endBeat": 140.0,
-      "bar": 35,
-      "beatInBar": 4.0,
-      "symbol": "C#7",
-      "display": "C♯7",
-      "root": "C#",
-      "bass": "C#",
-      "quality": "dom7",
-      "qualityName": "dominant seventh",
-      "inversion": 0,
-      "pitchClasses": [
-        1,
-        5,
-        8,
-        11
-      ],
-      "tones": [
-        {
-          "interval": "1",
-          "role": "root",
-          "name": "C#"
-        },
-        {
-          "interval": "3",
-          "role": "third",
-          "name": "E#"
-        },
-        {
-          "interval": "5",
-          "role": "fifth",
-          "name": "G#"
-        },
-        {
-          "interval": "b7",
-          "role": "seventh",
-          "name": "B"
-        }
-      ],
-      "function": {
-        "roman": "IV7",
-        "function": "subdominant",
-        "diatonic": false,
-        "borrowed": false,
-        "borrowedFrom": null,
-        "secondaryDominant": "V/VII",
-        "status": "secondary dominant (V/VII)",
-        "inversionName": "root position"
-      },
-      "voicing": [
-        {
-          "voiceId": "bass",
-          "midi": 37,
-          "name": "C#2",
-          "display": "C♯2",
-          "octave": 2,
-          "role": "root",
-          "velocity": 96,
-          "commonTone": false,
-          "movement": -7
-        },
-        {
-          "voiceId": "v1",
-          "midi": 59,
-          "name": "B3",
-          "display": "B3",
-          "octave": 3,
-          "role": "seventh",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v2",
-          "midi": 65,
-          "name": "E#4",
-          "display": "E♯4",
-          "octave": 4,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
-        },
-        {
-          "voiceId": "v3",
-          "midi": 68,
-          "name": "G#4",
-          "display": "G♯4",
-          "octave": 4,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v4",
-          "midi": 73,
-          "name": "C#5",
-          "display": "C♯5",
-          "octave": 5,
-          "role": "root",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": 2
-        }
-      ],
-      "voicingClassification": "reconstructed_voicing",
-      "classification": "detected_chord",
-      "sources": [
-        {
-          "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 114,
-          "screenshot": "IMG_0508"
-        },
-        {
-          "type": "audio_evidence",
-          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
-          "audioBass": [
-            "B",
-            "C"
-          ],
-          "topTreble": [
-            "G#",
-            "B",
-            "D#",
-            "A#",
-            "C"
-          ]
-        }
-      ],
-      "alternatives": [],
-      "confidence": {
-        "level": "low",
-        "basis": "cross-check: external chord C#7; audio bass B/C (CQT B share 0.3, pYIN C); root votes 0/2; third present; chord tones in top 5: 0.33; extensions confirmed",
-        "score": null,
-        "calibrated": false
-      },
-      "verification": {
-        "status": "approved",
-        "notes": "app bar 114 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
-      },
-      "notes": ""
-    },
-    {
-      "id": "c034",
-      "start": 63.225895,
-      "end": 65.030406,
-      "startBeat": 140.0,
-      "endBeat": 144.0,
-      "bar": 36,
-      "beatInBar": 1.0,
-      "symbol": "G#m7",
-      "display": "G♯m7",
-      "root": "G#",
-      "bass": "G#",
-      "quality": "min7",
-      "qualityName": "minor seventh",
-      "inversion": 0,
-      "pitchClasses": [
-        8,
-        11,
-        3,
-        6
-      ],
-      "tones": [
-        {
-          "interval": "1",
-          "role": "root",
-          "name": "G#"
-        },
-        {
-          "interval": "b3",
-          "role": "third",
-          "name": "B"
-        },
-        {
-          "interval": "5",
-          "role": "fifth",
-          "name": "D#"
-        },
-        {
-          "interval": "b7",
-          "role": "seventh",
-          "name": "F#"
-        }
-      ],
-      "function": {
-        "roman": "i7",
-        "function": "tonic",
-        "diatonic": true,
-        "borrowed": false,
-        "borrowedFrom": null,
-        "secondaryDominant": null,
-        "status": "diatonic",
-        "inversionName": "root position"
-      },
-      "voicing": [
-        {
-          "voiceId": "bass",
-          "midi": 44,
-          "name": "G#2",
-          "display": "G♯2",
-          "octave": 2,
-          "role": "root",
-          "velocity": 96,
-          "commonTone": false,
-          "movement": 7
-        },
-        {
-          "voiceId": "v1",
-          "midi": 59,
-          "name": "B3",
-          "display": "B3",
-          "octave": 3,
-          "role": "third",
-          "velocity": 84,
-          "commonTone": true,
-          "movement": 0
-        },
-        {
-          "voiceId": "v2",
-          "midi": 63,
-          "name": "D#4",
-          "display": "D♯4",
-          "octave": 4,
-          "role": "fifth",
-          "velocity": 84,
-          "commonTone": false,
-          "movement": -2
-        },
-        {
-          "voiceId": "v3",
           "midi": 66,
           "name": "F#4",
           "display": "F♯4",
@@ -5029,8 +4738,8 @@
           "octave": 4,
           "role": "third",
           "velocity": 84,
-          "commonTone": false,
-          "movement": -2
+          "commonTone": true,
+          "movement": 0
         }
       ],
       "voicingClassification": "reconstructed_voicing",
@@ -5038,10 +4747,156 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 115,
-          "screenshot": "IMG_0508"
+          "reference": "owner",
+          "description": "owner statement (2026-12-04): the ending keeps the chorus progression; replaces the app's Emaj7 | G#m->C#7 | G#m7 | G#m7 in excerpt bars 34-37",
+          "otherReference": [
+            "G#m",
+            "C#7"
+          ]
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "B",
+            "C"
+          ],
+          "topTreble": [
+            "G#",
+            "B",
+            "D#",
+            "A#",
+            "C#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "low",
+        "basis": "cross-check: external chord G#m7; audio bass B/C (CQT B share 0.267, pYIN C); root votes 0/2; third present; chord tones in top 5: 0.67; extensions NOT confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "approved",
+        "notes": "owner reference vs audio; app showed G#m, C#7; owner decision 2026-12-04: \"Und am Ende wechselt das ja nochmal zu C Sharp Moll. Das ist falsch, das bleibt einfach die gleiche Chord Progression wie in der Chorus am Ende.\" (audio agreement: low)"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c033",
+      "start": 63.225895,
+      "end": 65.030406,
+      "startBeat": 140.0,
+      "endBeat": 144.0,
+      "bar": 36,
+      "beatInBar": 1.0,
+      "symbol": "F#",
+      "display": "F♯",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        10,
+        1
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        }
+      ],
+      "function": {
+        "roman": "bVII",
+        "function": "chromatic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 42,
+          "name": "F#2",
+          "display": "F♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 66,
+          "name": "F#4",
+          "display": "F♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "owner",
+          "description": "owner statement (2026-12-04): the ending keeps the chorus progression; replaces the app's Emaj7 | G#m->C#7 | G#m7 | G#m7 in excerpt bars 34-37",
+          "otherReference": [
+            "G#m7"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -5062,62 +4917,56 @@
       "alternatives": [],
       "confidence": {
         "level": "low",
-        "basis": "cross-check: external chord G#m7; audio bass A#/D# (CQT A# share 0.339, pYIN D#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass A#/D# (CQT A# share 0.339, pYIN D#); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 115 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
+        "notes": "owner reference vs audio; app showed G#m7; owner decision 2026-12-04: \"Und am Ende wechselt das ja nochmal zu C Sharp Moll. Das ist falsch, das bleibt einfach die gleiche Chord Progression wie in der Chorus am Ende.\" (audio agreement: low)"
       },
       "notes": ""
     },
     {
-      "id": "c035",
+      "id": "c034",
       "start": 65.030406,
       "end": 66.767007,
       "startBeat": 144.0,
       "endBeat": 147.8495,
       "bar": 37,
       "beatInBar": 1.0,
-      "symbol": "G#m7",
-      "display": "G♯m7",
-      "root": "G#",
-      "bass": "G#",
-      "quality": "min7",
-      "qualityName": "minor seventh",
+      "symbol": "F#",
+      "display": "F♯",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj",
+      "qualityName": "major",
       "inversion": 0,
       "pitchClasses": [
-        8,
-        11,
-        3,
-        6
+        6,
+        10,
+        1
       ],
       "tones": [
         {
           "interval": "1",
           "role": "root",
-          "name": "G#"
+          "name": "F#"
         },
         {
-          "interval": "b3",
+          "interval": "3",
           "role": "third",
-          "name": "B"
+          "name": "A#"
         },
         {
           "interval": "5",
           "role": "fifth",
-          "name": "D#"
-        },
-        {
-          "interval": "b7",
-          "role": "seventh",
-          "name": "F#"
+          "name": "C#"
         }
       ],
       "function": {
-        "roman": "i7",
-        "function": "tonic",
+        "roman": "bVII",
+        "function": "chromatic",
         "diatonic": true,
         "borrowed": false,
         "borrowedFrom": null,
@@ -5128,9 +4977,9 @@
       "voicing": [
         {
           "voiceId": "bass",
-          "midi": 44,
-          "name": "G#2",
-          "display": "G♯2",
+          "midi": 42,
+          "name": "F#2",
+          "display": "F♯2",
           "octave": 2,
           "role": "root",
           "velocity": 96,
@@ -5139,9 +4988,9 @@
         },
         {
           "voiceId": "v1",
-          "midi": 59,
-          "name": "B3",
-          "display": "B3",
+          "midi": 58,
+          "name": "A#3",
+          "display": "A♯3",
           "octave": 3,
           "role": "third",
           "velocity": 84,
@@ -5150,9 +4999,9 @@
         },
         {
           "voiceId": "v2",
-          "midi": 63,
-          "name": "D#4",
-          "display": "D♯4",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
           "octave": 4,
           "role": "fifth",
           "velocity": 84,
@@ -5165,18 +5014,18 @@
           "name": "F#4",
           "display": "F♯4",
           "octave": 4,
-          "role": "seventh",
+          "role": "root",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
         },
         {
           "voiceId": "v4",
-          "midi": 71,
-          "name": "B4",
-          "display": "B4",
-          "octave": 4,
-          "role": "third",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "fifth",
           "velocity": 84,
           "commonTone": true,
           "movement": 0
@@ -5187,10 +5036,11 @@
       "sources": [
         {
           "type": "external_reference",
-          "reference": "app",
-          "description": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
-          "appBar": 116,
-          "screenshot": "IMG_0508"
+          "reference": "owner",
+          "description": "owner statement (2026-12-04): the ending keeps the chorus progression; replaces the app's Emaj7 | G#m->C#7 | G#m7 | G#m7 in excerpt bars 34-37",
+          "otherReference": [
+            "G#m7"
+          ]
         },
         {
           "type": "audio_evidence",
@@ -5211,13 +5061,13 @@
       "alternatives": [],
       "confidence": {
         "level": "low",
-        "basis": "cross-check: external chord G#m7; audio bass A#/D# (CQT A# share 0.267, pYIN D#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "basis": "cross-check: external chord F#; audio bass A#/D# (CQT A# share 0.267, pYIN D#); root votes 0/2; third present; chord tones in top 5: 1.00; extensions confirmed",
         "score": null,
         "calibrated": false
       },
       "verification": {
         "status": "approved",
-        "notes": "app bar 116 (IMG_0508) vs audio; owner decision 2026-12-04: \"Die app ist richtig\" (audio agreement: low)"
+        "notes": "owner reference vs audio; app showed G#m7; owner decision 2026-12-04: \"Und am Ende wechselt das ja nochmal zu C Sharp Moll. Das ist falsch, das bleibt einfach die gleiche Chord Progression wie in der Chorus am Ende.\" (audio agreement: low)"
       },
       "notes": ""
     }
@@ -6684,7 +6534,7 @@
       "voiceId": "v1",
       "chordId": "c031",
       "start": 59.616872,
-      "end": 66.767007,
+      "end": 63.225895,
       "midi": 59,
       "name": "B3",
       "display": "B3",
@@ -6698,7 +6548,7 @@
       "voiceId": "v2",
       "chordId": "c031",
       "start": 59.616872,
-      "end": 62.774767,
+      "end": 63.225895,
       "midi": 63,
       "name": "D#4",
       "display": "D♯4",
@@ -6712,7 +6562,7 @@
       "voiceId": "v3",
       "chordId": "c031",
       "start": 59.616872,
-      "end": 63.225895,
+      "end": 61.421383,
       "midi": 68,
       "name": "G#4",
       "display": "G♯4",
@@ -6726,7 +6576,7 @@
       "voiceId": "v4",
       "chordId": "c031",
       "start": 59.616872,
-      "end": 62.774767,
+      "end": 63.225895,
       "midi": 71,
       "name": "B4",
       "display": "B4",
@@ -6740,7 +6590,7 @@
       "voiceId": "bass",
       "chordId": "c032",
       "start": 61.421383,
-      "end": 62.774767,
+      "end": 63.225895,
       "midi": 44,
       "name": "G#2",
       "display": "G♯2",
@@ -6751,79 +6601,9 @@
     },
     {
       "id": "n0110",
-      "voiceId": "bass",
-      "chordId": "c033",
-      "start": 62.774767,
-      "end": 63.225895,
-      "midi": 37,
-      "name": "C#2",
-      "display": "C♯2",
-      "velocity": 96,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0111",
-      "voiceId": "v2",
-      "chordId": "c033",
-      "start": 62.774767,
-      "end": 63.225895,
-      "midi": 65,
-      "name": "E#4",
-      "display": "E♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0112",
-      "voiceId": "v4",
-      "chordId": "c033",
-      "start": 62.774767,
-      "end": 63.225895,
-      "midi": 73,
-      "name": "C#5",
-      "display": "C♯5",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0113",
-      "voiceId": "bass",
-      "chordId": "c034",
-      "start": 63.225895,
-      "end": 65.030406,
-      "midi": 44,
-      "name": "G#2",
-      "display": "G♯2",
-      "velocity": 96,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0114",
-      "voiceId": "v2",
-      "chordId": "c034",
-      "start": 63.225895,
-      "end": 66.767007,
-      "midi": 63,
-      "name": "D#4",
-      "display": "D♯4",
-      "velocity": 84,
-      "classification": "reconstructed_voicing",
-      "tiedFromPrevious": false,
-      "articulation": "sustain"
-    },
-    {
-      "id": "n0115",
       "voiceId": "v3",
-      "chordId": "c034",
-      "start": 63.225895,
+      "chordId": "c032",
+      "start": 61.421383,
       "end": 66.767007,
       "midi": 66,
       "name": "F#4",
@@ -6834,28 +6614,70 @@
       "articulation": "sustain"
     },
     {
-      "id": "n0116",
-      "voiceId": "v4",
-      "chordId": "c034",
+      "id": "n0111",
+      "voiceId": "bass",
+      "chordId": "c033",
+      "start": 63.225895,
+      "end": 65.030406,
+      "midi": 42,
+      "name": "F#2",
+      "display": "F♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0112",
+      "voiceId": "v1",
+      "chordId": "c033",
       "start": 63.225895,
       "end": 66.767007,
-      "midi": 71,
-      "name": "B4",
-      "display": "B4",
+      "midi": 58,
+      "name": "A#3",
+      "display": "A♯3",
       "velocity": 84,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
       "articulation": "sustain"
     },
     {
-      "id": "n0117",
+      "id": "n0113",
+      "voiceId": "v2",
+      "chordId": "c033",
+      "start": 63.225895,
+      "end": 66.767007,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0114",
+      "voiceId": "v4",
+      "chordId": "c033",
+      "start": 63.225895,
+      "end": 66.767007,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0115",
       "voiceId": "bass",
-      "chordId": "c035",
+      "chordId": "c034",
       "start": 65.030406,
       "end": 66.767007,
-      "midi": 44,
-      "name": "G#2",
-      "display": "G♯2",
+      "midi": 42,
+      "name": "F#2",
+      "display": "F♯2",
       "velocity": 96,
       "classification": "reconstructed_voicing",
       "tiedFromPrevious": false,
@@ -6880,9 +6702,9 @@
     },
     {
       "revision": 2,
-      "date": "2026-12-04T06:40:25+00:00",
+      "date": "2026-12-04T06:49:56+00:00",
       "author": "lbe.crosscheck",
-      "change": "35 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (28.94-30.74 s, 58.38-59.62 s: no chord); owner decisions applied"
+      "change": "34 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (28.94-30.74 s, 58.38-59.62 s: no chord); owner decisions applied"
     }
   ]
 }

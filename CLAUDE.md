@@ -42,7 +42,8 @@ lbe new <id> --artist A --title T --section "chorus"     # phase 1 (owner gives 
 lbe import <id> <file> --start S --end E                 # phase 2 (read-only copy + sha256)
 lbe analyze <id>                                         # phases 3–4 -> analysis/ANALYSIS_REPORT.md;
                                                          # excerpt auto-repeated to a 61–70 s loop
-                                                         # (lbe arrange <id> [--repeats N] to redo)
+                                                         # (lbe arrange <id> [--repeats N] to redo;
+                                                         #  --bars 18-33,18-33,34-37 plays bar ranges)
 #   real mixes: record an external chord reference (owner screenshots of a chart/app) in
 #   analysis/crosscheck.json, then `lbe crosscheck <id>` scores it bar by bar against the audio
 #   -> analysis/CROSSCHECK.md + music.json (conflicts stay conflicts; the owner decides).

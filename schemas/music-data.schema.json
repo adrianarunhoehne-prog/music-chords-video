@@ -80,7 +80,10 @@
         "properties": {
           "id": {"type": "string"}, "label": {"type": "string"},
           "start": {"type": "number", "minimum": 0}, "end": {"type": "number"},
-          "arrangement": {"type": "string"}
+          "arrangement": {"type": "string"},
+          "sourceStart": {"type": "number", "description": "time in the analysed excerpt this section is taken from (lbe arrange --bars)"},
+          "sourceEnd": {"type": "number"},
+          "sourceBars": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2}
         }
       }
     },

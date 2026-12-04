@@ -7,7 +7,7 @@ from pathlib import Path
 
 STATUS_COLOURS = {"verified": "#2E7D5B", "approved": "#8A6D1F", "review": "#2F5D8A", "none": "#1A1A1D"}
 LEGEND = [("verified", "Zwei Quellen stimmen überein (bestätigt)"),
-          ("approved", "App-Akkord nach deiner Entscheidung"),
+          ("approved", "Von dir entschieden (App bzw. deine Angabe)"),
           ("review", "Tutorial/Hooktheory – braucht dein OK"),
           ("none", "kein Akkord (Pause / Stopp)")]
 
@@ -57,6 +57,8 @@ def chord_chart(music: dict, out: Path, *, song_start: float, title: str, bar_la
     ax.text(0, -0.55, f"{bpm:g} BPM · {key_text} · {nbars} Takte = {dur:.1f} s · Zeit = Stelle im Original".replace(".", ","),
             color="#AAA", fontsize=9.5)
     labels = {int(k): v for k, v in (bar_labels or {}).items()}
+    from .arrangement import bar_sources
+    srcs = {b["bar"]: b for b in bar_sources(music)}      # original song time (and bar) of each bar
     for k in range(1, nbars + 1):
         r, col = divmod(k - 1, 4)
         x, y = col, r + 0.1
@@ -65,7 +67,8 @@ def chord_chart(music: dict, out: Path, *, song_start: float, title: str, bar_la
         kind = "none" if not kinds else ("review" if "review" in kinds else "approved" if "approved" in kinds else "verified")
         ax.add_patch(FancyBboxPatch((x + 0.04, y + 0.06), 0.92, 0.8, boxstyle="round,pad=0,rounding_size=0.06",
                                     fc=STATUS_COLOURS[kind], ec="none"))
-        mm, ss = divmod(song_start + off + (k - 1) * bar, 60)
+        src = srcs.get(k, {"sourceStart": off + (k - 1) * bar, "sourceBar": None})
+        mm, ss = divmod(song_start + src["sourceStart"], 60)
         ax.text(x + 0.1, y + 0.22, f"{k} · {int(mm)}:{ss:04.1f}", color="#DDD", fontsize=7.2)
         label = " → ".join(i[0] for i in items) if items else "–  (Pause)"
         ax.text(x + 0.1, y + 0.56, label, color="#FFF", fontsize=13 if len(label) < 8 else 10.5 if len(label) < 14 else 8.5,
@@ -73,8 +76,9 @@ def chord_chart(music: dict, out: Path, *, song_start: float, title: str, bar_la
         diff = [f"App: {', '.join(i[2])}" for i in items if i[2] and i[1] == "review"]
         if diff:
             ax.text(x + 0.1, y + 0.78, diff[0], color="#BFD7F0", fontsize=6.6)
-        if k in labels:
-            ax.text(x + 0.92, y + 0.22, labels[k], color="#FFD27A", fontsize=6.8, ha="right")
+        lab = labels.get(src["sourceBar"] if src["sourceBar"] is not None else k)
+        if lab:
+            ax.text(x + 0.92, y + 0.22, lab, color="#FFD27A", fontsize=6.8, ha="right")
     for i, (kind, text) in enumerate(LEGEND):
         yy = rows + 0.35 + i * 0.3
         ax.add_patch(FancyBboxPatch((0.06, yy - 0.1), 0.2, 0.2, boxstyle="round,pad=0,rounding_size=0.04",

@@ -87,4 +87,4 @@ Reply with an explicit approval (or corrections). Claude then runs `lbe approve-
 
 ## Episode length
 
-The analysed excerpt (66.77 s) is repeated 1× into a 66.77 s seamless loop (the episode length). Chords, classifications and confidence are unchanged; voicings are re-optimised so the loop seam is voiced like every other chord change. The excerpt itself is kept in `analysis/music.excerpt.json`.
+Bars 18–33, 18–33, 34–37 of the analysed excerpt are played in this order as a 64.96 s seamless loop (the episode length; plan in episode.json `arrangement`). Chords, classifications and confidence are copied from those bars; voicings are re-optimised so the loop seam is voiced like every other chord change.

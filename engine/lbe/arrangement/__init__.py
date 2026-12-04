@@ -301,3 +301,91 @@ def arrange_loop(music: dict, *, repeats: int | None = None, target: float = 66.
     if "confidence" in tempo:
         meta["tempoConfidence"] = tempo["confidence"]
     return build_from_segments(segs, meta=meta, loop=True)
+
+
+def parse_bar_plan(text: str) -> list[tuple[int, int]]:
+    """'18-33,18-33,34-37' -> [(18, 33), (18, 33), (34, 37)] (bars of the analysed excerpt, inclusive)."""
+    plan = []
+    for part in text.replace(" ", "").split(","):
+        f, _, l = part.partition("-")
+        plan.append((int(f), int(l or f)))
+    if not plan or any(f < 1 or l < f for f, l in plan):
+        raise ValueError(f"bar plan '{text}': use ranges like 18-33,18-33,34-37")
+    return plan
+
+
+def arrange_bars(music: dict, plan: list[tuple[int, int]], *, labels: list[str] | None = None, lo: float = 61.0,
+                 hi: float = 70.0, date: str = "") -> dict:
+    """Analysed excerpt -> seamless loop played from bar ranges of the excerpt (e.g. the chorus
+    twice, then the ending). Like `arrange_loop`, nothing new is added: chords, classifications,
+    confidence and verification are copied from the bars they come from. Every range is whole bars;
+    a range cut short by the end of the excerpt is padded to its full bar length by holding its
+    last chord. Each section records the excerpt time it comes from (`sourceStart`/`sourceEnd`),
+    so charts and listening checks can show the original song time."""
+    if music["timebase"].get("loop"):
+        raise ValueError("music.json is already a loop; arrange works on an analysed excerpt")
+    tempo, key = music["tempo"], music["key"]
+    bar, off, d = 240.0 / tempo["bpm"], float(tempo.get("offsetSec", 0.0)), float(music["timebase"]["durationSec"])
+    nbars = int(round((d - off) / bar + 0.49))
+    base = segments_from_music(music)
+    segs, sections, t = [], [], 0.0
+    for i, (f, l) in enumerate(plan):
+        if l > nbars:
+            raise ValueError(f"bar {l} is outside the excerpt (bars 1–{nbars})")
+        a, b_full = off + (f - 1) * bar, off + l * bar
+        b = min(b_full, d)
+        part = []
+        for sg in base:
+            x, y = max(sg.start, a), min(sg.end, b)
+            if y - x > 0.05:
+                part.append(replace(sg, start=round(t + x - a, 6), end=round(t + y - a, 6)))
+        if part and b < b_full and abs(part[-1].end - (t + b - a)) < 1e-3:
+            part[-1] = replace(part[-1], end=round(t + b_full - a, 6))   # hold the last chord to the bar line
+        segs += part
+        sections.append({"id": f"s{i + 1}", "label": labels[i] if labels and i < len(labels) else f"bars {f}-{l}",
+                         "start": round(t, 6), "end": round(t + b_full - a, 6), "arrangement": "sustain",
+                         "sourceStart": round(a, 6), "sourceEnd": round(b, 6), "sourceBars": [f, l]})
+        t += b_full - a
+    if not lo - 1e-6 <= t <= hi + 1e-6:
+        raise ValueError(f"the bar plan gives {t:.2f} s ({round(t / bar)} bars); it must be {lo:.0f}–{hi:.0f} s "
+                         f"= {int(-(-lo // bar))}–{int(hi // bar)} bars at {tempo['bpm']:g} BPM")
+    plan_txt = ", ".join(f"{f}-{l}" for f, l in plan)
+    rev = int(music.get("revision", 1)) + 1
+    src = dict(music.get("source", {"type": "manual"}))
+    src["description"] = f"bars {plan_txt} of the analysed excerpt played as a seamless loop (lbe arrange --bars)"
+    meta = {
+        "id": music["id"], "title": music.get("title", music["id"]), "kind": music.get("kind", "song"),
+        "revision": rev, "source": src, "sampleRate": music["timebase"].get("sampleRate", 48000),
+        "key": f"{key['tonic']} {key['mode']}", "keySource": key.get("source", "analysis"),
+        "bpm": tempo["bpm"], "beatsPerBar": tempo["beatsPerBar"], "offsetSec": 0.0,
+        "tempoSource": tempo.get("source", "analysis"), "durationSec": round(t, 6), "sections": sections,
+        "history": list(music.get("history", [])) + [{
+            "revision": rev, "date": date, "author": "lbe.arrange",
+            "change": f"bars {plan_txt} of the excerpt as a {t:.3f} s seamless loop; chords, classifications and "
+                      "confidence unchanged; voicings re-optimised cyclically"}],
+    }
+    if "confidence" in key:
+        meta["keyConfidence"] = key["confidence"]
+    if "confidence" in tempo:
+        meta["tempoConfidence"] = tempo["confidence"]
+    return build_from_segments(segs, meta=meta, loop=True)
+
+
+def bar_sources(music: dict) -> list[dict]:
+    """Each bar of music.json -> where it comes from in the analysed excerpt
+    ({bar, start, sourceStart, sourceBar}); without a bar plan the excerpt time is the time itself."""
+    tempo = music["tempo"]
+    bar, off, d = 240.0 / tempo["bpm"], float(tempo.get("offsetSec", 0.0)), float(music["timebase"]["durationSec"])
+    secs = [s for s in music.get("sections") or [] if "sourceStart" in s]
+    out, k, t = [], 1, off
+    while t < d - 1e-3:
+        s = next((s for s in secs if s["start"] - 1e-6 <= t < s["end"] - 1e-6), None)
+        if s:
+            src = s["sourceStart"] + (t - s["start"])
+            sb = s["sourceBars"][0] + int(round((t - s["start"]) / bar))
+        else:
+            src, sb = t, None
+        out.append({"bar": k, "start": round(t, 6), "sourceStart": round(src, 6), "sourceBar": sb,
+                    "sectionStart": bool(s) and abs(t - s["start"]) < 1e-6})
+        k, t = k + 1, t + bar
+    return out

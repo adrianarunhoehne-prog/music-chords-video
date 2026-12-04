@@ -6,6 +6,8 @@ Reference `tutorial` (4× its cycle), from excerpt bar 1: owner screenshots of t
 
 Reference `hooktheory`, from excerpt bar 18: Hooktheory clipboard export pasted by the owner (TheoryTab data: a human transcription; section label and page not yet confirmed). Replaces the app's chords in the time it covers (human transcription); the app's chords are listed for comparison
 
+Reference `owner`, from excerpt bar 34: owner statement (2026-12-04): the ending keeps the chorus progression; replaces the app's Emaj7 | G#m->C#7 | G#m7 | G#m7 in excerpt bars 34-37. The owner's statement; replaces the app's chords in the ending (bars 34-37)
+
 Each external chord is scored against the audio of its bar (bass by CQT chroma and pYIN, third and chord tones from the treble chroma). Levels are rule-based agreement levels, not probabilities. **Nothing here is approved**; the owner decides at the analysis approval.
 
 | Bar | Ref (app bar) | Song time | External | Other ref | Audio bass | Strongest treble | 3rd | Tones | Ext | Level |
@@ -40,16 +42,17 @@ Each external chord is scored against the audio of its bar (bass by CQT chroma a
 | 30 | hooktheory | 3:14.3 | Emaj7 | E | E | D# B E G# D | yes | 1.00 | yes | **high** |
 | 31 | hooktheory | 3:16.1 | G#m7 | G#m | G# | D# B G# E D | yes | 0.67 | NO | **medium** |
 | 32 | hooktheory | 3:17.9 | F# | F#, F# | F# | C# D# F# A# E | yes | 1.00 | – | **high** |
-| 34 | app (113) | 3:21.5 | Emaj7 | – | F/E | E B G# D# A# | yes | 1.00 | yes | **medium** |
-| 35 | app (114) | 3:23.3 | G#m | – | B/C | B G# D# A# C# | yes | 1.00 | – | **low** |
-| 35 (beat 4) | app (114) | 3:24.7 | C#7 | – | B/C | G# B D# A# C | yes | 0.33 | yes | **low** |
-| 36 | app (115) | 3:25.1 | G#m7 | – | A#/D# | D# F# A# B C# | yes | 0.67 | yes | **low** |
-| 37 | app (116) | 3:26.9 | G#m7 | – | A#/D# | D# F# A# C# B | yes | 0.67 | yes | **low** |
+| 34 | owner | 3:21.5 | Emaj7 | Emaj7 | F/E | E B G# D# A# | yes | 1.00 | yes | **medium** |
+| 35 | owner | 3:23.3 | G#m7 | G#m, C#7 | B/C | G# B D# A# C# | yes | 0.67 | NO | **low** |
+| 36 | owner | 3:25.1 | F# | G#m7 | A#/D# | D# F# A# B C# | yes | 1.00 | – | **low** |
+| 37 | owner | 3:26.9 | F# | G#m7 | A#/D# | D# F# A# C# B | yes | 1.00 | – | **low** |
 
-Summary: 35 chord spans – high 16, medium 6, low 10, conflict 3.
+Summary: 34 chord spans – high 16, medium 6, low 9, conflict 3.
 Excerpt bars without external data (automatic result kept): [17].
 
 Rests in a reference (no chord): 58.38–59.62 s.
 Near-silent bars without reference (no chord, automatic detections dropped): 28.94–30.74 s.
 
 Owner decision 2026-12-04: "Die app ist richtig" – the app's chord is used and marked approved by the owner; the measured agreement level stays as measured (applies to levels: conflict, low, medium).
+
+Owner decision 2026-12-04: "Und am Ende wechselt das ja nochmal zu C Sharp Moll. Das ist falsch, das bleibt einfach die gleiche Chord Progression wie in der Chorus am Ende." – the ending (bars 34-37) is the chorus progression Emaj7 | G#m7 | F# | F#, approved by the owner; the measured agreement level stays as measured (applies to levels: high, medium, low, conflict).

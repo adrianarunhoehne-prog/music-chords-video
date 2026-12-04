@@ -286,8 +286,9 @@ def cmd_analyze(a) -> None:
 def _arrange(ep: Path, *, repeats: int | None) -> bool:
     """Excerpt music.json -> 61–70 s seamless loop (keeps the excerpt in analysis/). The result
     is what the user approves, so the approval covers exactly what is rendered."""
-    from .arrangement import arrange_loop
+    from .arrangement import arrange_bars, arrange_loop
     excerpt_file = ep / "analysis" / "music.excerpt.json"
+    plan = _episode(ep).get("arrangement") if repeats is None else None
     crosschecked = ep / "analysis" / "music.crosschecked.json"
     if crosschecked.exists():
         music = read_json(crosschecked)
@@ -295,8 +296,13 @@ def _arrange(ep: Path, *, repeats: int | None) -> bool:
         music = read_json(excerpt_file) if excerpt_file.exists() else _read(ep, "music.json")
     report = ep / "analysis" / "ANALYSIS_REPORT.md"
     try:
-        looped = arrange_loop(music, repeats=repeats, date=_now())
-        validate_music(looped)
+        if plan:
+            looped = arrange_bars(music, [tuple(r) for r in plan["bars"]], labels=plan.get("labels"), date=_now())
+        else:
+            looped = arrange_loop(music, repeats=repeats, date=_now())
+        errs = validate_music(looped)
+        if errs:
+            raise ValueError("; ".join(errs[:5]))
     except (ValueError, ValidationError) as e:
         msg = f"Not arranged yet: {e}"
         print(f"arrange: {msg}")
@@ -307,10 +313,17 @@ def _arrange(ep: Path, *, repeats: int | None) -> bool:
         write_json(excerpt_file, music)
     write_json(ep / "music.json", looped)
     k = len(looped["sections"])
-    line = (f"The analysed excerpt ({music['timebase']['durationSec']:.2f} s) is repeated {k}× into a "
-            f"{looped['timebase']['durationSec']:.2f} s seamless loop (the episode length). Chords, "
-            "classifications and confidence are unchanged; voicings are re-optimised so the loop seam is "
-            "voiced like every other chord change. The excerpt itself is kept in `analysis/music.excerpt.json`.")
+    if plan:
+        ranges = ", ".join(f"{f}–{l}" for f, l in plan["bars"])
+        line = (f"Bars {ranges} of the analysed excerpt are played in this order as a "
+                f"{looped['timebase']['durationSec']:.2f} s seamless loop (the episode length; plan in episode.json "
+                "`arrangement`). Chords, classifications and confidence are copied from those bars; voicings are "
+                "re-optimised so the loop seam is voiced like every other chord change.")
+    else:
+        line = (f"The analysed excerpt ({music['timebase']['durationSec']:.2f} s) is repeated {k}× into a "
+                f"{looped['timebase']['durationSec']:.2f} s seamless loop (the episode length). Chords, "
+                "classifications and confidence are unchanged; voicings are re-optimised so the loop seam is "
+                "voiced like every other chord change. The excerpt itself is kept in `analysis/music.excerpt.json`.")
     if report.exists():
         text = report.read_text().split("\n## Episode length")[0]
         report.write_text(text.rstrip("\n") + f"\n\n## Episode length\n\n{line}\n")
@@ -318,13 +331,30 @@ def _arrange(ep: Path, *, repeats: int | None) -> bool:
     if episode["status"].get("analysisApproval", {}).get("approved"):
         print("note: the earlier analysis approval no longer matches music.json – the user must approve again")
     _save_episode(ep, episode)
-    print(f"arranged: excerpt × {k} = {looped['timebase']['durationSec']:.3f} s loop, "
+    how = f"bars {', '.join(f'{f}-{l}' for f, l in plan['bars'])}" if plan else f"excerpt × {k}"
+    print(f"arranged: {how} = {looped['timebase']['durationSec']:.3f} s loop, "
           f"{len(looped['chords'])} chord events, {len(looped['noteEvents'])} note events")
     return True
 
 
 def cmd_arrange(a) -> None:
+    """Excerpt -> episode loop. --bars plays bar ranges of the excerpt in order (stored in
+    episode.json `arrangement`, kept by later re-arranges); --repeats N removes a stored plan."""
+    from .arrangement import parse_bar_plan
     ep = _ep(a.id)
+    episode = _episode(ep)
+    if a.bars:
+        try:
+            plan = parse_bar_plan(a.bars)
+        except ValueError as e:
+            sys.exit(str(e))
+        labels = [x.strip() for x in a.labels.split(",")] if a.labels else None
+        episode["arrangement"] = {"bars": [list(r) for r in plan], **({"labels": labels} if labels else {}),
+                                  "set": _now()}
+        _save_episode(ep, episode)
+    elif a.repeats is not None and "arrangement" in episode:
+        del episode["arrangement"]
+        _save_episode(ep, episode)
     if not _arrange(ep, repeats=a.repeats):
         sys.exit(1)
 
@@ -797,6 +827,8 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("arrange")
     s.add_argument("id")
     s.add_argument("--repeats", type=int, help="override the automatic whole-number repeat count")
+    s.add_argument("--bars", help="bar ranges of the excerpt in playing order, e.g. 18-33,18-33,34-37")
+    s.add_argument("--labels", help="section labels for --bars, comma-separated (English)")
     s.set_defaults(fn=cmd_arrange)
     for which in ("analysis", "preview"):
         s = sub.add_parser(f"approve-{which}")

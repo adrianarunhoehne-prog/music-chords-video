@@ -8,7 +8,7 @@ Every number below was measured in this session; re-run with the commands given.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Python unit tests (`python -m pytest`) | PASS | 67 passed (2026-12-04, after the tempo refinement, cross-check scoring, Hooktheory decoder and repeated tutorial references) |
+| Python unit tests (`python -m pytest`) | PASS | 70 passed (2026-12-04, after the tempo refinement, cross-check scoring, Hooktheory decoder, repeated tutorial references and bar-plan arrangement) |
 | TypeScript unit tests (`npm test`) | PASS | 11 passed |
 | TypeScript typecheck (`npm run typecheck`) | PASS | 0 errors |
 | Internal test episode, preview 540×960@30 – render + QA | PASS | 39 PASS, 0 WARNING, 0 FAIL, 5 NOT TESTED |

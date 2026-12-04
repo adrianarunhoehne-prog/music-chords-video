@@ -381,6 +381,19 @@
    ],
    "effect": "the app's chord is used and marked approved by the owner; the measured agreement level stays as measured",
    "reference": "app"
+  },
+  {
+   "date": "2026-12-04",
+   "quote": "Und am Ende wechselt das ja nochmal zu C Sharp Moll. Das ist falsch, das bleibt einfach die gleiche Chord Progression wie in der Chorus am Ende.",
+   "context": "after listening to comparison v3",
+   "appliesTo": [
+    "high",
+    "medium",
+    "low",
+    "conflict"
+   ],
+   "effect": "the ending (bars 34-37) is the chorus progression Emaj7 | G#m7 | F# | F#, approved by the owner; the measured agreement level stays as measured",
+   "reference": "owner"
   }
  ],
  "references": [
@@ -404,6 +417,13 @@
    "firstBeatAtExcerptBar": 18,
    "precedence": "Replaces the app's chords in the time it covers (human transcription); the app's chords are listed for comparison",
    "alignmentBasis": "its 16 bars match excerpt bars 18-33: E|C#m7|G#m|F# in its bars 9-12 equals the audio's bass E|C#|G#|F# in bars 26-29 (the bar where the app said E and the audio C#m7), its 4-bar phrases E|G#m|F#|F# match bars 22-25 and 30-33, its D#7 at the end of bar 4 matches the audio's D# bass in the second half of bar 21, and its closing rest matches the stop at the end of bar 33"
+  },
+  {
+   "id": "owner",
+   "file": "owner_ending.json",
+   "firstBeatAtExcerptBar": 34,
+   "precedence": "The owner's statement; replaces the app's chords in the ending (bars 34-37)",
+   "alignmentBasis": "the owner says the ending keeps the chorus progression; the ending starts at excerpt bar 34 (app bar 113), right after the stop at the end of the chorus"
   }
  ],
  "barLabels": {
