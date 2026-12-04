@@ -755,7 +755,11 @@ def cmd_package(a) -> None:
         f"# Rights record – {a.id}", "",
         "Documentation, not legal clearance (PROJECT_SPEC §27). Publishing decisions stay with the channel owner.", "",
         *[f"- **{k}**: {v}" for k, v in r.items()], "",
-        "- Audio in the video: re-synthesised by the lbe engine from chord/voicing data; no original recording or stem is used.",
+        ("- Audio in the video: re-synthesised by the lbe engine from chord/voicing data, PLUS ORIGINAL RECORDED VOCALS "
+         f"(separated stem, {episode['vocalOverlay'].get('stem')}) from section {episode['vocalOverlay'].get('fromSection')} "
+         "to the end, by the owner's decision (episode.json vocalOverlay). This use is NOT cleared; Content ID matching "
+         "is likely (mute, block or revenue to the rights holder)." if episode.get("vocalOverlay") else
+         "- Audio in the video: re-synthesised by the lbe engine from chord/voicing data; no original recording or stem is used."),
         "- Reconstructed chords and arrangements of existing songs can still be protected material: check before publishing.",
         "- Album covers / artist photos: none used.", "- A length over 60 s does not guarantee monetisation.", ""]))
     srcs = [f"- Music source: {json.dumps(music.get('source', {}), ensure_ascii=False)}"]
@@ -771,7 +775,9 @@ def cmd_package(a) -> None:
         f"- Final QA: **{qa['overall']}** ({', '.join(f'{k} {v}' for k, v in qa['counts'].items())})",
         "- `video/` master + preview · `audio/` reconstruction WAV, MIDI, preset · `visual/` cover, thumbnail, palette, logos",
         "- `social/` caption drafts · `docs/` chords, storyboard, QA, render info, rights, sources · `source/` reproducible inputs",
-        "- Original source audio is not part of this package.", ""]))
+        ("- The source file is not part of this package, but the master video and audio/reconstruction.wav CONTAIN "
+         "ORIGINAL VOCALS (owner decision, use not cleared – see docs/RIGHTS.md)." if episode.get("vocalOverlay")
+         else "- Original source audio is not part of this package."), ""]))
     episode["status"]["phase"] = "packaged"
     episode["status"]["package"] = {"dir": str(out.relative_to(ROOT)), "at": _now(), "qaOverall": qa["overall"]}
     _save_episode(ep, episode)

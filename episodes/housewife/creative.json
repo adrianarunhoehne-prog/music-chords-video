@@ -14,5 +14,23 @@
     ]
   },
   "captionsOverride": {},
-  "answerMode": "comments"
+  "answerMode": "comments",
+  "social": {
+    "tiktok": "Can you name this hit before the vocals come in? 🎹 Chords first, voice leading on screen. Drop your guess in the comments 👇",
+    "hashtags": [
+      "#guessthesong",
+      "#musictheory",
+      "#chords",
+      "#voiceleading",
+      "#synth",
+      "#musicquiz"
+    ],
+    "titles": [
+      "Name this hit before the vocals come in",
+      "Chords first, vocals second: which song is it?"
+    ],
+    "reels": "Chords first, then the vocals come in. Can you name it before that? Guess in the comments 👇",
+    "shortsTitle": "Name this hit before the vocals come in",
+    "shortsDescription": "Chords re-played and visualised as horizontal voice leading by letsbreakdown.adrian; the original vocals come in with the second chorus. Guess the song in the comments."
+  }
 }
