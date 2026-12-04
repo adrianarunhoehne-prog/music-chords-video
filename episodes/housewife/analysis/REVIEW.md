@@ -42,9 +42,32 @@ is approved. The owner has not reviewed it yet.
 - Bridge: the two bass methods disagree in several bars (for example bars 2–4: D♯/A♯ against
   E/B).
 
+## Cross-check with the owner's chord app (2026-12-04)
+- Source: owner screenshots of a chord app that plays the same YouTube lyric video ("Tate McRae – Housewife
+  (Lyrics)", 7clouds). The app shows key B and 133 BPM. The owner says the bridge starts at app bar 80, at
+  player time 2:22. Alignment: app bar = excerpt bar + 79 (matches the bass in nearly every bar).
+- The app's chords are most likely automatic, so they are a second machine opinion and not a human
+  transcription. App name not yet confirmed.
+- `lbe crosscheck housewife` → `CROSSCHECK.md`: 39 chord spans – **22 high** (app and audio agree),
+  1 medium, 10 low, **6 conflict**.
+  - high: bridge bars 1 and 9–16; the final chorus, bars 20–33, except bar 27.
+  - conflicts, with the audio's own reading:
+
+    | Bar | Song time | App | Audio |
+    |---|---|---|---|
+    | 3 | 2:25.6 | G♯m | A♯ bass, no clear third |
+    | 7–8 | 2:32.8–2:36.4 | F♯ | B bass, tones B D♯ F♯ A♯ → Bmaj7 (the automatic analysis also said Bmaj7) |
+    | 18–19 | 2:52.6–2:56.2, build-up | G♯m | quiet, strong C♯, no clear chord |
+    | 27 | 3:08.9 | E | C♯ bass, tones C♯ E G♯ B → C♯m7 (automatic: C♯m9) |
+
+  - low (the app's chord is plausible but the audio evidence is weak): bars 2, 4–6 and 16 (beat 3), where the
+    bass glides or reads as a chord tone other than the root; outro bars 35–37 (fade with vocal).
+- Still missing: app bar 96 = excerpt bar 17 (near silence at 2:51). The automatic result is kept there for now
+  (Bmaj7 plus a 0.45 s Cmaj9 conflict), which is probably noise.
+- Key set to **B major** (medium): from the app's key, Essentia's A♭ minor (relative) and the diatonic chords.
+- Extensions are not added where the app shows triads: the frequent D♯ over E is most likely the vocal.
+
 ## What is needed before approval
-An independent cross-check of the chords: screenshots of the chord names in the piano tutorial
-the owner mentioned (bridge, final chorus, outro), plus the video's title and whether it is in
-the original key.
-- These are used as evidence to compare with the audio, never as the only source.
-- If no cross-check is possible, the episode can only use the confirmed parts, or it stays paused.
+1. Screenshot of app bar 96.
+2. The owner decides the 6 conflicts, preferably by listening to the reconstruction against the original.
+3. Explicit approval of the whole analysis (phase 5).

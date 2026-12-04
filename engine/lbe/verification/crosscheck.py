@@ -1,0 +1,207 @@
+"""Cross-check of the automatic analysis against an external chord reference (PROJECT_SPEC §10).
+
+An external reference is a chord chart, a tutorial or a chord app, recorded from the owner's
+screenshots in `analysis/crosscheck.json`. It is evidence, never the only source: each external
+chord is scored against the audio of the time it covers.
+
+* bass: the bass pitch class by two methods, CQT bass chroma (C1–B2) and pYIN on the low-passed
+  harmonic part. A gliding 808 can make pYIN read a neighbouring semitone.
+* third: the energy of the chord's third against the other third (major vs minor), from the
+  treble chroma (C3–B5).
+* tones: how many required chord tones are among the 5 strongest treble pitch classes, and
+  whether extensions (7, 9 …) are among the 6 strongest.
+
+Levels are rule-based agreement levels, not probabilities (`calibrated: false`):
+
+* conflict: the bass pitch class is not a chord tone by both methods.
+* high: root confirmed by both bass methods (or by CQT with a clear share), the third is not
+  contradicted, at least 2/3 of the required tones are present, and extensions are confirmed.
+* medium: the root is confirmed by at least one bass method.
+* low: no root evidence (quiet bar, no bass).
+
+Classification and status: high → detected_chord / verified; medium → detected_chord /
+needs_review; low → unverified_hypothesis / needs_review; conflict → unverified_hypothesis /
+conflict, with the audio's bass listed as an alternative. Bars without an external chord keep
+the automatic result.
+"""
+from __future__ import annotations
+
+from dataclasses import replace
+
+import numpy as np
+
+from ..arrangement import Segment, build_from_segments, segments_from_music
+from ..theory import parse_chord
+
+NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+HOP = 512
+SR = 22050
+EVIDENCE_VERSION = 2
+
+
+def audio_features(wav_path) -> dict:
+    """Frame-level bass/treble chroma and bass f0 for the whole excerpt (cache this)."""
+    import librosa
+    import scipy.signal as ss
+    y, sr = librosa.load(str(wav_path), sr=SR, mono=True)
+    yh, _ = librosa.effects.hpss(y)
+    # 3 bins per semitone, centre bin only: a strong note leaks far less into its neighbours
+    # than with 12 bins per octave (a loud C♯ otherwise reads as C and D as well)
+    C = np.abs(librosa.cqt(yh, sr=sr, hop_length=HOP, fmin=librosa.note_to_hz("C1") / 2 ** (1 / 36),
+                           n_bins=72 * 3, bins_per_octave=36))[1::3]
+    bass = np.array([C[:24][i::12].sum(axis=0) for i in range(12)])
+    treble = np.array([C[24:60][i::12].sum(axis=0) for i in range(12)])
+    b, a = ss.butter(6, 140 / (sr / 2))
+    f0, voiced, _ = librosa.pyin(ss.filtfilt(b, a, yh), fmin=28, fmax=140, sr=sr, hop_length=HOP, frame_length=8192)
+    midi = np.where(voiced, librosa.hz_to_midi(np.nan_to_num(f0, nan=1.0)), np.nan)
+    return {"times": librosa.frames_to_time(np.arange(C.shape[1]), sr=sr, hop_length=HOP),
+            "bass": bass, "treble": treble, "bassMidi": midi}
+
+
+def span_evidence(feat: dict, a: float, b: float) -> dict:
+    t = feat["times"]
+    sel = (t >= a) & (t < b)
+    if sel.sum() < 3:
+        return {"bassCqt": None, "bassCqtShare": 0.0, "bassF0": None, "bassF0Share": 0.0, "treble": [0.0] * 12}
+    bc = feat["bass"][:, sel].mean(axis=1)
+    tc = feat["treble"][:, sel].mean(axis=1)
+    tc = tc / max(float(tc.max()), 1e-9)
+    m = feat["bassMidi"][sel]
+    m = m[~np.isnan(m)]
+    f0_pc, f0_share = None, 0.0
+    if len(m) >= 5:
+        pcs, cnt = np.unique(np.round(m).astype(int) % 12, return_counts=True)
+        f0_pc, f0_share = int(pcs[np.argmax(cnt)]), float(cnt.max() / sel.sum())
+    return {"bassCqt": int(np.argmax(bc)), "bassCqtShare": round(float(bc.max() / max(bc.sum(), 1e-9)), 3),
+            "bassF0": f0_pc, "bassF0Share": round(f0_share, 3), "treble": [round(float(x), 3) for x in tc]}
+
+
+def score(symbol: str, ev: dict) -> dict:
+    """Agreement level of one external chord with the audio evidence of its span."""
+    ch = parse_chord(symbol)
+    pcs = set(ch.pitch_classes)
+    root = ch.pitch_classes[0]
+    req = set(ch.required_pcs)
+    tre = np.array(ev["treble"])
+    order = [int(i) for i in np.argsort(-tre)]
+    top5, top6 = set(order[:5]), set(order[:6])
+    bass_votes = [p for p in (ev["bassCqt"] if ev["bassCqtShare"] >= 0.1 else None, ev["bassF0"]) if p is not None]
+    root_votes = sum(1 for p in bass_votes if p == root)
+    bass_conflict = len(bass_votes) == 2 and all(p not in pcs for p in bass_votes)
+    third = next((t for t in ch.tones if t.role == "third"), None)
+    third_ok = None
+    if third is not None:
+        tpc = (root + (3 if third.interval == "b3" else 4)) % 12
+        other = (root + (4 if third.interval == "b3" else 3)) % 12
+        third_ok = bool(tre[tpc] >= tre[other])
+    coverage = len(req & top5) / max(len(req), 1)
+    triad = {root, (root + 7) % 12} | ({(root + (3 if third.interval == "b3" else 4)) % 12} if third else set())
+    ext = pcs - triad
+    ext_ok = all(p in top6 for p in ext)
+    if bass_conflict:
+        level = "conflict"
+    elif root_votes >= 1 and third_ok is not False and coverage >= 2 / 3 and ext_ok and \
+            (root_votes == 2 or ev["bassCqtShare"] >= 0.2):
+        level = "high"
+    elif root_votes >= 1:
+        level = "medium"
+    else:
+        level = "low"
+    bass_names = "/".join(NAMES[p] for p in dict.fromkeys(bass_votes)) or "none"
+    basis = (f"external chord {symbol}; audio bass {bass_names} (CQT {NAMES[ev['bassCqt']] if ev['bassCqt'] is not None else '–'} "
+             f"share {ev['bassCqtShare']}, pYIN {NAMES[ev['bassF0']] if ev['bassF0'] is not None else '–'}); "
+             f"root votes {root_votes}/2; third {'n/a' if third_ok is None else ('present' if third_ok else 'NOT confirmed')}; "
+             f"chord tones in top 5: {coverage:.2f}; extensions {'confirmed' if ext_ok else 'NOT confirmed' if ext else 'none'}")
+    return {"level": level, "rootVotes": root_votes, "bassConflict": bass_conflict, "thirdOk": third_ok,
+            "coverage": round(coverage, 2), "extensionsOk": ext_ok if ext else None, "audioBass": bass_votes,
+            "basis": basis, "topTreble": [NAMES[i] for i in order[:5]]}
+
+
+def external_spans(xc: dict, *, bpm: float, offset: float, dur: float) -> list[dict]:
+    """crosscheck.json entries -> time spans in the excerpt (bar grid, optional beat splits)."""
+    shift = int(xc["alignment"]["appBarMinusExcerptBar"])
+    bar, beat = 240.0 / bpm, 60.0 / bpm
+    spans = []
+    for e in xc["entries"]:
+        if not e.get("chord"):
+            continue
+        k = int(e["appBar"]) - shift                      # excerpt bar number, 1-based
+        a0 = offset + (k - 1) * bar
+        parts = e.get("beats") or [{"beat": 1, "chord": e["chord"]}]
+        for i, p in enumerate(parts):
+            a = a0 + (p["beat"] - 1) * beat
+            b = a0 + (parts[i + 1]["beat"] - 1) * beat if i + 1 < len(parts) else a0 + bar
+            a, b = max(a, 0.0), min(b, dur)
+            if b - a > 1e-3:
+                spans.append({"appBar": e["appBar"], "excerptBar": k, "beat": p["beat"], "chord": p["chord"],
+                              "start": round(a, 6), "end": round(b, 6), "screenshot": e.get("screenshot")})
+    return spans
+
+
+def merge_external(music: dict, scored: list[dict], xc: dict, *, date: str) -> dict:
+    """Excerpt music.json with the cross-checked chords in place of the automatic ones."""
+    auto = segments_from_music(music)
+    src_ref = {"type": "external_reference", "method": "owner screenshots", "description": xc["source"]["kind"]}
+    ext_segs = []
+    for s in scored:
+        sc = s["score"]
+        lvl = sc["level"]
+        cls = "detected_chord" if lvl in ("high", "medium") else "unverified_hypothesis"
+        status = {"high": "verified", "medium": "needs_review", "low": "needs_review", "conflict": "conflict"}[lvl]
+        alts = []
+        if lvl == "conflict":
+            alts = [{"symbol": f"(bass {NAMES[p]})", "basis": "audio bass pitch class, not a chord tone of the external chord"}
+                    for p in dict.fromkeys(sc["audioBass"])]
+        ext_segs.append(Segment(
+            symbol=s["chord"], start=s["start"], end=s["end"], classification=cls,
+            confidence={"level": "low" if lvl == "conflict" else lvl, "basis": "cross-check: " + sc["basis"],
+                        "score": None, "calibrated": False},
+            verification={"status": status, "notes": f"app bar {s['appBar']} ({s['screenshot']}) vs audio"},
+            sources=[{**src_ref, "appBar": s["appBar"], "screenshot": s["screenshot"]},
+                     {"type": "audio_evidence", "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+                      "audioBass": [NAMES[p] for p in sc["audioBass"]], "topTreble": sc["topTreble"]}],
+            alternatives=alts))
+    # automatic segments survive only where no external chord covers the time
+    covered = sorted((e.start, e.end) for e in ext_segs)
+    kept = []
+    for sg in auto:
+        pieces = [(sg.start, sg.end)]
+        for a, b in covered:
+            nxt = []
+            for x, y in pieces:
+                if b <= x or a >= y:
+                    nxt.append((x, y))
+                    continue
+                if a > x:
+                    nxt.append((x, a))
+                if b < y:
+                    nxt.append((b, y))
+            pieces = nxt
+        kept += [replace(sg, start=round(x, 6), end=round(y, 6), progression_index=None)
+                 for x, y in pieces if y - x > 0.2]
+    segs = sorted(kept + ext_segs, key=lambda s: s.start)
+    # one voicing per distinct symbol: repeats of a chord are voiced identically
+    idx: dict[str, int] = {}
+    segs = [replace(s, progression_index=idx.setdefault(s.symbol, len(idx))) for s in segs]
+    tempo, key = music["tempo"], music["key"]
+    kx = xc.get("key")
+    rev = int(music.get("revision", 1)) + 1
+    meta = {
+        "id": music["id"], "title": music.get("title", music["id"]), "kind": music.get("kind", "song"),
+        "revision": rev, "source": music.get("source", {"type": "manual"}),
+        "sampleRate": music["timebase"].get("sampleRate", 48000),
+        "key": f"{kx['tonic']} {kx['mode']}" if kx else f"{key['tonic']} {key['mode']}",
+        "keySource": "analysis",
+        "keyConfidence": ({"level": kx.get("level", "medium"), "basis": kx["basis"], "score": None, "calibrated": False}
+                          if kx else key.get("confidence")),
+        "bpm": tempo["bpm"], "beatsPerBar": tempo["beatsPerBar"], "offsetSec": tempo.get("offsetSec", 0.0),
+        "tempoSource": tempo.get("source", "analysis"), "tempoConfidence": tempo.get("confidence"),
+        "durationSec": music["timebase"]["durationSec"],
+        "sections": music.get("sections"),
+        "history": list(music.get("history", [])) + [{
+            "revision": rev, "date": date, "author": "lbe.crosscheck",
+            "change": f"{len(ext_segs)} chord spans from the external reference, each scored against the audio; "
+                      "automatic chords kept where the reference has no data"}],
+    }
+    meta = {k: v for k, v in meta.items() if v is not None}
+    return build_from_segments(segs, meta=meta, loop=False)

@@ -1,15 +1,372 @@
 {
-  "purpose": "Independent cross-check of the automatic chord analysis (PROJECT_SPEC §10). Evidence only, never the sole source.",
-  "source": {
-    "kind": "owner screenshots of a chord app (app name and whether its chords are automatic or human-made: to be confirmed by the owner)",
-    "appHeader": {"key": "B", "timeSignature": "4/4", "bpm": 133},
-    "screenshotsKeptLocally": "episodes/housewife/work/crosscheck/ (gitignored)"
+ "purpose": "Independent cross-check of the automatic chord analysis (PROJECT_SPEC §10). Evidence only, never the sole source.",
+ "source": {
+  "kind": "owner screenshots of a chord app that plays the YouTube video 'Tate McRae - Housewife (Lyrics)' (channel 7clouds, 3:28) - the same lyric video the analysis MP3 comes from; the chords are most likely detected automatically by the app (app name not yet confirmed), i.e. a second machine opinion, not a human transcription",
+  "appHeader": {
+   "key": "B",
+   "timeSignature": "4/4",
+   "bpm": 133
   },
-  "entries": [
-    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 88, "chord": "E", "roman": "IV"},
-    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 89, "chord": "G#m", "roman": "vi"},
-    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 90, "chord": "F#", "roman": "V"},
-    {"screenshot": "IMG_0505", "date": "2026-12-04", "ownerLabel": "bridge", "appBar": 91, "chord": "F#", "roman": "V"}
-  ],
-  "alignment": "open: E | G#m | F# | F# fits excerpt bars 9-12 and 13-16 (bass E | G# | F# | F#); needs the screenshots from the bridge start to the end to place it"
+  "screenshotsKeptLocally": "episodes/housewife/work/crosscheck/ (gitignored)",
+  "playerTimeAtAppBar80": "02:22 (IMG_0509/0510), matching excerpt bar 1 at song 141.97 s"
+ },
+ "entries": [
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 80,
+   "chord": "E",
+   "roman": "IV"
+  },
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 81,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 82,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 83,
+   "chord": "G#m",
+   "roman": "vi",
+   "beats": [
+    {
+     "beat": 1,
+     "chord": "G#m",
+     "roman": "vi"
+    },
+    {
+     "beat": 2,
+     "chord": "F#",
+     "roman": "V"
+    }
+   ]
+  },
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 84,
+   "chord": "E",
+   "roman": "IV"
+  },
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 85,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 86,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0509",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 87,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 88,
+   "chord": "E",
+   "roman": "IV",
+   "alsoIn": "IMG_0505"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 89,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 90,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 91,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 92,
+   "chord": "E",
+   "roman": "IV"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 93,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 94,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0510",
+   "date": "2026-12-04",
+   "ownerLabel": "bridge (owner: starts at app bar 80)",
+   "appBar": 95,
+   "chord": "F#",
+   "roman": "V",
+   "beats": [
+    {
+     "beat": 1,
+     "chord": "F#",
+     "roman": "V"
+    },
+    {
+     "beat": 3,
+     "chord": "G#m",
+     "roman": "vi"
+    }
+   ]
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 97,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 98,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 99,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 100,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 101,
+   "chord": "E",
+   "roman": "IV"
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 102,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 103,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0506",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 104,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0507",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 105,
+   "chord": "E",
+   "roman": "IV"
+  },
+  {
+   "screenshot": "IMG_0507",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 106,
+   "chord": "E",
+   "roman": "IV"
+  },
+  {
+   "screenshot": "IMG_0507",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 107,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0507",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 108,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0507",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 109,
+   "chord": "E",
+   "roman": "IV"
+  },
+  {
+   "screenshot": "IMG_0507",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 110,
+   "chord": "G#m",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 111,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 112,
+   "chord": "F#",
+   "roman": "V"
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 113,
+   "chord": "Emaj7",
+   "roman": "IV",
+   "appSpelling": "EM7"
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 114,
+   "chord": "G#m",
+   "roman": "vi",
+   "beats": [
+    {
+     "beat": 1,
+     "chord": "G#m",
+     "roman": "vi"
+    },
+    {
+     "beat": 4,
+     "chord": "C#7",
+     "roman": "II"
+    }
+   ]
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 115,
+   "chord": "G#m7",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 116,
+   "chord": "G#m7",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 117,
+   "chord": "G#m7",
+   "roman": "vi"
+  },
+  {
+   "screenshot": "IMG_0508",
+   "date": "2026-12-04",
+   "ownerLabel": "after the bridge to the end",
+   "appBar": 118,
+   "chord": null,
+   "roman": null,
+   "note": "'-' = no chord (end)"
+  }
+ ],
+ "alignment": {
+  "appBarMinusExcerptBar": 79,
+  "basis": "bass root per bar (CQT bass chroma + pYIN on low-passed harmonic signal) matches the app's chord root in excerpt bars 9-12 and 20-34 except bar 27; offset 80 or 78 fails in most bars",
+  "note": "app bar 117 (G#m7) lies after the end of the owner's MP3, which is cut to digital silence at 208.75 s; the excerpt ends with app bar 116"
+ },
+ "missing": [
+  "app bar 96 (excerpt bar 17, the near-silent bar)"
+ ],
+ "key": {
+  "tonic": "B",
+  "mode": "major",
+  "level": "medium",
+  "basis": "chord app shows key B and Roman numerals IV-vi-V; Essentia: Ab minor (= G# minor, the relative key); every cross-checked chord is diatonic to B major / G# minor; Krumhansl-Schmuckler C# minor (0.19) rejected"
+ }
 }

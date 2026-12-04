@@ -64,6 +64,16 @@ bottom of each section. Dates are absolute.
 | Tempo reported on librosa's coarse lag grid (at hop 2048: 129.2 / 143.6 BPM around 133): on the first real song (133.0 BPM) bar lines would drift ≈ 2 s per minute; bar 1 was simply the first detected beat. | Measuring the Housewife section boundaries by hand | `lbe.analysis.tempo.refine_grid`: 0.01-BPM onset-autocorrelation search around the coarse value, comb-fitted beat phase, downbeat where chord changes concentrate, constant-tempo check against the tracker's beats (otherwise the coarse result is kept and flagged); chord boundaries snap to the eighth-note grid. Benchmark tempo now 4/4 within 0.05 BPM. |
 | QA mistook fading hook text for the chord-label switch (false 4-frame error) and, at a morph, the vanishing reveal title for a correct switch. | Investigating a QA FAIL frame by frame | Label measured only in the region the active layout uses; switches during which the label moves are reported as not measurable and checked by hand. |
 
+## Cross-checking real songs (2026-12-04)
+On a real mix (Housewife) the automatic analysis confirmed only 2 of 30 chords: the vocal dominates the
+treble chroma, the 808 bass glides. Rather than guess, the owner's screenshots of a chord app (which
+analyses the same lyric video) are recorded as an external reference and scored bar by bar against the
+audio (`lbe crosscheck`). Agreement of two independent sources → high/verified; disagreement stays a
+conflict with the audio's evidence listed; the owner decides at the approval stop. Extensions the
+reference does not show are not added (a D♯ over E is usually the vocal, not the harmony). The
+cross-check chroma uses 3 CQT bins per semitone (centre bin) because with 12 bins a loud vocal note
+leaked into both neighbours and faked "wrong third" results.
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness

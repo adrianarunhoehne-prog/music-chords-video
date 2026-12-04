@@ -27,6 +27,7 @@ Workflow (PROJECT_SPEC §25). Commands marked ⏸ stop for the user:
   lbe reference <video>                    reference-video measurements (motion, cuts, colour, frames)
   lbe test-episode                         full internal test with synthetic data
   lbe benchmark                            chord-recognition benchmark (synthetic)
+  lbe crosscheck <id>                      score analysis/crosscheck.json (external chords) against the audio
 
 Approvals are never given by Claude on its own: `approve-*` may only be run after the user
 explicitly approved in the conversation, and the name recorded is the user's.
@@ -285,7 +286,11 @@ def _arrange(ep: Path, *, repeats: int | None) -> bool:
     is what the user approves, so the approval covers exactly what is rendered."""
     from .arrangement import arrange_loop
     excerpt_file = ep / "analysis" / "music.excerpt.json"
-    music = read_json(excerpt_file) if excerpt_file.exists() else _read(ep, "music.json")
+    crosschecked = ep / "analysis" / "music.crosschecked.json"
+    if crosschecked.exists():
+        music = read_json(crosschecked)
+    else:
+        music = read_json(excerpt_file) if excerpt_file.exists() else _read(ep, "music.json")
     report = ep / "analysis" / "ANALYSIS_REPORT.md"
     try:
         looped = arrange_loop(music, repeats=repeats, date=_now())
@@ -296,7 +301,8 @@ def _arrange(ep: Path, *, repeats: int | None) -> bool:
         if report.exists():
             report.write_text(report.read_text() + f"\n## Episode length\n\n{msg}\n")
         return False
-    write_json(excerpt_file, music)
+    if not crosschecked.exists():
+        write_json(excerpt_file, music)
     write_json(ep / "music.json", looped)
     k = len(looped["sections"])
     line = (f"The analysed excerpt ({music['timebase']['durationSec']:.2f} s) is repeated {k}× into a "
@@ -319,6 +325,75 @@ def cmd_arrange(a) -> None:
     ep = _ep(a.id)
     if not _arrange(ep, repeats=a.repeats):
         sys.exit(1)
+
+
+def cmd_crosscheck(a) -> None:
+    """Score an external chord reference (analysis/crosscheck.json) against the audio, bar by
+    bar, and rebuild music.json from it (PROJECT_SPEC §10). Nothing is approved by this."""
+    import numpy as np
+    from .verification import crosscheck as xc_mod
+    ep = _ep(a.id)
+    xc_file = ep / "analysis" / "crosscheck.json"
+    excerpt_file = ep / "analysis" / "music.excerpt.json"
+    if not xc_file.exists() or not excerpt_file.exists():
+        sys.exit("needs analysis/crosscheck.json and analysis/music.excerpt.json (run `lbe analyze` first)")
+    xc = read_json(xc_file)
+    music = read_json(excerpt_file)
+    wav = ep / "work" / "analysis.wav"
+    sha = sha256_file(wav)
+    cache = ep / "work" / "analysis" / f"crosscheck_features_v{xc_mod.EVIDENCE_VERSION}_{sha[:16]}.npz"
+    if cache.exists():
+        feat = dict(np.load(cache))
+    else:
+        feat = xc_mod.audio_features(wav)
+        np.savez_compressed(cache, **feat)
+    tempo, dur = music["tempo"], music["timebase"]["durationSec"]
+    spans = xc_mod.external_spans(xc, bpm=tempo["bpm"], offset=tempo.get("offsetSec", 0.0), dur=dur)
+    for sp in spans:
+        sp["evidence"] = xc_mod.span_evidence(feat, sp["start"], sp["end"])
+        sp["score"] = xc_mod.score(sp["chord"], sp["evidence"])
+    t0 = read_json(ep / "work" / "import.json").get("analysisCopy", {}).get("excerpt", {}).get("start", 0.0)
+    bar = 240.0 / tempo["bpm"]
+    nbars = int(round((dur - tempo.get("offsetSec", 0.0)) / bar + 0.49))
+    covered = {sp["excerptBar"] for sp in spans}
+    lines = ["# Cross-check: external chord reference vs audio", "",
+             f"Reference: {xc['source']['kind']}.", "",
+             "Each external chord is scored against the audio of its bar (bass by CQT chroma and pYIN, "
+             "third and chord tones from the treble chroma). Levels are rule-based agreement levels, not "
+             "probabilities. **Nothing here is approved**; the owner decides at the analysis approval.", "",
+             "| Bar | App bar | Song time | External | Audio bass | Strongest treble | 3rd | Tones | Level | Status |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    status = {"high": "verified", "medium": "needs_review", "low": "needs_review", "conflict": "conflict"}
+    for sp in spans:
+        sc = sp["score"]
+        m, sec = divmod(t0 + sp["start"], 60)
+        third = "–" if sc["thirdOk"] is None else ("yes" if sc["thirdOk"] else "NO")
+        bass = "/".join(xc_mod.NAMES[p] for p in dict.fromkeys(sc["audioBass"])) or "–"
+        beat = f" (beat {sp['beat']})" if sp["beat"] != 1 else ""
+        lines.append(f"| {sp['excerptBar']}{beat} | {sp['appBar']} | {int(m)}:{sec:04.1f} | {sp['chord']} | {bass} | "
+                     f"{' '.join(sc['topTreble'])} | {third} | {sc['coverage']:.2f} | **{sc['level']}** | {status[sc['level']]} |")
+    missing = [k for k in range(1, nbars + 1) if k not in covered]
+    counts = {lv: sum(1 for sp in spans if sp["score"]["level"] == lv) for lv in ("high", "medium", "low", "conflict")}
+    lines += ["", f"Summary: {len(spans)} chord spans – high {counts['high']}, medium {counts['medium']}, "
+              f"low {counts['low']}, conflict {counts['conflict']}.",
+              f"Excerpt bars without external data (automatic result kept): {missing or 'none'}.", ""]
+    (ep / "analysis" / "CROSSCHECK.md").write_text("\n".join(lines) + "\n")
+    write_json(ep / "analysis" / "crosscheck_result.json",
+               [{k: v for k, v in sp.items() if k != "evidence"} | {"evidence": {k: v for k, v in sp["evidence"].items()}}
+                for sp in spans])
+    merged = xc_mod.merge_external(music, spans, xc, date=_now())
+    errs = validate_music(merged)
+    if errs:
+        sys.exit("cross-checked music.json is invalid:\n  " + "\n  ".join(errs[:10]))
+    write_json(ep / "analysis" / "music.crosschecked.json", merged)
+    print(f"cross-check: {len(spans)} spans – " + ", ".join(f"{k} {v}" for k, v in counts.items())
+          + f"; bars without reference: {missing or 'none'}")
+    print(f"written: {ep.relative_to(ROOT)}/analysis/CROSSCHECK.md")
+    episode = _episode(ep)
+    if episode["status"].get("analysisApproval", {}).get("approved"):
+        print("note: music.json changes – the analysis approval no longer matches and must be given again")
+    _arrange(ep, repeats=None)
+    print("⏸ STOP: the owner must review the cross-check and approve the analysis before anything is rendered.")
 
 
 def cmd_approve(a, which: str) -> None:
@@ -635,6 +710,9 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--no-essentia", action="store_true")
     s.add_argument("--no-basic-pitch", action="store_true")
     s.set_defaults(fn=cmd_analyze)
+    s = sub.add_parser("crosscheck")
+    s.add_argument("id")
+    s.set_defaults(fn=cmd_crosscheck)
     s = sub.add_parser("arrange")
     s.add_argument("id")
     s.add_argument("--repeats", type=int, help="override the automatic whole-number repeat count")
