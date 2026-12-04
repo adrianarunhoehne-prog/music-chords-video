@@ -372,6 +372,17 @@ def cmd_crosscheck(a) -> None:
         sys.exit("needs analysis/crosscheck.json and analysis/music.excerpt.json (run `lbe analyze` first)")
     xc = read_json(xc_file)
     music = read_json(excerpt_file)
+    grid = xc.get("grid")
+    if grid:  # documented bar-grid correction (e.g. the downbeat estimate was 2 beats off)
+        if not grid.get("basis"):
+            sys.exit("crosscheck.json grid needs a basis (the evidence for the corrected bar grid)")
+        t = music["tempo"]
+        prev = f"offset {t.get('offsetSec', 0.0)} s at {t['bpm']} BPM"
+        t["offsetSec"] = float(grid["offsetSec"])
+        t["bpm"] = float(grid.get("bpm", t["bpm"]))
+        t["source"] = "crosscheck grid"
+        t["confidence"] = {"level": grid.get("level", "medium"), "basis": f"{grid['basis']} (analysis had {prev})",
+                           "score": None, "calibrated": False}
     wav = ep / "work" / "analysis.wav"
     sha = sha256_file(wav)
     cache = ep / "work" / "analysis" / f"crosscheck_features_v{xc_mod.EVIDENCE_VERSION}_{sha[:16]}.npz"

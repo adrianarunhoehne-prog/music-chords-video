@@ -128,6 +128,8 @@ def compatible(a: str, b: str) -> bool:
 
 def external_spans(xc: dict, *, bpm: float, offset: float, dur: float) -> list[dict]:
     """crosscheck.json entries -> time spans in the excerpt (bar grid, optional beat splits)."""
+    if not xc.get("entries"):
+        return []                      # references only (no chord-app screenshots)
     shift = int(xc["alignment"]["appBarMinusExcerptBar"])
     bar, beat = 240.0 / bpm, 60.0 / bpm
     spans = []

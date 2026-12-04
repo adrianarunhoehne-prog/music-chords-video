@@ -1,0 +1,41 @@
+{
+ "purpose": "Independent cross-check of the automatic chord analysis (PROJECT_SPEC §10). Evidence only, never the sole source.",
+ "source": {
+  "kind": "Hooktheory TheoryTab (human transcription) of the chorus, read from the owner's screenshots IMG_0519-0523",
+  "screenshotsKeptLocally": "episodes/flower-in-a-hurricane/work/crosscheck/ (gitignored)",
+  "excerpt": "song 65.083-97.454 s = song bars 35-51 (bars counted from the downbeat at 0.342 s, 126.04 BPM)"
+ },
+ "entries": [],
+ "grid": {
+  "offsetSec": 0.0,
+  "level": "medium",
+  "basis": "excerpt start 65.083 s is the downbeat of song bar 35: on the full-song grid (126.04 BPM, downbeat 0.342 s) 10 of 11 vocal phrase entries of the separated vocal stem fall on beat 1 (65.08, 68.89, 80.32, 84.12, 95.55, 126.02, 148.87, 152.67, 164.10, 167.91 s; one at 124.59 s on beat 2); the automatic downbeat (0.928 s in the excerpt) is 2 beats later, the usual half-bar ambiguity of a kick/snare pattern"
+ },
+ "key": {
+  "tonic": "C#",
+  "mode": "minor",
+  "level": "medium",
+  "basis": "Hooktheory: C# minor; Essentia: C# minor; the chorus starts and rests on C#m; Krumhansl-Schmuckler's Bb minor is not supported by any chord"
+ },
+ "references": [
+  {
+   "id": "hooktheory",
+   "file": "hooktheory_chorus.json",
+   "firstBeatAtExcerptBar": 1,
+   "repeats": 2,
+   "precedence": "Replaces the automatic chords in the time it covers (human transcription)",
+   "alignmentBasis": "the Hooktheory chorus melody (owner's clipboard paste, used only for placement) matches the separated vocal at song bar 35 (excerpt bar 1, correlation 0.85) and again at song bar 43 (excerpt bar 9, 0.75): the 8-bar chorus is played twice in the excerpt",
+   "screenshots": [
+    "IMG_0519",
+    "IMG_0520",
+    "IMG_0521",
+    "IMG_0522",
+    "IMG_0523"
+   ]
+  }
+ ],
+ "barLabels": {
+  "1": "Chorus",
+  "9": "Chorus (repeat)"
+ }
+}

@@ -1,0 +1,3819 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "flower-in-a-hurricane",
+  "revision": 2,
+  "title": "Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)",
+  "kind": "song",
+  "source": {
+    "type": "audio",
+    "file": "source/4b2a90ae-Justice_-_Flower_In_A_Hurricane_ft._Tame_Impala_SZA_King_Gizzard__the_Lizard_Wizard_-_Vibe_Music.mp3",
+    "sha256": "f3b4da275ec489d01e35c380a2c68cebef8f9731b117696d3d5f4bd710d0a2cf",
+    "excerpt": {
+      "start": 65.083,
+      "end": 97.454
+    }
+  },
+  "timebase": {
+    "sampleRate": 48000,
+    "durationSec": 32.370998,
+    "loop": false
+  },
+  "tempo": {
+    "bpm": 126.05,
+    "beatsPerBar": 4,
+    "beatUnit": 4,
+    "offsetSec": 0.0,
+    "source": "crosscheck grid",
+    "confidence": {
+      "level": "medium",
+      "basis": "excerpt start 65.083 s is the downbeat of song bar 35: on the full-song grid (126.04 BPM, downbeat 0.342 s) 10 of 11 vocal phrase entries of the separated vocal stem fall on beat 1 (65.08, 68.89, 80.32, 84.12, 95.55, 126.02, 148.87, 152.67, 164.10, 167.91 s; one at 124.59 s on beat 2); the automatic downbeat (0.928 s in the excerpt) is 2 beats later, the usual half-bar ambiguity of a kick/snare pattern (analysis had offset -0.976006 s at 126.05 BPM)",
+      "score": null,
+      "calibrated": false
+    }
+  },
+  "key": {
+    "tonic": "C#",
+    "mode": "minor",
+    "source": "analysis",
+    "confidence": {
+      "level": "medium",
+      "basis": "Hooktheory: C# minor; Essentia: C# minor; the chorus starts and rests on C#m; Krumhansl-Schmuckler's Bb minor is not supported by any chord",
+      "score": null,
+      "calibrated": false
+    }
+  },
+  "voices": [
+    {
+      "id": "bass",
+      "role": "bass",
+      "label": "Bass",
+      "colorIndex": 0
+    },
+    {
+      "id": "v1",
+      "role": "harmony",
+      "label": "Voice 1",
+      "colorIndex": 1
+    },
+    {
+      "id": "v2",
+      "role": "harmony",
+      "label": "Voice 2",
+      "colorIndex": 2
+    },
+    {
+      "id": "v3",
+      "role": "harmony",
+      "label": "Voice 3",
+      "colorIndex": 3
+    },
+    {
+      "id": "v4",
+      "role": "harmony",
+      "label": "Voice 4",
+      "colorIndex": 4
+    }
+  ],
+  "chords": [
+    {
+      "id": "c001",
+      "start": 0.0,
+      "end": 0.714002,
+      "startBeat": 0.0,
+      "endBeat": 1.5,
+      "bar": 1,
+      "beatInBar": 1.0,
+      "symbol": "C#m",
+      "display": "C♯m",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min",
+      "qualityName": "minor",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "i",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": null
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": null
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": null
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": null
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": null
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "C",
+            "C#"
+          ],
+          "topTreble": [
+            "G#",
+            "C#",
+            "E",
+            "D#",
+            "D"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m; audio bass C/C# (CQT C share 0.157, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c002",
+      "start": 0.714002,
+      "end": 3.808013,
+      "startBeat": 1.5,
+      "endBeat": 8.0,
+      "bar": 1,
+      "beatInBar": 2.5,
+      "symbol": "C#m11",
+      "display": "C♯m11",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min11",
+      "qualityName": "minor eleventh",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8,
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D#"
+        },
+        {
+          "interval": "11",
+          "role": "eleventh",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "i11",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "eleventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "B",
+            "C#"
+          ],
+          "topTreble": [
+            "C#",
+            "E",
+            "G#",
+            "F#",
+            "D#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c003",
+      "start": 3.808013,
+      "end": 4.522015,
+      "startBeat": 8.0,
+      "endBeat": 9.5,
+      "bar": 3,
+      "beatInBar": 1.0,
+      "symbol": "C#m11",
+      "display": "C♯m11",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min11",
+      "qualityName": "minor eleventh",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8,
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D#"
+        },
+        {
+          "interval": "11",
+          "role": "eleventh",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "i11",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "eleventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "C#",
+            "C#"
+          ],
+          "topTreble": [
+            "G#",
+            "C#",
+            "E",
+            "D#",
+            "F#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m11; audio bass C# (CQT C# share 0.168, pYIN C#); root votes 2/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c004",
+      "start": 4.522015,
+      "end": 7.616025,
+      "startBeat": 9.5,
+      "endBeat": 16.0,
+      "bar": 3,
+      "beatInBar": 2.5,
+      "symbol": "Amaj7/C#",
+      "display": "Amaj7/C♯",
+      "root": "A",
+      "bass": "C#",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 1,
+      "pitchClasses": [
+        9,
+        1,
+        4,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "A"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "C#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "E"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "VImaj7",
+        "function": "submediant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "first inversion"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "third",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 57,
+          "name": "A3",
+          "display": "A3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A#",
+            "C#"
+          ],
+          "topTreble": [
+            "C#",
+            "G#",
+            "E",
+            "D#",
+            "F#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "low",
+        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.164, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c005",
+      "start": 7.616025,
+      "end": 8.330028,
+      "startBeat": 16.0,
+      "endBeat": 17.5,
+      "bar": 4,
+      "beatInBar": 5.0,
+      "symbol": "C#m",
+      "display": "C♯m",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min",
+      "qualityName": "minor",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "i",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A#",
+            "C#"
+          ],
+          "topTreble": [
+            "C#",
+            "G#",
+            "D",
+            "E",
+            "G"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.147, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c006",
+      "start": 8.330028,
+      "end": 11.424038,
+      "startBeat": 17.5,
+      "endBeat": 24.0,
+      "bar": 5,
+      "beatInBar": 2.5,
+      "symbol": "C#m11",
+      "display": "C♯m11",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min11",
+      "qualityName": "minor eleventh",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8,
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D#"
+        },
+        {
+          "interval": "11",
+          "role": "eleventh",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "i11",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "eleventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A#",
+            "C#"
+          ],
+          "topTreble": [
+            "C#",
+            "F#",
+            "G#",
+            "E",
+            "D#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m11; audio bass A#/C# (CQT A# share 0.167, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c007",
+      "start": 11.424038,
+      "end": 12.13804,
+      "startBeat": 24.0,
+      "endBeat": 25.5,
+      "bar": 7,
+      "beatInBar": 1.0,
+      "symbol": "A",
+      "display": "A",
+      "root": "A",
+      "bass": "A",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        9,
+        1,
+        4
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "A"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "C#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "E"
+        }
+      ],
+      "function": {
+        "roman": "VI",
+        "function": "submediant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 33,
+          "name": "A1",
+          "display": "A1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -4
+        },
+        {
+          "voiceId": "v1",
+          "midi": 57,
+          "name": "A3",
+          "display": "A3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A",
+            "A"
+          ],
+          "topTreble": [
+            "D#",
+            "B",
+            "E",
+            "A#",
+            "C#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "high",
+        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.313, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c008",
+      "start": 12.13804,
+      "end": 12.852043,
+      "startBeat": 25.5,
+      "endBeat": 27.0,
+      "bar": 7,
+      "beatInBar": 2.5,
+      "symbol": "B",
+      "display": "B",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "VII",
+        "function": "subtonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 35,
+          "name": "B1",
+          "display": "B1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 75,
+          "name": "D#5",
+          "display": "D♯5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "B",
+            "B"
+          ],
+          "topTreble": [
+            "D#",
+            "F#",
+            "A#",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "high",
+        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.237, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c009",
+      "start": 12.852043,
+      "end": 15.232051,
+      "startBeat": 27.0,
+      "endBeat": 32.0,
+      "bar": 7,
+      "beatInBar": 4.0,
+      "symbol": "F#",
+      "display": "F♯",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        10,
+        1
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        }
+      ],
+      "function": {
+        "roman": "IV",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": "V/VII",
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 42,
+          "name": "F#2",
+          "display": "F♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "F#",
+            "F#"
+          ],
+          "topTreble": [
+            "C#",
+            "D#",
+            "F#",
+            "G#",
+            "D"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "high",
+        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.38, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c010",
+      "start": 15.232051,
+      "end": 15.946053,
+      "startBeat": 32.0,
+      "endBeat": 33.5,
+      "bar": 9,
+      "beatInBar": 1.0,
+      "symbol": "C#m",
+      "display": "C♯m",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min",
+      "qualityName": "minor",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "i",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "C#",
+            "C#"
+          ],
+          "topTreble": [
+            "G#",
+            "C#",
+            "E",
+            "D#",
+            "D"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "high",
+        "basis": "cross-check: external chord C#m; audio bass C# (CQT C# share 0.116, pYIN C#); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c011",
+      "start": 15.946053,
+      "end": 19.040063,
+      "startBeat": 33.5,
+      "endBeat": 40.0,
+      "bar": 9,
+      "beatInBar": 2.5,
+      "symbol": "C#m11",
+      "display": "C♯m11",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min11",
+      "qualityName": "minor eleventh",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8,
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D#"
+        },
+        {
+          "interval": "11",
+          "role": "eleventh",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "i11",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "eleventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "B",
+            "C#"
+          ],
+          "topTreble": [
+            "C#",
+            "E",
+            "G#",
+            "F#",
+            "D#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.169, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c012",
+      "start": 19.040063,
+      "end": 19.754066,
+      "startBeat": 40.0,
+      "endBeat": 41.5,
+      "bar": 10,
+      "beatInBar": 5.0,
+      "symbol": "C#m11",
+      "display": "C♯m11",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min11",
+      "qualityName": "minor eleventh",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8,
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D#"
+        },
+        {
+          "interval": "11",
+          "role": "eleventh",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "i11",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "eleventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A#",
+            "C#"
+          ],
+          "topTreble": [
+            "G#",
+            "C#",
+            "E",
+            "F#",
+            "D#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m11; audio bass A#/C# (CQT A# share 0.175, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions NOT confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c013",
+      "start": 19.754066,
+      "end": 22.848076,
+      "startBeat": 41.5,
+      "endBeat": 48.0,
+      "bar": 11,
+      "beatInBar": 2.5,
+      "symbol": "Amaj7/C#",
+      "display": "Amaj7/C♯",
+      "root": "A",
+      "bass": "C#",
+      "quality": "maj7",
+      "qualityName": "major seventh",
+      "inversion": 1,
+      "pitchClasses": [
+        9,
+        1,
+        4,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "A"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "C#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "E"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "VImaj7",
+        "function": "submediant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "first inversion"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "third",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 57,
+          "name": "A3",
+          "display": "A3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A#",
+            "C#"
+          ],
+          "topTreble": [
+            "C#",
+            "G#",
+            "D#",
+            "E",
+            "F#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "low",
+        "basis": "cross-check: external chord Amaj7/C#; audio bass A#/C# (CQT A# share 0.165, pYIN C#); root votes 0/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c014",
+      "start": 22.848076,
+      "end": 23.562079,
+      "startBeat": 48.0,
+      "endBeat": 49.5,
+      "bar": 13,
+      "beatInBar": 1.0,
+      "symbol": "C#m",
+      "display": "C♯m",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min",
+      "qualityName": "minor",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        }
+      ],
+      "function": {
+        "roman": "i",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 56,
+          "name": "G#3",
+          "display": "G♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A#",
+            "C#"
+          ],
+          "topTreble": [
+            "G#",
+            "C#",
+            "F#",
+            "E",
+            "G"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m; audio bass A#/C# (CQT A# share 0.156, pYIN C#); root votes 1/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c015",
+      "start": 23.562079,
+      "end": 26.656089,
+      "startBeat": 49.5,
+      "endBeat": 56.0,
+      "bar": 13,
+      "beatInBar": 2.5,
+      "symbol": "C#m11",
+      "display": "C♯m11",
+      "root": "C#",
+      "bass": "C#",
+      "quality": "min11",
+      "qualityName": "minor eleventh",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        4,
+        8,
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "C#"
+        },
+        {
+          "interval": "b3",
+          "role": "third",
+          "name": "E"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "G#"
+        },
+        {
+          "interval": "b7",
+          "role": "seventh",
+          "name": "B"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "D#"
+        },
+        {
+          "interval": "11",
+          "role": "eleventh",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "i11",
+        "function": "tonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "C#2",
+          "display": "C♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "eleventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 68,
+          "name": "G#4",
+          "display": "G♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "B",
+            "C#"
+          ],
+          "topTreble": [
+            "C#",
+            "F#",
+            "G#",
+            "E",
+            "D#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "medium",
+        "basis": "cross-check: external chord C#m11; audio bass B/C# (CQT B share 0.173, pYIN C#); root votes 1/2; third present; chord tones in top 5: 0.75; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "needs_review",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c016",
+      "start": 26.656089,
+      "end": 27.370091,
+      "startBeat": 56.0,
+      "endBeat": 57.5,
+      "bar": 15,
+      "beatInBar": 1.0,
+      "symbol": "A",
+      "display": "A",
+      "root": "A",
+      "bass": "A",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        9,
+        1,
+        4
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "A"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "C#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "E"
+        }
+      ],
+      "function": {
+        "roman": "VI",
+        "function": "submediant",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 33,
+          "name": "A1",
+          "display": "A1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -4
+        },
+        {
+          "voiceId": "v1",
+          "midi": 57,
+          "name": "A3",
+          "display": "A3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 69,
+          "name": "A4",
+          "display": "A4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 76,
+          "name": "E5",
+          "display": "E5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "A",
+            "A"
+          ],
+          "topTreble": [
+            "D#",
+            "E",
+            "B",
+            "A#",
+            "C#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "high",
+        "basis": "cross-check: external chord A; audio bass A (CQT A share 0.317, pYIN A); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c017",
+      "start": 27.370091,
+      "end": 28.084094,
+      "startBeat": 57.5,
+      "endBeat": 59.0,
+      "bar": 15,
+      "beatInBar": 2.5,
+      "symbol": "B",
+      "display": "B",
+      "root": "B",
+      "bass": "B",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        11,
+        3,
+        6
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "B"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "D#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "F#"
+        }
+      ],
+      "function": {
+        "roman": "VII",
+        "function": "subtonic",
+        "diatonic": true,
+        "borrowed": false,
+        "borrowedFrom": null,
+        "secondaryDominant": null,
+        "status": "diatonic",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 35,
+          "name": "B1",
+          "display": "B1",
+          "octave": 1,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -3
+        },
+        {
+          "voiceId": "v2",
+          "midi": 59,
+          "name": "B3",
+          "display": "B3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 71,
+          "name": "B4",
+          "display": "B4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 75,
+          "name": "D#5",
+          "display": "D♯5",
+          "octave": 5,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "B",
+            "B"
+          ],
+          "topTreble": [
+            "F#",
+            "B",
+            "D#",
+            "E",
+            "C#"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "high",
+        "basis": "cross-check: external chord B; audio bass B (CQT B share 0.224, pYIN B); root votes 2/2; third present; chord tones in top 5: 1.00; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c018",
+      "start": 28.084094,
+      "end": 30.464102,
+      "startBeat": 59.0,
+      "endBeat": 64.0,
+      "bar": 15,
+      "beatInBar": 4.0,
+      "symbol": "F#",
+      "display": "F♯",
+      "root": "F#",
+      "bass": "F#",
+      "quality": "maj",
+      "qualityName": "major",
+      "inversion": 0,
+      "pitchClasses": [
+        6,
+        10,
+        1
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "F#"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "A#"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "C#"
+        }
+      ],
+      "function": {
+        "roman": "IV",
+        "function": "subdominant",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": "V/VII",
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 42,
+          "name": "F#2",
+          "display": "F♯2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": 7
+        },
+        {
+          "voiceId": "v1",
+          "midi": 54,
+          "name": "F#3",
+          "display": "F♯3",
+          "octave": 3,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "C#4",
+          "display": "C♯4",
+          "octave": 4,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v3",
+          "midi": 70,
+          "name": "A#4",
+          "display": "A♯4",
+          "octave": 4,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v4",
+          "midi": 73,
+          "name": "C#5",
+          "display": "C♯5",
+          "octave": 5,
+          "role": "fifth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "detected_chord",
+      "sources": [
+        {
+          "type": "external_reference",
+          "reference": "hooktheory",
+          "description": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)"
+        },
+        {
+          "type": "audio_evidence",
+          "method": "bass CQT chroma + pYIN, treble chroma (lbe.crosscheck)",
+          "audioBass": [
+            "F#",
+            "F#"
+          ],
+          "topTreble": [
+            "C#",
+            "G#",
+            "F#",
+            "D#",
+            "B"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "confidence": {
+        "level": "high",
+        "basis": "cross-check: external chord F#; audio bass F# (CQT F# share 0.392, pYIN F#); root votes 2/2; third present; chord tones in top 5: 0.67; extensions confirmed",
+        "score": null,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "verified",
+        "notes": "hooktheory reference vs audio"
+      },
+      "notes": ""
+    },
+    {
+      "id": "c019",
+      "start": 30.464102,
+      "end": 32.370998,
+      "startBeat": 64.0,
+      "endBeat": 68.0061,
+      "bar": 17,
+      "beatInBar": 1.0,
+      "symbol": "Dbmaj9",
+      "display": "D♭maj9",
+      "root": "Db",
+      "bass": "Db",
+      "quality": "maj9",
+      "qualityName": "major ninth",
+      "inversion": 0,
+      "pitchClasses": [
+        1,
+        5,
+        8,
+        0,
+        3
+      ],
+      "tones": [
+        {
+          "interval": "1",
+          "role": "root",
+          "name": "Db"
+        },
+        {
+          "interval": "3",
+          "role": "third",
+          "name": "F"
+        },
+        {
+          "interval": "5",
+          "role": "fifth",
+          "name": "Ab"
+        },
+        {
+          "interval": "7",
+          "role": "seventh",
+          "name": "C"
+        },
+        {
+          "interval": "9",
+          "role": "ninth",
+          "name": "Eb"
+        }
+      ],
+      "function": {
+        "roman": "bbIImaj9",
+        "function": "chromatic",
+        "diatonic": false,
+        "borrowed": true,
+        "borrowedFrom": "C# major",
+        "secondaryDominant": null,
+        "status": "borrowed from C# major",
+        "inversionName": "root position"
+      },
+      "voicing": [
+        {
+          "voiceId": "bass",
+          "midi": 37,
+          "name": "Db2",
+          "display": "D♭2",
+          "octave": 2,
+          "role": "root",
+          "velocity": 96,
+          "commonTone": false,
+          "movement": -5
+        },
+        {
+          "voiceId": "v1",
+          "midi": 53,
+          "name": "F3",
+          "display": "F3",
+          "octave": 3,
+          "role": "third",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": -1
+        },
+        {
+          "voiceId": "v2",
+          "midi": 61,
+          "name": "Db4",
+          "display": "D♭4",
+          "octave": 4,
+          "role": "root",
+          "velocity": 84,
+          "commonTone": true,
+          "movement": 0
+        },
+        {
+          "voiceId": "v3",
+          "midi": 72,
+          "name": "C5",
+          "display": "C5",
+          "octave": 5,
+          "role": "seventh",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        },
+        {
+          "voiceId": "v4",
+          "midi": 75,
+          "name": "Eb5",
+          "display": "E♭5",
+          "octave": 5,
+          "role": "ninth",
+          "velocity": 84,
+          "commonTone": false,
+          "movement": 2
+        }
+      ],
+      "voicingClassification": "reconstructed_voicing",
+      "classification": "unverified_hypothesis",
+      "sources": [
+        {
+          "method": "lbe.template_hmm",
+          "symbol": "Dbmaj9",
+          "score": 0.602,
+          "margin": 0.0164
+        },
+        {
+          "method": "essentia.ChordsDetection",
+          "symbol": "F#m",
+          "strength": 0.621,
+          "sameRoot": false,
+          "sameFamily": false
+        },
+        {
+          "method": "bass(chroma+pyin)",
+          "pcChroma": 6,
+          "chromaShare": 0.15,
+          "midi": 30,
+          "pcF0": 6,
+          "voicedRatio": 0.873,
+          "agreement": true,
+          "pc": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "symbol": "Dbmaj7",
+          "score": 0.5856
+        },
+        {
+          "symbol": "Dmaj9",
+          "score": 0.5816
+        },
+        {
+          "symbol": "Db9",
+          "score": 0.5716
+        },
+        {
+          "symbol": "Dbm9",
+          "score": 0.5713
+        }
+      ],
+      "confidence": {
+        "level": "low",
+        "rootLevel": "low",
+        "qualityLevel": "low",
+        "basis": "template score 0.602, margin to next label 0.0164; Essentia: F#m (strength 0.621); bass: Gb (non_chord_bass; bass pitch class not in chord (share 0.15): passing tone, pedal or misdetection); transcribed pitch classes [1, 4, 6, 8, 11], chord-tone coverage 0.4, outside share 0.634; root evidence: low; chord-quality evidence: low (extension tones NOT confirmed in transcription)",
+        "score": 0.0164,
+        "calibrated": false
+      },
+      "verification": {
+        "status": "conflict",
+        "notes": "automatic cross-check; requires human analysis approval"
+      },
+      "notes": ""
+    }
+  ],
+  "noteEvents": [
+    {
+      "id": "n0001",
+      "voiceId": "bass",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 0.714002,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0002",
+      "voiceId": "v1",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 0.714002,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0003",
+      "voiceId": "v2",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 0.714002,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0004",
+      "voiceId": "v3",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 11.424038,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0005",
+      "voiceId": "v4",
+      "chordId": "c001",
+      "start": 0.0,
+      "end": 12.13804,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0006",
+      "voiceId": "bass",
+      "chordId": "c002",
+      "start": 0.714002,
+      "end": 3.808013,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0007",
+      "voiceId": "v1",
+      "chordId": "c002",
+      "start": 0.714002,
+      "end": 4.522015,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0008",
+      "voiceId": "v2",
+      "chordId": "c002",
+      "start": 0.714002,
+      "end": 4.522015,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0009",
+      "voiceId": "bass",
+      "chordId": "c003",
+      "start": 3.808013,
+      "end": 4.522015,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0010",
+      "voiceId": "bass",
+      "chordId": "c004",
+      "start": 4.522015,
+      "end": 7.616025,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0011",
+      "voiceId": "v1",
+      "chordId": "c004",
+      "start": 4.522015,
+      "end": 7.616025,
+      "midi": 57,
+      "name": "A3",
+      "display": "A3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0012",
+      "voiceId": "v2",
+      "chordId": "c004",
+      "start": 4.522015,
+      "end": 8.330028,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0013",
+      "voiceId": "bass",
+      "chordId": "c005",
+      "start": 7.616025,
+      "end": 8.330028,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0014",
+      "voiceId": "v1",
+      "chordId": "c005",
+      "start": 7.616025,
+      "end": 8.330028,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0015",
+      "voiceId": "bass",
+      "chordId": "c006",
+      "start": 8.330028,
+      "end": 11.424038,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0016",
+      "voiceId": "v1",
+      "chordId": "c006",
+      "start": 8.330028,
+      "end": 11.424038,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0017",
+      "voiceId": "v2",
+      "chordId": "c006",
+      "start": 8.330028,
+      "end": 11.424038,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0018",
+      "voiceId": "bass",
+      "chordId": "c007",
+      "start": 11.424038,
+      "end": 12.13804,
+      "midi": 33,
+      "name": "A1",
+      "display": "A1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0019",
+      "voiceId": "v1",
+      "chordId": "c007",
+      "start": 11.424038,
+      "end": 12.13804,
+      "midi": 57,
+      "name": "A3",
+      "display": "A3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0020",
+      "voiceId": "v2",
+      "chordId": "c007",
+      "start": 11.424038,
+      "end": 12.13804,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0021",
+      "voiceId": "v3",
+      "chordId": "c007",
+      "start": 11.424038,
+      "end": 12.13804,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0022",
+      "voiceId": "bass",
+      "chordId": "c008",
+      "start": 12.13804,
+      "end": 12.852043,
+      "midi": 35,
+      "name": "B1",
+      "display": "B1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0023",
+      "voiceId": "v1",
+      "chordId": "c008",
+      "start": 12.13804,
+      "end": 15.232051,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0024",
+      "voiceId": "v2",
+      "chordId": "c008",
+      "start": 12.13804,
+      "end": 12.852043,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0025",
+      "voiceId": "v3",
+      "chordId": "c008",
+      "start": 12.13804,
+      "end": 12.852043,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0026",
+      "voiceId": "v4",
+      "chordId": "c008",
+      "start": 12.13804,
+      "end": 12.852043,
+      "midi": 75,
+      "name": "D#5",
+      "display": "D♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0027",
+      "voiceId": "bass",
+      "chordId": "c009",
+      "start": 12.852043,
+      "end": 15.232051,
+      "midi": 42,
+      "name": "F#2",
+      "display": "F♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0028",
+      "voiceId": "v2",
+      "chordId": "c009",
+      "start": 12.852043,
+      "end": 15.946053,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0029",
+      "voiceId": "v3",
+      "chordId": "c009",
+      "start": 12.852043,
+      "end": 15.232051,
+      "midi": 70,
+      "name": "A#4",
+      "display": "A♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0030",
+      "voiceId": "v4",
+      "chordId": "c009",
+      "start": 12.852043,
+      "end": 15.232051,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0031",
+      "voiceId": "bass",
+      "chordId": "c010",
+      "start": 15.232051,
+      "end": 15.946053,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0032",
+      "voiceId": "v1",
+      "chordId": "c010",
+      "start": 15.232051,
+      "end": 15.946053,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0033",
+      "voiceId": "v3",
+      "chordId": "c010",
+      "start": 15.232051,
+      "end": 26.656089,
+      "midi": 68,
+      "name": "G#4",
+      "display": "G♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0034",
+      "voiceId": "v4",
+      "chordId": "c010",
+      "start": 15.232051,
+      "end": 27.370091,
+      "midi": 76,
+      "name": "E5",
+      "display": "E5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0035",
+      "voiceId": "bass",
+      "chordId": "c011",
+      "start": 15.946053,
+      "end": 19.040063,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0036",
+      "voiceId": "v1",
+      "chordId": "c011",
+      "start": 15.946053,
+      "end": 19.754066,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0037",
+      "voiceId": "v2",
+      "chordId": "c011",
+      "start": 15.946053,
+      "end": 19.754066,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0038",
+      "voiceId": "bass",
+      "chordId": "c012",
+      "start": 19.040063,
+      "end": 19.754066,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0039",
+      "voiceId": "bass",
+      "chordId": "c013",
+      "start": 19.754066,
+      "end": 22.848076,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0040",
+      "voiceId": "v1",
+      "chordId": "c013",
+      "start": 19.754066,
+      "end": 22.848076,
+      "midi": 57,
+      "name": "A3",
+      "display": "A3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0041",
+      "voiceId": "v2",
+      "chordId": "c013",
+      "start": 19.754066,
+      "end": 23.562079,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0042",
+      "voiceId": "bass",
+      "chordId": "c014",
+      "start": 22.848076,
+      "end": 23.562079,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0043",
+      "voiceId": "v1",
+      "chordId": "c014",
+      "start": 22.848076,
+      "end": 23.562079,
+      "midi": 56,
+      "name": "G#3",
+      "display": "G♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0044",
+      "voiceId": "bass",
+      "chordId": "c015",
+      "start": 23.562079,
+      "end": 26.656089,
+      "midi": 37,
+      "name": "C#2",
+      "display": "C♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "restrike"
+    },
+    {
+      "id": "n0045",
+      "voiceId": "v1",
+      "chordId": "c015",
+      "start": 23.562079,
+      "end": 26.656089,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0046",
+      "voiceId": "v2",
+      "chordId": "c015",
+      "start": 23.562079,
+      "end": 26.656089,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0047",
+      "voiceId": "bass",
+      "chordId": "c016",
+      "start": 26.656089,
+      "end": 27.370091,
+      "midi": 33,
+      "name": "A1",
+      "display": "A1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0048",
+      "voiceId": "v1",
+      "chordId": "c016",
+      "start": 26.656089,
+      "end": 27.370091,
+      "midi": 57,
+      "name": "A3",
+      "display": "A3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0049",
+      "voiceId": "v2",
+      "chordId": "c016",
+      "start": 26.656089,
+      "end": 27.370091,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0050",
+      "voiceId": "v3",
+      "chordId": "c016",
+      "start": 26.656089,
+      "end": 27.370091,
+      "midi": 69,
+      "name": "A4",
+      "display": "A4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0051",
+      "voiceId": "bass",
+      "chordId": "c017",
+      "start": 27.370091,
+      "end": 28.084094,
+      "midi": 35,
+      "name": "B1",
+      "display": "B1",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0052",
+      "voiceId": "v1",
+      "chordId": "c017",
+      "start": 27.370091,
+      "end": 30.464102,
+      "midi": 54,
+      "name": "F#3",
+      "display": "F♯3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0053",
+      "voiceId": "v2",
+      "chordId": "c017",
+      "start": 27.370091,
+      "end": 28.084094,
+      "midi": 59,
+      "name": "B3",
+      "display": "B3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0054",
+      "voiceId": "v3",
+      "chordId": "c017",
+      "start": 27.370091,
+      "end": 28.084094,
+      "midi": 71,
+      "name": "B4",
+      "display": "B4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0055",
+      "voiceId": "v4",
+      "chordId": "c017",
+      "start": 27.370091,
+      "end": 28.084094,
+      "midi": 75,
+      "name": "D#5",
+      "display": "D♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0056",
+      "voiceId": "bass",
+      "chordId": "c018",
+      "start": 28.084094,
+      "end": 30.464102,
+      "midi": 42,
+      "name": "F#2",
+      "display": "F♯2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0057",
+      "voiceId": "v2",
+      "chordId": "c018",
+      "start": 28.084094,
+      "end": 32.370998,
+      "midi": 61,
+      "name": "C#4",
+      "display": "C♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0058",
+      "voiceId": "v3",
+      "chordId": "c018",
+      "start": 28.084094,
+      "end": 30.464102,
+      "midi": 70,
+      "name": "A#4",
+      "display": "A♯4",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0059",
+      "voiceId": "v4",
+      "chordId": "c018",
+      "start": 28.084094,
+      "end": 30.464102,
+      "midi": 73,
+      "name": "C#5",
+      "display": "C♯5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0060",
+      "voiceId": "bass",
+      "chordId": "c019",
+      "start": 30.464102,
+      "end": 32.370998,
+      "midi": 37,
+      "name": "Db2",
+      "display": "D♭2",
+      "velocity": 96,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0061",
+      "voiceId": "v1",
+      "chordId": "c019",
+      "start": 30.464102,
+      "end": 32.370998,
+      "midi": 53,
+      "name": "F3",
+      "display": "F3",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0062",
+      "voiceId": "v3",
+      "chordId": "c019",
+      "start": 30.464102,
+      "end": 32.370998,
+      "midi": 72,
+      "name": "C5",
+      "display": "C5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    },
+    {
+      "id": "n0063",
+      "voiceId": "v4",
+      "chordId": "c019",
+      "start": 30.464102,
+      "end": 32.370998,
+      "midi": 75,
+      "name": "Eb5",
+      "display": "E♭5",
+      "velocity": 84,
+      "classification": "reconstructed_voicing",
+      "tiedFromPrevious": false,
+      "articulation": "sustain"
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "chorus",
+      "start": 0.0,
+      "end": 32.370998,
+      "arrangement": "sustain"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "date": "2026-12-04T13:38:47+00:00",
+      "author": "lbe.analyze",
+      "change": "draft from automatic analysis"
+    },
+    {
+      "revision": 2,
+      "date": "2026-12-04T13:42:11+00:00",
+      "author": "lbe.crosscheck",
+      "change": "18 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (none: no chord)"
+    }
+  ]
+}

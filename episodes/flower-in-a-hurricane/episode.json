@@ -6,8 +6,8 @@
   "title": "Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)",
   "section": {
     "label": "chorus",
-    "start": null,
-    "end": null
+    "start": 65.083,
+    "end": 97.454
   },
   "format": "guess-the-song",
   "difficulty": "medium",
@@ -16,7 +16,7 @@
   "soundPreset": "signature_emotional",
   "instruments": [],
   "status": {
-    "phase": "created",
+    "phase": "analysis-ready-for-approval",
     "created": "2026-12-04T13:22:41+00:00",
     "analysisApproval": {
       "approved": false
@@ -31,5 +31,32 @@
     "images": "none",
     "risk": "TBD",
     "note": "fill in before publishing; no automatic legal clearance"
+  },
+  "arrangement": {
+    "bars": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        9
+      ]
+    ],
+    "labels": [
+      "Chorus: our chords",
+      "+ original riff",
+      "+ drums & band",
+      "+ vocals"
+    ],
+    "set": "2026-12-04T13:42:30+00:00"
   }
 }
