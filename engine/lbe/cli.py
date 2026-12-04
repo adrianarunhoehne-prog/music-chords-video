@@ -6,7 +6,9 @@ Workflow (PROJECT_SPEC §25). Commands marked ⏸ stop for the user:
   lbe new <id> [--format ...]              create an episode folder
   lbe import <id> <file> [--start --end]   copy the user's source file (read-only, hashed)
   lbe analyze <id>                         tempo, key, chords, bass, notes, verification
-                                           -> analysis/ANALYSIS_REPORT.md + draft music.json
+                                           -> analysis/ANALYSIS_REPORT.md + draft music.json,
+                                           excerpt repeated into a 61–70 s loop (lbe arrange)
+  lbe arrange <id> [--repeats N]           redo the loop arrangement of the analysed excerpt
   ⏸ analysis approval                      the USER reviews the report; only then:
   lbe approve-analysis <id> --by NAME      records approval + music.json hash
   lbe build <id>                           music.json (authored progression or approved
@@ -39,7 +41,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .data import read_json, sha256_file, validate_music, write_json
+from .data import ValidationError, read_json, sha256_file, validate_music, write_json
 from .paths import EPISODES_DIR, EXPORTS_DIR, ROOT
 
 TEST_EPISODE = "test-backdoor-loop"
@@ -54,6 +56,19 @@ def _ep(eid: str) -> Path:
     if not p.exists():
         sys.exit(f"episode '{eid}' not found in {EPISODES_DIR.relative_to(ROOT)}/")
     return p
+
+
+NEXT_STEP = {"music.json": "run `lbe analyze` (song) or `lbe build` (authored test data) first",
+             "storyboard.json": "run `lbe storyboard` first",
+             "creative.json": "the episode folder is incomplete – recreate it with `lbe new`"}
+
+
+def _read(ep: Path, name: str) -> dict:
+    """Read an episode file, or stop with the step that creates it (no traceback for the owner)."""
+    f = ep / name
+    if not f.exists():
+        sys.exit(f"{f.relative_to(ROOT)} not found – {NEXT_STEP.get(name, 'create it first')}")
+    return read_json(f)
 
 
 def _episode(ep: Path) -> dict:
@@ -133,7 +148,7 @@ def cmd_import(a) -> None:
     episode["status"]["phase"] = "imported"
     episode["section"].update({"start": a.start, "end": a.end})
     _save_episode(ep, episode)
-    _print({k: info[k] for k in info if k in ("file", "sha256", "probe", "analysisCopy")})
+    _print({k: info[k] for k in info if k in ("stored", "sha256", "probe", "midi", "analysisCopy")})
 
 
 def analysis_music(ep: Path, summary: dict, segments, episode: dict) -> dict:
@@ -144,19 +159,32 @@ def analysis_music(ep: Path, summary: dict, segments, episode: dict) -> dict:
     imp = read_json(ep / "work" / "import.json")
     import soundfile as sf
     dur = sf.info(str(ep / "work" / "analysis.wav")).duration
+    # beat-synchronous segments can end a little after the excerpt: cut them at its end
+    segments = [s for s in segments if s.start < dur - 1e-6]
+    for s in segments:
+        s.end = min(s.end, dur)
     kc = key_consensus(summary["key"])
     beats = summary["tempo"]["beatTimes"]
+    bpm = float(summary["tempo"]["bpm"])
+    # Beat 0 = first detected beat, moved back by whole bars until it is at or before the first
+    # chord, so a chord before the first beat (pickup) still lands in bar 1. Downbeats are not
+    # detected: bar numbers assume the first beat is a downbeat (stated in tempoConfidence).
+    offset = beats[0] if beats else 0.0
+    first = min((s.start for s in segments), default=0.0)
+    while offset > first + 1e-6:
+        offset -= 4 * 60.0 / bpm
     meta = {
         "id": episode["id"], "title": episode.get("title") or episode["id"], "kind": "song",
         "key": f"{kc['tonic']} {kc['mode']}", "keySource": "analysis", "keyConfidence": kc["confidence"],
-        "bpm": summary["tempo"]["bpm"], "beatsPerBar": 4, "offsetSec": beats[0] if beats else 0.0,
+        "bpm": bpm, "beatsPerBar": 4, "offsetSec": round(offset, 6),
         "tempoSource": "analysis",
-        "tempoConfidence": {"level": "medium", "basis": summary["tempo"]["method"] + "; " + summary["tempo"]["note"],
+        "tempoConfidence": {"level": "medium", "basis": summary["tempo"]["method"] + "; " + summary["tempo"]["note"]
+                            + "; bar lines assume the first detected beat is a downbeat (downbeats not detected)",
                             "score": None, "calibrated": False},
         "durationSec": round(dur, 6),
         "sections": [{"id": "s1", "label": episode["section"].get("label") or "excerpt", "start": 0.0,
                       "end": round(dur, 6), "arrangement": "sustain"}],
-        "source": {"type": "analysis", "file": imp["file"], "sha256": imp["sha256"],
+        "source": {"type": imp.get("type", "audio"), "file": imp["stored"], "sha256": imp["sha256"],
                    "excerpt": imp.get("analysisCopy", {}).get("excerpt")},
         "history": [{"revision": 1, "date": _now(), "author": "lbe.analyze", "change": "draft from automatic analysis"}],
     }
@@ -175,6 +203,8 @@ def analysis_report(episode: dict, summary: dict, rows: list[dict], music: dict)
              f"- Tempo: **{summary['tempo']['bpm']} BPM** – {summary['tempo']['note']}", "",
              "| # | Start | End | Chord | Classification | Root | Quality | Overall | Status | Evidence |",
              "|---|---|---|---|---|---|---|---|---|---|"]
+    dur = music["timebase"]["durationSec"]
+    rows = [{**r, "end": min(r["end"], dur)} for r in rows if r["start"] < dur]  # as cut in music.json
     for r in rows:
         if "skipped" in r:
             lines.append(f"| {r['index']} | {r['start']:.2f} | {r['end']:.2f} | – | – | – | – | – | skipped | {r['skipped']} |")
@@ -217,13 +247,56 @@ def cmd_analyze(a) -> None:
     (ep / "analysis").mkdir(exist_ok=True)
     write_json(ep / "analysis" / "verification.json", {"rows": rows, "stats": pipeline.stats(summary), "log": summary["log"]})
     write_json(ep / "music.json", music)
-    (ep / "analysis" / "ANALYSIS_REPORT.md").write_text(analysis_report(episode, summary, rows, music))
+    report = analysis_report(episode, summary, rows, music)
+    (ep / "analysis" / "ANALYSIS_REPORT.md").write_text(report)
     episode["status"].update({"phase": "analysis-ready-for-approval", "analysisApproval": {"approved": False},
                               "previewApproval": {"approved": False}})
     _save_episode(ep, episode)
     print(f"analysis written: {ep.relative_to(ROOT)}/analysis/ANALYSIS_REPORT.md")
     print(f"validation errors: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs[:10])))
+    _arrange(ep, repeats=None)
     print("⏸ STOP: the user must review and approve the analysis before anything is rendered.")
+
+
+def _arrange(ep: Path, *, repeats: int | None) -> bool:
+    """Excerpt music.json -> 61–70 s seamless loop (keeps the excerpt in analysis/). The result
+    is what the user approves, so the approval covers exactly what is rendered."""
+    from .arrangement import arrange_loop
+    excerpt_file = ep / "analysis" / "music.excerpt.json"
+    music = read_json(excerpt_file) if excerpt_file.exists() else _read(ep, "music.json")
+    report = ep / "analysis" / "ANALYSIS_REPORT.md"
+    try:
+        looped = arrange_loop(music, repeats=repeats, date=_now())
+        validate_music(looped)
+    except (ValueError, ValidationError) as e:
+        msg = f"Not arranged yet: {e}"
+        print(f"arrange: {msg}")
+        if report.exists():
+            report.write_text(report.read_text() + f"\n## Episode length\n\n{msg}\n")
+        return False
+    write_json(excerpt_file, music)
+    write_json(ep / "music.json", looped)
+    k = len(looped["sections"])
+    line = (f"The analysed excerpt ({music['timebase']['durationSec']:.2f} s) is repeated {k}× into a "
+            f"{looped['timebase']['durationSec']:.2f} s seamless loop (the episode length). Chords, "
+            "classifications and confidence are unchanged; voicings are re-optimised so the loop seam is "
+            "voiced like every other chord change. The excerpt itself is kept in `analysis/music.excerpt.json`.")
+    if report.exists():
+        text = report.read_text().split("\n## Episode length")[0]
+        report.write_text(text.rstrip("\n") + f"\n\n## Episode length\n\n{line}\n")
+    episode = _episode(ep)
+    if episode["status"].get("analysisApproval", {}).get("approved"):
+        print("note: the earlier analysis approval no longer matches music.json – the user must approve again")
+    _save_episode(ep, episode)
+    print(f"arranged: excerpt × {k} = {looped['timebase']['durationSec']:.3f} s loop, "
+          f"{len(looped['chords'])} chord events, {len(looped['noteEvents'])} note events")
+    return True
+
+
+def cmd_arrange(a) -> None:
+    ep = _ep(a.id)
+    if not _arrange(ep, repeats=a.repeats):
+        sys.exit(1)
 
 
 def cmd_approve(a, which: str) -> None:
@@ -261,7 +334,7 @@ def cmd_build(a) -> None:
         write_json(ep / "music.json", music)
         src = "progression.json"
     elif (ep / "music.json").exists():
-        music = read_json(ep / "music.json")
+        music = _read(ep, "music.json")
         src = "music.json (analysis)"
         if not episode.get("internalTest") and not episode["status"].get("analysisApproval", {}).get("approved"):
             print("note: analysis not approved yet – build is allowed, rendering is not")
@@ -283,7 +356,7 @@ def cmd_audio(a) -> None:
     episode = _episode(ep)
     preset = a.preset or episode.get("soundPreset", "signature_emotional")
     melody_free = episode.get("format") == "guess-the-song"
-    meta = render_audio(read_json(ep / "music.json"), ep / "build" / "audio", preset=preset, forbid_melody=melody_free)
+    meta = render_audio(_read(ep, "music.json"), ep / "build" / "audio", preset=preset, forbid_melody=melody_free)
     _print({"file": meta["file"], "renderSeconds": meta["renderSeconds"], "qa": {k: v.get("status") for k, v in meta["qa"].items() if isinstance(v, dict)},
             "overall": meta["qa"]["overall"]})
 
@@ -296,8 +369,8 @@ def cmd_storyboard(a) -> None:
     fmt = episode.get("format", "guess-the-song")
     if not (ROOT / "config" / "formats" / f"{fmt}.json").exists():
         sys.exit(f"format '{fmt}' has no storyboard template yet (implemented: guess-the-song); see docs/ARCHITECTURE.md")
-    music = read_json(ep / "music.json")
-    sb = build_storyboard(music, episode, read_json(ep / "creative.json"))
+    music = _read(ep, "music.json")
+    sb = build_storyboard(music, episode, _read(ep, "creative.json"))
     errs, warns = validate_quiz(sb["quiz"], fmt=episode.get("format", "guess-the-song"), music=music)
     write_json(ep / "storyboard.json", sb)
     (ep / "storyboard.md").write_text(storyboard_markdown(sb))
@@ -334,7 +407,7 @@ def cmd_qa(a) -> None:
 def cmd_stills(a) -> None:
     from .render.manifest import build_manifest
     ep = _ep(a.id)
-    man = build_manifest(read_json(ep / "music.json"), read_json(ep / "storyboard.json"), _episode(ep), preset=a.preset)
+    man = build_manifest(_read(ep, "music.json"), _read(ep, "storyboard.json"), _episode(ep), preset=a.preset)
     mpath = ep / "build" / f"manifest.{a.preset}.json"
     write_json(mpath, man)
     out = ep / "qa" / "stills"
@@ -396,8 +469,8 @@ def cmd_package(a) -> None:
     d = {k: out / k for k in ("video", "audio", "visual", "social", "docs", "source")}
     for p in d.values():
         p.mkdir(parents=True)
-    music = read_json(ep / "music.json")
-    creative = read_json(ep / "creative.json")
+    music = _read(ep, "music.json")
+    creative = _read(ep, "creative.json")
     man = read_json(ep / "build" / "manifest.final.json")
     # video: one 9:16 master serves TikTok, Reels and Shorts (same spec); preview alongside
     shutil.copy2(final, d["video"] / f"{a.id}_master_{man['width']}x{man['height']}_{man['fps']}fps.mp4")
@@ -540,6 +613,10 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--no-essentia", action="store_true")
     s.add_argument("--no-basic-pitch", action="store_true")
     s.set_defaults(fn=cmd_analyze)
+    s = sub.add_parser("arrange")
+    s.add_argument("id")
+    s.add_argument("--repeats", type=int, help="override the automatic whole-number repeat count")
+    s.set_defaults(fn=cmd_arrange)
     for which in ("analysis", "preview"):
         s = sub.add_parser(f"approve-{which}")
         s.add_argument("id")

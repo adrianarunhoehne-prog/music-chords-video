@@ -5,7 +5,9 @@ description: Run and track an episode through the 12-phase letsbreakdown.adrian 
 # Production orchestrator (§25, project-orchestrator + project-memory + content-format-director)
 
 1. `lbe status <id>` – phase, approvals, whether music.json changed since approval, QA results.
-2. Follow the phase order in `CLAUDE.md`. Two hard stops:
+2. Follow the phase order in `CLAUDE.md`. In phase 1 ask the owner for song, artist and a
+   section whose length repeats into 61–70 s (whole bars); `lbe analyze` checks and arranges it.
+   Two hard stops:
    - Phase 5: send `analysis/ANALYSIS_REPORT.md` (+ reconstruction WAV/MP4 and stills via
      SendUserFile). Wait for an explicit "freigegeben"/approval. Then
      `lbe approve-analysis <id> --by "<owner>"`.

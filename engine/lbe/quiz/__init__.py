@@ -19,7 +19,11 @@ def validate_quiz(quiz: dict, *, fmt: str = "guess-the-song", music: dict | None
     if len(correct) != 1:
         errors.append(f"exactly one correct answer required, found {len(correct)}")
     texts = [o["text"].strip().lower() for o in opts]
-    if len(set(texts)) != len(texts):
+    empty = sum(1 for t in texts if not t)
+    if empty:
+        errors.append(f"{empty} answer option(s) empty – fill in creative.json (phase 6)")
+    filled = [t for t in texts if t]
+    if len(set(filled)) != len(filled):
         errors.append("duplicate answer options")
     for o in opts:
         if len(o["text"]) > 34:

@@ -38,8 +38,11 @@ outside labelled "What if" experiments · minimal running costs.
 ## Workflow (one episode = `episodes/<id>/`)
 ```
 lbe new <id> --artist A --title T --section "chorus"     # phase 1 (owner gives song + section)
+#   section length must repeat into 61–70 s (e.g. 4 bars at 72 BPM = 13.3 s × 5); analyze says if not
 lbe import <id> <file> --start S --end E                 # phase 2 (read-only copy + sha256)
-lbe analyze <id>                                         # phases 3–4 -> analysis/ANALYSIS_REPORT.md
+lbe analyze <id>                                         # phases 3–4 -> analysis/ANALYSIS_REPORT.md;
+                                                         # excerpt auto-repeated to a 61–70 s loop
+                                                         # (lbe arrange <id> [--repeats N] to redo)
   ⏸ owner reviews report + `lbe audio` reconstruction + stills -> explicit approval
 lbe approve-analysis <id> --by <owner name>              # phase 5
 edit creative.json (hook, question, 2–4 options, reveal)  # phase 6

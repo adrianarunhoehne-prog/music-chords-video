@@ -38,7 +38,7 @@
     "finalRender": "allowed for internal test",
     "package": {
       "dir": "exports/test-backdoor-loop",
-      "at": "2026-12-04T04:58:09+00:00",
+      "at": "2026-12-04T05:10:41+00:00",
       "qaOverall": "PASS"
     }
   },

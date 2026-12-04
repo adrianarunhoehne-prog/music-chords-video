@@ -6,13 +6,15 @@ Two entry points share one core:
   material, Format F "what if" variants).
 * ``build_from_segments`` – time-based chord segments from the analysis pipeline
   (detected chords, optional transcribed notes and bass notes).
+* ``arrange_loop`` – an analysed song excerpt repeated a whole number of times into a
+  61–70 s seamless loop (the episode length), chords and their evidence unchanged.
 
 Voicings come from ``lbe.voiceleading``. Every chord and note carries its
 classification so a reconstructed voicing is never presented as a transcription.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from ..data import SCHEMA_VERSION
 from ..theory import Chord, harmonic_context, midi_to_name, parse_chord, parse_key
@@ -231,3 +233,71 @@ def build_from_progression(spec: dict, *, vl: VLConfig | None = None) -> dict:
     meta = {**spec, "durationSec": t, "sections": sections,
             "source": spec.get("source", {"type": "synthetic", "description": "authored progression"})}
     return build_from_segments(segments, meta=meta, vl=vl, loop=bool(spec.get("loop", False)))
+
+
+def segments_from_music(music: dict) -> list[Segment]:
+    """Chord events of a MusicData back into segments (classification, confidence, evidence and
+    transcribed notes kept; the detected bass stays fixed where the analysis confirmed it)."""
+    segs = []
+    for i, c in enumerate(music["chords"]):
+        bass = next((v["midi"] for v in c.get("voicing", []) if v["voiceId"] == "bass"), None)
+        src_bass = next((x.get("midi") for x in c.get("sources", []) if str(x.get("method", "")).startswith("bass")), None)
+        segs.append(Segment(symbol=c["symbol"], start=c["start"], end=c["end"],
+                            classification=c["classification"], confidence=c["confidence"],
+                            verification=c["verification"], sources=c.get("sources", []),
+                            alternatives=c.get("alternatives", []),
+                            detected_notes=[d["midi"] for d in c.get("detectedNotes", [])] or None,
+                            fixed_bass=bass if bass is not None and bass == src_bass else None,
+                            progression_index=i, notes=c.get("notes", "")))
+    return segs
+
+
+def loop_repeats(excerpt_sec: float, *, target: float = 66.0, lo: float = 61.0, hi: float = 70.0) -> int | None:
+    """Whole number of repeats whose total length is inside [lo, hi] and closest to target."""
+    fits = [k for k in range(1, 41) if lo - 1e-6 <= k * excerpt_sec <= hi + 1e-6]
+    return min(fits, key=lambda k: abs(k * excerpt_sec - target)) if fits else None
+
+
+def arrange_loop(music: dict, *, repeats: int | None = None, target: float = 66.0, lo: float = 61.0,
+                 hi: float = 70.0, date: str = "") -> dict:
+    """Analysed excerpt (not a loop) -> episode-length seamless loop.
+
+    The excerpt is repeated a whole number of times, so the end leads back into the start
+    exactly as the song does when the section repeats. Nothing new is added: chord symbols,
+    classifications, confidence, verification and transcribed notes are copied; gaps stay
+    gaps. Voicings are re-optimised cyclically so the seam is voiced like any other change.
+    """
+    if music["timebase"].get("loop"):
+        raise ValueError("music.json is already a loop; arrange works on an analysed excerpt")
+    d = float(music["timebase"]["durationSec"])
+    k = repeats or loop_repeats(d, target=target, lo=lo, hi=hi)
+    if not k:
+        fits = ", ".join(f"{lo / n:.1f}–{hi / n:.1f} s ({n}×)" for n in range(1, 6))
+        raise ValueError(f"no whole number of repeats of the {d:.2f} s excerpt gives {lo:.0f}–{hi:.0f} s. "
+                         f"Excerpt lengths that fit: {fits}. Choose the section boundaries accordingly.")
+    base = segments_from_music(music)
+    segs = [replace(sg, start=round(sg.start + r * d, 6), end=round(sg.end + r * d, 6))
+            for r in range(k) for sg in base]
+    label = (music.get("sections") or [{"label": "excerpt"}])[0]["label"]
+    rev = int(music.get("revision", 1)) + 1
+    src = dict(music.get("source", {"type": "manual"}))
+    src["description"] = f"analysed excerpt ({d:.3f} s) repeated {k}× as a seamless loop (lbe arrange)"
+    tempo, key = music["tempo"], music["key"]
+    meta = {
+        "id": music["id"], "title": music.get("title", music["id"]), "kind": music.get("kind", "song"),
+        "revision": rev, "source": src, "sampleRate": music["timebase"].get("sampleRate", 48000),
+        "key": f"{key['tonic']} {key['mode']}", "keySource": key.get("source", "analysis"),
+        "bpm": tempo["bpm"], "beatsPerBar": tempo["beatsPerBar"], "offsetSec": tempo.get("offsetSec", 0.0),
+        "tempoSource": tempo.get("source", "analysis"), "durationSec": round(k * d, 6),
+        "sections": [{"id": f"s{r + 1}", "label": f"{label} ({r + 1}/{k})", "start": round(r * d, 6),
+                      "end": round((r + 1) * d, 6), "arrangement": "sustain"} for r in range(k)],
+        "history": list(music.get("history", [])) + [{
+            "revision": rev, "date": date, "author": "lbe.arrange",
+            "change": f"excerpt repeated {k}× ({k * d:.3f} s) as a seamless loop; chords, classifications "
+                      "and confidence unchanged; voicings re-optimised cyclically"}],
+    }
+    if "confidence" in key:
+        meta["keyConfidence"] = key["confidence"]
+    if "confidence" in tempo:
+        meta["tempoConfidence"] = tempo["confidence"]
+    return build_from_segments(segs, meta=meta, loop=True)

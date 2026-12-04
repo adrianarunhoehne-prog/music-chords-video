@@ -23,7 +23,7 @@ Testing). All versions are pinned (`requirements.lock`, `package-lock.json`).
 | Theory cross-check | music21 10.5.2 | BSD-3 | Available; own theory module is used in the pipeline. |
 | Validation | jsonschema 4.26.0 | MIT | Music data schema. |
 | Images | Pillow 13.0.0 | MIT-CMU | Contact sheets. |
-| Tests | pytest, vitest 3.2.4, TypeScript 5.9.3 | MIT | 49 Python + 11 TypeScript tests. |
+| Tests | pytest, vitest 3.2.4, TypeScript 5.9.3 | MIT | 55 Python + 11 TypeScript tests. |
 
 ## Evaluated, not used (yet)
 
@@ -33,14 +33,14 @@ Testing). All versions are pinned (`requirements.lock`, `package-lock.json`).
 | TensorFlow Basic Pitch backend | not installable | no cp313 wheels; ONNX backend used. |
 | Remotion Lambda / cloud render farms | not used | running costs; needs explicit approval. |
 | Paid chord APIs / plugins | not used | §1/§31: no paid services without approval. |
-| GPU rendering | not needed | 66.7 s final renders in ≈ 4.5 min on 4 vCPU. |
+| GPU rendering | not needed | 66.7 s final renders in 4.5–5 min on 4 vCPU. |
 
-## Render performance (measured, test episode, 66.7 s)
+## Render performance (measured over several runs, test episode, 66.7 s)
 
 | Preset | Size | fps | Frames | Video render | Mux |
 |---|---|---|---|---|---|
-| preview | 540×960 | 30 | 2000 | ≈ 49 s | ≈ 2 s |
-| final | 1080×1920 | 60 | 4000 | ≈ 265 s | ≈ 2 s |
+| preview | 540×960 | 30 | 2000 | 50–54 s | ≈ 2 s |
+| final | 1080×1920 | 60 | 4000 | 262–283 s | ≈ 2 s |
 
 60 fps doubles the frames and the 4× pixel count makes each frame ≈ 2.7× slower (x264
 `slow`, CRF 16). `final30` (1080×1920@30) is available when render time matters more than

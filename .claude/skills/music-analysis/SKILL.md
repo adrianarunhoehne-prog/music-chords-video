@@ -21,3 +21,11 @@ description: Import a song file and analyse tempo, beats, key, chords, bass line
 - Benchmark: `lbe benchmark` → `docs/benchmarks/chord_benchmark.json` (synthetic audio with
   known chords; an upper bound for real mixes). Report the numbers, never claim more.
 - Never fill gaps by guessing: short or no-chord segments stay gaps in the report.
+- Episode length: `lbe analyze` repeats the analysed excerpt a whole number of times into a
+  61–70 s seamless loop (closest to 66 s) and keeps the excerpt in `analysis/music.excerpt.json`;
+  `lbe arrange <id> --repeats N` redoes it. If no whole number fits, the report lists excerpt
+  lengths that do – ask the owner for section boundaries that fit (whole bars), never pad or
+  invent material.
+- Expect wrong answers at "medium": in the smoke test an inversion (C/E) came out as Em at
+  medium confidence, and two chords merged into one segment. Without drums the tempo was wrong
+  (99 instead of 72 BPM). Every segment still needs the owner's review.

@@ -18,6 +18,8 @@ home and imports stay simple.
 input file ──lbe import──▶ episodes/<id>/source (read-only, sha256) + work/analysis.wav
             ──lbe analyze─▶ work/analysis/ (cache)  →  analysis/verification.json
                             → analysis/ANALYSIS_REPORT.md + music.json (draft, statuses)
+            ──lbe arrange─▶ excerpt × k = 61–70 s seamless loop (analysis/music.excerpt.json kept);
+                            runs inside analyze; chords and evidence unchanged
             ⏸ approve-analysis (stores music.json sha256)
 progression.json (authored tests) ─lbe build─▶ music.json
 music.json ──lbe build──▶ validation + build/reconstruction.mid
