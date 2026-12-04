@@ -134,10 +134,17 @@ label; the vocal gives the song away), the owner chose "Ja, Vocals rein" (deviat
 the risk; publication decided at the preview approval) and "Bis zum Ende" (vocals from the second chorus to the
 end, faded before the loop). This deviates from the brief's "no vocal track in the quiz" and "original
 recordings only when the use is cleared"; it applies to this episode only and is listed in the rights file.
-The use is NOT cleared. Planned (not run yet: the session's automatic permission check stopped the separation
-command; the owner decides how to proceed): the vocal stem is separated locally with Demucs (htdemucs_ft vocals model, MIT,
+The use is NOT cleared. The session's automatic permission check stopped the separation command three times; the
+owner then switched the session's permission mode and confirmed the command ("Ok Mach weiter versuchen"). The vocal
+stem is separated locally with Demucs (htdemucs_ft vocals model, MIT,
 `scripts/separate_vocals.py`, own venv `.venv-demucs`; hosts dl.fbaipublicfiles.com and download.pytorch.org
-allowed by the owner) and stays in the git-ignored work folder.
+allowed by the owner; torch itself came from PyPI because the CPU index redirects to a blocked host) and stays in
+the git-ignored work folder. Engine: episode.json `vocalOverlay` → `audio/overlay.py` places the stem in the bar
+order of music.json from the second chorus (plus the one-beat vocal pickup from the source bar before it, which
+lands in the chorus-1 stop), fades it out over the last 1.8 s before the loop seam, and levels it to −1.0 LU
+against the chord bed (the original measures −1.8 LU vocal vs. instrumental; the bed has no drums). Audio QA and
+video QA report it (`quiz.no_melody` WARNING, `rights.original_audio` WARNING); `lbe audio` refuses an overlay
+without a recorded decision. The stem comes from the stream-converted MP3 (see the episode's rights record).
 
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change

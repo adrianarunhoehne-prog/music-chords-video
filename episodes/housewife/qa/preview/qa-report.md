@@ -1,9 +1,9 @@
 # QA report – housewife (preview)
 
 Video: `episodes/housewife/exports/housewife_preview.mp4`  
-SHA-256: `acb50ac1d435bf5f0856701110b99b97cac4431d758c02e8bb9fa1e6816e57e7`  
+SHA-256: `37a24dac5ff277dbf80ab51cee83875c1495576207e6ff04ed00f2288d3bedf9`  
 Render time: 57.5 s video + 2.2 s mux  
-**Overall (tested checks): PASS** – PASS: 40, WARNING: 0, FAIL: 0, NOT TESTED: 5
+**Overall (tested checks): WARNING** – PASS: 38, WARNING: 3, FAIL: 0, NOT TESTED: 5
 
 | Check | Status | Measured | Threshold | Note |
 |---|---|---|---|---|
@@ -24,13 +24,13 @@ Render time: 57.5 s video + 2.2 s mux
 | Chord names + timestamps in the video = music.json | PASS | 32 | 32 identical events |  |
 | Analysis approved and unchanged since approval | PASS |  |  |  |
 | Quiz rules, comments mode (no options, no reveal, a question, no melody, no scoring, banned phrasing) | PASS | 0 | 0 errors |  |
-| No melody voice in the Guess-the-Song audio | PASS | 0 | 0 |  |
+| No melody voice in the Guess-the-Song audio | WARNING | 1 | 0 | synth voices have no melody, but the original vocals are mixed in from section 1 by the owner's decision (deviation from brief 13.2) |
 | Song title / artist spelling, release year, plausibility of wrong answers | NOT TESTED |  |  | needs a human check against reliable sources |
 | Correctness of on-screen explanations | NOT TESTED |  |  | captions are generated from the chord functions; wording needs human review |
 | MP4 audio offset vs. approved WAV | PASS | 0.0 | |offset| ≤ 2 ms | cross-correlation, first 12 s |
 | MP4 audio is the approved reconstruction | PASS | 0.9995 | > 0.98 normalised correlation |  |
-| Integrated loudness after AAC | PASS | -14.04 | -14 ± 1 LUFS |  |
-| True peak after AAC | PASS | -2.96 | ≤ -1.0 dBTP | AAC encoding can raise inter-sample peaks above the WAV master |
+| Integrated loudness after AAC | PASS | -14.06 | -14 ± 1 LUFS |  |
+| True peak after AAC | PASS | -2.21 | ≤ -1.0 dBTP | AAC encoding can raise inter-sample peaks above the WAV master |
 | Chord label switch frame vs. expected frame | PASS | measured=29, exact=29, maxErrorFrames=0 | 0 frames | 1 changes not measurable (label moves with a layout morph, is hidden, or changes too little); the label logic itself is unit-tested (visual/tests/time.test.ts) |
 | Note-onset flash at playhead vs. expected frame | PASS | measured=28, exact=25, maxErrorFrames=1 | ≤ 1 frame (dot snap animation spans several frames) | 2 changes excluded: within 0.7 s of a layout morph (stage moves) or too little contrast |
 | Worst-case A/V offset (frame quantisation + label error + MP4 audio offset) | PASS | 31.33 | ≤ 1 frame (33.3 ms) + 2 ms; WARNING ≤ 45 ms | visuals appear on the first frame at or after the audio event (≤ 1 frame late by design); 45 ms = audio-lead detectability in ITU-R BT.1359 |
@@ -39,16 +39,17 @@ Render time: 57.5 s video + 2.2 s mux
 | Last → first frame difference | PASS | 1.09 | ≤ 1.5 × median difference at chord changes (2.529) | the seam is a chord change (F# → Emaj7) |
 | Bright content in bottom UI band | PASS | 0.0 | < 0.2 % of band pixels | heuristic, not a platform preview |
 | Bright content in top UI band | PASS | 0.0 | < 0.2 % of band pixels | heuristic |
-| WAV master: clipping | PASS | samplePeakDb=-2.93, clippedSamples=0 |  |  |
-| WAV master: truePeak | PASS | dbTP=-2.91, limit=-1.0 |  |  |
+| WAV master: clipping | PASS | samplePeakDb=-2.32, clippedSamples=0 |  |  |
+| WAV master: truePeak | PASS | dbTP=-2.31, limit=-1.0 |  |  |
 | WAV master: loudness | PASS | integratedLufs=-14.0, target=-14.0 |  |  |
-| WAV master: dcOffset | PASS | value=3.8e-05 |  |  |
-| WAV master: monoCompatibility | PASS | lrCorrelation=0.845, monoLoudnessDeltaDb=-0.48 |  |  |
-| WAV master: frequencyBalance | PASS | sub_20_60=0.2109, bass_60_250=0.498, lowmid_250_1k=0.2499, mid_1k_4k=0.0398, high_4k_16k=0.0014 |  |  |
-| WAV master: clicks | PASS | count=0 |  | heuristic HF-burst detector; confirm by listening |
+| WAV master: dcOffset | PASS | value=2.9e-05 |  |  |
+| WAV master: monoCompatibility | PASS | lrCorrelation=0.813, monoLoudnessDeltaDb=-0.56 |  |  |
+| WAV master: frequencyBalance | PASS | sub_20_60=0.1746, bass_60_250=0.4166, lowmid_250_1k=0.34, mid_1k_4k=0.0531, high_4k_16k=0.0157 |  |  |
+| WAV master: clicks | WARNING | count=1 |  | heuristic HF-burst detector; confirm by listening |
 | WAV master: immediateStart | PASS | firstSignalSec=0.0 |  |  |
-| WAV master: loopSeam | PASS | seamLevelDeltaDb=0.55, seamMaxStep=0.0715, interiorRange=[0.02, 38.78], interiorMaxStep=0.112 |  | seam level change within interior range ± 1 dB; seam max sample step ≤ 1.25 × interior max |
+| WAV master: loopSeam | PASS | seamLevelDeltaDb=0.55, seamMaxStep=0.0662, interiorRange=[-1.08, 25.11], interiorMaxStep=0.2837 |  | seam level change within interior range ± 1 dB; seam max sample step ≤ 1.25 × interior max |
 | WAV master: phoneSpeaker | PASS | bassDeficitDb=14.87, threshold=18.0 |  | simulated phone speaker (HPF 250 Hz / LPF 9 kHz); confirm on a real phone |
+| Video audio contains original recorded audio | WARNING | original vocals (separated stem) 28.42–64.96 s | none | owner decision recorded in episode.json vocalOverlay; use NOT cleared (Content ID: mute / block / revenue to the rights holder possible) |
 | Human visual review of contact sheets and moving video | NOT TESTED |  |  | automated checks cannot judge design quality; review the sheets and the MP4 |
 | Upload preview on TikTok / Reels / Shorts | NOT TESTED |  |  | requires the user's accounts |
 | Playback on a real phone | NOT TESTED |  |  | no device attached to this session |

@@ -2,14 +2,14 @@
   "episode": "housewife",
   "preset": "preview",
   "video": "episodes/housewife/exports/housewife_preview.mp4",
-  "videoSha256": "acb50ac1d435bf5f0856701110b99b97cac4431d758c02e8bb9fa1e6816e57e7",
+  "videoSha256": "37a24dac5ff277dbf80ab51cee83875c1495576207e6ff04ed00f2288d3bedf9",
   "render": {
     "episode": "housewife",
     "preset": "preview",
     "output": "episodes/housewife/exports/housewife_preview.mp4",
     "manifest": "episodes/housewife/build/manifest.preview.json",
     "musicSha256": "a73628b24df0579b3d87c1f6665c2d174adac95d758725ce2034ad9c93d7d511",
-    "audioSha256": "80a0b356f45704c527ca6d37dce0eac5682528199ac2c5a119b8e14129db2d5b",
+    "audioSha256": "2d8cdf0205c4e3542dea412b4328b683ef647f812f0bdfb44558a7c9cf51b547",
     "videoSeconds": 57.5,
     "muxSeconds": 2.2,
     "frames": 1949,
@@ -18,12 +18,13 @@
       540,
       960
     ],
-    "log": "logs/render_housewife_preview.log"
+    "log": "logs/render_housewife_preview.log",
+    "remuxed": true
   },
-  "overall": "PASS",
+  "overall": "WARNING",
   "counts": {
-    "PASS": 40,
-    "WARNING": 0,
+    "PASS": 38,
+    "WARNING": 3,
     "FAIL": 0,
     "NOT TESTED": 5
   },
@@ -167,10 +168,10 @@
     {
       "id": "quiz.no_melody",
       "name": "No melody voice in the Guess-the-Song audio",
-      "status": "PASS",
-      "value": 0,
+      "status": "WARNING",
+      "value": 1,
       "threshold": "0",
-      "detail": ""
+      "detail": "synth voices have no melody, but the original vocals are mixed in from section 1 by the owner's decision (deviation from brief 13.2)"
     },
     {
       "id": "quiz.facts",
@@ -208,7 +209,7 @@
       "id": "audio_master.loudness",
       "name": "Integrated loudness after AAC",
       "status": "PASS",
-      "value": -14.04,
+      "value": -14.06,
       "threshold": "-14 ± 1 LUFS",
       "detail": ""
     },
@@ -216,7 +217,7 @@
       "id": "audio_master.true_peak",
       "name": "True peak after AAC",
       "status": "PASS",
-      "value": -2.96,
+      "value": -2.21,
       "threshold": "≤ -1.0 dBTP",
       "detail": "AAC encoding can raise inter-sample peaks above the WAV master"
     },
@@ -297,7 +298,7 @@
       "name": "WAV master: clipping",
       "status": "PASS",
       "value": {
-        "samplePeakDb": -2.93,
+        "samplePeakDb": -2.32,
         "clippedSamples": 0
       },
       "threshold": null,
@@ -308,7 +309,7 @@
       "name": "WAV master: truePeak",
       "status": "PASS",
       "value": {
-        "dbTP": -2.91,
+        "dbTP": -2.31,
         "limit": -1.0
       },
       "threshold": null,
@@ -330,7 +331,7 @@
       "name": "WAV master: dcOffset",
       "status": "PASS",
       "value": {
-        "value": 3.8e-05
+        "value": 2.9e-05
       },
       "threshold": null,
       "detail": ""
@@ -340,8 +341,8 @@
       "name": "WAV master: monoCompatibility",
       "status": "PASS",
       "value": {
-        "lrCorrelation": 0.845,
-        "monoLoudnessDeltaDb": -0.48
+        "lrCorrelation": 0.813,
+        "monoLoudnessDeltaDb": -0.56
       },
       "threshold": null,
       "detail": ""
@@ -351,11 +352,11 @@
       "name": "WAV master: frequencyBalance",
       "status": "PASS",
       "value": {
-        "sub_20_60": 0.2109,
-        "bass_60_250": 0.498,
-        "lowmid_250_1k": 0.2499,
-        "mid_1k_4k": 0.0398,
-        "high_4k_16k": 0.0014
+        "sub_20_60": 0.1746,
+        "bass_60_250": 0.4166,
+        "lowmid_250_1k": 0.34,
+        "mid_1k_4k": 0.0531,
+        "high_4k_16k": 0.0157
       },
       "threshold": null,
       "detail": ""
@@ -363,9 +364,9 @@
     {
       "id": "audio_wav.clicks",
       "name": "WAV master: clicks",
-      "status": "PASS",
+      "status": "WARNING",
       "value": {
-        "count": 0
+        "count": 1
       },
       "threshold": null,
       "detail": "heuristic HF-burst detector; confirm by listening"
@@ -386,12 +387,12 @@
       "status": "PASS",
       "value": {
         "seamLevelDeltaDb": 0.55,
-        "seamMaxStep": 0.0715,
+        "seamMaxStep": 0.0662,
         "interiorRange": [
-          0.02,
-          38.78
+          -1.08,
+          25.11
         ],
-        "interiorMaxStep": 0.112
+        "interiorMaxStep": 0.2837
       },
       "threshold": null,
       "detail": "seam level change within interior range ± 1 dB; seam max sample step ≤ 1.25 × interior max"
@@ -406,6 +407,14 @@
       },
       "threshold": null,
       "detail": "simulated phone speaker (HPF 250 Hz / LPF 9 kHz); confirm on a real phone"
+    },
+    {
+      "id": "rights.original_audio",
+      "name": "Video audio contains original recorded audio",
+      "status": "WARNING",
+      "value": "original vocals (separated stem) 28.42–64.96 s",
+      "threshold": "none",
+      "detail": "owner decision recorded in episode.json vocalOverlay; use NOT cleared (Content ID: mute / block / revenue to the rights holder possible)"
     },
     {
       "id": "visual_review",

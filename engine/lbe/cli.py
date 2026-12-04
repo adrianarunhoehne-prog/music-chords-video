@@ -589,9 +589,14 @@ def cmd_audio(a) -> None:
     episode = _episode(ep)
     preset = a.preset or episode.get("soundPreset", "signature_emotional")
     melody_free = episode.get("format") == "guess-the-song"
-    meta = render_audio(_read(ep, "music.json"), ep / "build" / "audio", preset=preset, forbid_melody=melody_free)
+    overlay = episode.get("vocalOverlay")  # original vocals: only by the owner's recorded decision
+    if overlay and not overlay.get("decision"):
+        sys.exit("vocalOverlay needs the owner's decision recorded in its 'decision' field")
+    meta = render_audio(_read(ep, "music.json"), ep / "build" / "audio", preset=preset, forbid_melody=melody_free,
+                        vocal_overlay=overlay, ep_dir=ep)
     _print({"file": meta["file"], "renderSeconds": meta["renderSeconds"], "qa": {k: v.get("status") for k, v in meta["qa"].items() if isinstance(v, dict)},
-            "overall": meta["qa"]["overall"]})
+            "overall": meta["qa"]["overall"],
+            "vocalOverlay": ({k: meta["vocalOverlay"][k] for k in ("from", "to", "gainDb")} if meta["vocalOverlay"] else None)})
 
 
 def cmd_storyboard(a) -> None:

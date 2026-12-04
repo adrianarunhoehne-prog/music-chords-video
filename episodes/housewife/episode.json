@@ -30,10 +30,10 @@
     }
   },
   "rights": {
-    "audioSource": "MP3 (320 kb/s, no shop metadata) provided by the owner; the file name 'Tate_McRae_-_Housewife_Lyric_Video_-_Tate_McRae.mp3' indicates a conversion of the official YouTube lyric video. Claude pointed out on 2026-12-04 that such conversions circumvent YouTube's protection and recommended a purchased download; the owner explicitly decided to use this file anyway. Used for analysis only, never published.",
-    "musicalMaterial": "Chords and bass of the final chorus and the ending, re-synthesised; no melody, no original audio in the video.",
+    "audioSource": "MP3 (320 kb/s, no shop metadata) provided by the owner; the file name 'Tate_McRae_-_Housewife_Lyric_Video_-_Tate_McRae.mp3' indicates a conversion of the official YouTube lyric video. Claude pointed out on 2026-12-04 that such conversions circumvent YouTube's protection and recommended a purchased download; the owner explicitly decided to use this file anyway. Used for analysis; since 2026-12-04 the vocal stem separated from this file is also in the preview video (owner decision, see vocalOverlay).",
+    "musicalMaterial": "Chords and bass of the final chorus and the ending, re-synthesised (no synthesised melody). ORIGINAL AUDIO: the original lead vocal (separated stem) from the second chorus to the end, 28.42–64.96 s, by the owner's decision.",
     "images": "none",
-    "risk": "Source of the analysis audio is likely not lawful (stream conversion). Reconstructed chords of a current hit can still be relevant under copyright; platforms may flag or mute. No legal clearance.",
+    "risk": "The video contains original recorded vocals: Content ID matching is likely (mute, block, or revenue to the rights holder). The vocal comes from the stream-converted MP3, whose lawfulness is doubtful. Reconstructed chords of a current hit can also be relevant under copyright. No legal clearance; use NOT cleared.",
     "note": "fill in before publishing; no automatic legal clearance"
   },
   "arrangement": {
@@ -57,5 +57,15 @@
       "ending"
     ],
     "set": "2026-12-04T06:50:04+00:00"
+  },
+  "vocalOverlay": {
+    "stem": "work/vocals/vocals_excerpt.wav",
+    "fromSection": 1,
+    "pickupBeats": 1,
+    "fadeOutSec": 1.8,
+    "vocalVsBedLu": -1.0,
+    "separation": "Demucs 4.1.0, htdemucs_ft vocals model 04573f0d (MIT), scripts/separate_vocals.py --shifts 2, seed 0",
+    "levelBasis": "original chorus: vocal -1.8 LU against its instrumental (measured on the separated stem); set to -1.0 LU because the bed has no drums",
+    "decision": "Owner, chat 2026-12-04: 'Kannst du dann das so machen, dass nur die Vocals da reinkommen? Also dass du das filterst und das dann halt mit diesen Akkorden halt mischt.' Asked with the risks stated (original recording, Content ID, gives the song away): 'Ja, Vocals rein' and 'Bis zum Ende'. Deviation from brief 13.2 and 27 for this episode; use NOT cleared; publication decided at the preview approval."
   }
 }

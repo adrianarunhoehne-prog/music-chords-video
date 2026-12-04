@@ -42,7 +42,10 @@ def _interior_changes(music: dict) -> list[float]:
 
 
 def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_emotional",
-                 sr: int | None = None, write_stems: bool = True, forbid_melody: bool = False) -> dict:
+                 sr: int | None = None, write_stems: bool = True, forbid_melody: bool = False,
+                 vocal_overlay: dict | None = None, ep_dir: str | Path | None = None) -> dict:
+    """vocal_overlay: the episode's `vocalOverlay` (original vocals by owner decision, see
+    audio/overlay.py); mixed after the reverb, before mastering, and reported in the meta."""
     t0 = time.time()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -84,6 +87,15 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
     mix = effects.reverb(mix, sr, rv.get("wet", 0.3), decay=rv.get("decay", 2.8),
                          predelay=rv.get("predelay", 0.022), damping_hz=rv.get("damping_hz", 6500))
     mix = effects.wrap_tail(mix, n_main) if loop else mix[:n_main]
+    overlay_info = None
+    if vocal_overlay:
+        from .overlay import build_overlay, level_overlay
+        vox, overlay_info = build_overlay(music, Path(ep_dir), vocal_overlay, sr)
+        vox, gdb = level_overlay(mix, vox, sr, float(vocal_overlay.get("vocalVsBedLu", -1.0)))
+        overlay_info["gainDb"] = gdb
+        overlay_info["vocalVsBedLu"] = float(vocal_overlay.get("vocalVsBedLu", -1.0))
+        mix = mix + vox
+        stems["vocals_original"] = np.concatenate([vox, np.zeros((total - n_main, vox.shape[1]))])
     m = cfg.get("master", {})
     mastered, minfo = effects.master(mix, sr, m.get("targetLufs", -14.0), m.get("ceilingDb", -1.0), loop=loop)
     wav = out / "reconstruction.wav"
@@ -100,7 +112,7 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
             stem_files[k] = str(p.relative_to(out))
     report = qa.analyze(mastered, sr, target_lufs=m.get("targetLufs", -14.0), loop=loop,
                         seam_reference_secs=_interior_changes(music))
-    report["phoneSpeaker"] = qa.phone_speaker_check({k: v[:n_main] for k, v in stems.items()}, sr)
+    report["phoneSpeaker"] = qa.phone_speaker_check({k: v[:n_main] for k, v in stems.items() if k != "vocals_original"}, sr)
     if report["phoneSpeaker"]["status"] in ("WARNING", "FAIL") and report["overall"] == "PASS":
         report["overall"] = report["phoneSpeaker"]["status"]
     if report["phoneSpeaker"]["status"] == "FAIL":
@@ -108,7 +120,7 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
     meta = {
         "musicId": music["id"], "musicRevision": music["revision"], "preset": preset,
         "sampleRate": sr, "samples": n_main, "durationSec": n_main / sr, "loop": loop,
-        "file": wav.name, "stems": stem_files, "master": minfo, "qa": report,
+        "file": wav.name, "stems": stem_files, "master": minfo, "qa": report, "vocalOverlay": overlay_info,
         "renderSeconds": round(time.time() - t0, 2),
     }
     (out / "audio-meta.json").write_text(json.dumps(meta, indent=2) + "\n")
