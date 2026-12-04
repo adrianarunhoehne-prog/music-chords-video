@@ -30,3 +30,5 @@ Each external chord is scored against the audio of its bar (bass by CQT chroma a
 Summary: 18 chord spans – high 7, medium 9, low 2, conflict 0.
 Excerpt bars without external data (automatic result kept): [17].
 
+
+Owner decision 2026-12-04: "Passt so, Akkorde freigegeben, bau das Video" – the Hooktheory chords are used and marked approved by the owner; the measured agreement level stays as measured (applies to levels: low, medium).

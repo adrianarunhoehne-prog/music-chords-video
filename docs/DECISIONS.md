@@ -182,6 +182,11 @@ stream conversion; publication is decided at the preview approval.
   −12.8 LUFS (a build-up). The audio click heuristic flags one strong snare-like hit of the original drum stem
   (song 1:19.56, masked in the full mix): a recorded hit, not an edit; WARNING stays until heard.
 * `layerSections` (episode.json) lets a preset layer play only in some sections (our bass in passes 1–2).
+* Video: creative.json `sceneStarts` puts the scene changes on the pass starts (0:15.2 breakdown, 0:30.5 voice
+  leading, 0:45.7 highlight, 1:00.9 loop) and `layerTitles` shows "+ the original guitar riff / drums & band /
+  vocals" for 2.6 s where each layer comes in (a larger pill, as large as the band between the safe-zone top and the
+  chord name allows; the highlight title waits until it has gone). Comments mode as in Housewife (no options, no
+  reveal, the song name never on screen); hook "How many layers until you know the song?".
 
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change

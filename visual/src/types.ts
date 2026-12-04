@@ -55,7 +55,7 @@ export type Overlays = {
   intervalRoles?: boolean;
 };
 
-export type SceneText = {role: string; text: string; start: number; end: number; chordId?: string};
+export type SceneText = {role: string; text: string; start: number; end: number; chordId?: string; layer?: string};
 
 export type Scene = {
   id: string;

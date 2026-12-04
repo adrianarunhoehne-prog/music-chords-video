@@ -211,8 +211,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -370,8 +370,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -529,8 +529,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -645,7 +645,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -676,8 +676,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: low)"
       },
       "notes": ""
     },
@@ -817,8 +817,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -976,8 +976,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -1699,8 +1699,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -1858,8 +1858,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -1974,7 +1974,7 @@
         }
       ],
       "voicingClassification": "reconstructed_voicing",
-      "classification": "unverified_hypothesis",
+      "classification": "detected_chord",
       "sources": [
         {
           "type": "external_reference",
@@ -2005,8 +2005,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: low)"
       },
       "notes": ""
     },
@@ -2146,8 +2146,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -2305,8 +2305,8 @@
         "calibrated": false
       },
       "verification": {
-        "status": "needs_review",
-        "notes": "hooktheory reference vs audio"
+        "status": "approved",
+        "notes": "hooktheory reference vs audio; owner decision 2026-12-04: \"Passt so, Akkorde freigegeben, bau das Video\" (audio agreement: medium)"
       },
       "notes": ""
     },
@@ -3811,9 +3811,9 @@
     },
     {
       "revision": 2,
-      "date": "2026-12-04T13:54:17+00:00",
+      "date": "2026-12-04T14:00:15+00:00",
       "author": "lbe.crosscheck",
-      "change": "18 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (none: no chord)"
+      "change": "18 chord spans from the external reference, each scored against the audio; automatic chords kept where the reference has no data, except in near-silent bars (none: no chord); owner decisions applied"
     }
   ]
 }

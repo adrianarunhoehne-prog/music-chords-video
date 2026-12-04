@@ -62,16 +62,21 @@ def build_storyboard(music: dict, episode: dict, creative: dict) -> dict:
     # scene boundaries
     bounds = [0.0]
     rules = fmt["rules"]
-    for sc in fmt["scenes"][:-1]:
+    secs = {s["id"]: s for s in music.get("sections") or []}
+    # creative.sceneStarts: {scene type: section id or seconds} – e.g. scenes that change exactly
+    # where a new layer of an arranged loop comes in
+    fixed = {k: (secs[v]["start"] if isinstance(v, str) else float(v)) for k, v in creative.get("sceneStarts", {}).items()}
+    for i, sc in enumerate(fmt["scenes"][:-1]):
         target = sc["target"][1] * dur / fmt["targetDurationSec"]
         lo = bounds[-1] + 1.0
         hi = None
         if sc["type"] == "countdown":   # reveal must land inside the allowed window
             lo, hi = max(lo, rules["revealWindowSec"][0]), rules["revealWindowSec"][1]
-        bounds.append(_snap(target, starts, lo, hi))
+        nxt = fmt["scenes"][i + 1]["type"]
+        bounds.append(_snap(fixed[nxt], starts, lo, hi) if nxt in fixed else _snap(target, starts, lo, hi))
     # the loop scene is the last ~bar: start it at the final chord change or 2.5 s before the end
     bounds.append(round(dur, 6))
-    loop_start = max(bounds[-2], dur - 2.0)
+    loop_start = max(bounds[-2], dur - 2.0) if "loop" not in fixed else bounds[-2]
     bounds[-2] = loop_start if loop_start < dur else bounds[-2]
 
     moves = special_moves(music["chords"], key_text)
@@ -155,6 +160,20 @@ def build_storyboard(music: dict, episode: dict, creative: dict) -> dict:
             "retention": sc["retention"],
             "audioEvents": audio_events,
         })
+    # creative.layerTitles: {section id: text} – a short title where that section (a new layer of
+    # an arranged loop) starts; a scene title that would overlap waits until it has gone
+    hold = float(creative.get("layerTitleSec", 2.6))
+    for sid, text in (creative.get("layerTitles") or {}).items():
+        t0 = secs[sid]["start"]
+        sc = next((x for x in scenes if x["start"] <= t0 + 1e-6 < x["end"]), None)
+        if sc is None:
+            continue
+        t1 = round(min(t0 + hold, sc["end"]), 6)
+        for x in sc["texts"]:
+            if x["role"] == "title" and x["start"] < t1 and x["end"] > t0:
+                x["start"] = t1
+        sc["texts"] = [x for x in sc["texts"] if not (x["role"] == "title" and x["end"] - x["start"] <= 1e-6)]
+        sc["texts"].insert(0, {"role": "title", "text": text, "start": round(t0, 6), "end": t1, "layer": sid})
     quiz = {
         "question": creative.get("question", ""),
         "answerMode": mode,

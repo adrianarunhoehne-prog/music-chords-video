@@ -37,5 +37,18 @@
  "barLabels": {
   "1": "Chorus",
   "9": "Chorus (repeat)"
- }
+ },
+ "ownerDecisions": [
+  {
+   "date": "2026-12-04",
+   "quote": "Passt so, Akkorde freigegeben, bau das Video",
+   "context": "answer to the chord chart (33 bars) and the 4-pass listening file, after Claude asked: 'Gibst du die Akkorde frei, so wie in der Tabelle, inklusive Amaj7/C♯?' (Amaj7/C♯ weakly supported: no clear A in the audio)",
+   "appliesTo": [
+    "low",
+    "medium"
+   ],
+   "effect": "the Hooktheory chords are used and marked approved by the owner; the measured agreement level stays as measured",
+   "reference": "hooktheory"
+  }
+ ]
 }

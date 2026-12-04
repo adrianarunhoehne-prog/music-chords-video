@@ -1,0 +1,474 @@
+{
+  "schemaVersion": "1.0.0",
+  "episodeId": "flower-in-a-hurricane",
+  "format": "guess-the-song",
+  "musicId": "flower-in-a-hurricane",
+  "musicRevision": 3,
+  "durationSec": 62.832209,
+  "loop": true,
+  "scenes": [
+    {
+      "id": "scene01-hook",
+      "type": "hook",
+      "start": 0.0,
+      "end": 3.808013,
+      "musicalBasis": "C♯m → C♯m11",
+      "chordIds": [
+        "c001",
+        "c002"
+      ],
+      "layout": "hook",
+      "overlays": {
+        "hookText": true,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": false,
+        "countdown": false,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "hook",
+          "text": "How many layers until you know the song?",
+          "start": 0.0,
+          "end": 3.808013
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "visualization already running on frame 0; hook text visible immediately",
+      "palette": "emotional",
+      "transitionIn": "none (frame 0)",
+      "retention": "music + visualization from frame 0, one short question",
+      "audioEvents": [
+        "0.000s chord C♯m (5 notes)",
+        "0.714s chord C♯m11 (5 notes)"
+      ]
+    },
+    {
+      "id": "scene02-prompt",
+      "type": "prompt",
+      "start": 3.808013,
+      "end": 15.232051,
+      "musicalBasis": "C♯m11 → Amaj7/C♯ → C♯m → C♯m11 → A → B → F♯",
+      "chordIds": [
+        "c003",
+        "c004",
+        "c005",
+        "c006",
+        "c007",
+        "c008",
+        "c009"
+      ],
+      "layout": "hook",
+      "overlays": {
+        "hookText": true,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": true,
+        "countdown": false,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "question",
+          "text": "Which song is it? Guess in the comments.",
+          "start": 3.808013,
+          "end": 15.232051
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "question fades in under the hook; no answer cards, no countdown, no reveal",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "the question and the invitation to guess in the comments stay while the progression continues",
+      "audioEvents": [
+        "3.808s chord C♯m11 (5 notes)",
+        "4.522s chord Amaj7/C♯ (5 notes)",
+        "7.616s chord C♯m (5 notes)",
+        "8.330s chord C♯m11 (5 notes)",
+        "11.424s chord A (5 notes)",
+        "12.138s chord B (5 notes)",
+        "12.852s chord F♯ (5 notes)"
+      ]
+    },
+    {
+      "id": "scene03-chord-breakdown",
+      "type": "chord-breakdown",
+      "start": 15.232051,
+      "end": 30.464102,
+      "musicalBasis": "C♯m → C♯m11 → C♯m11 → Amaj7/C♯ → C♯m → C♯m11 → A → B → F♯",
+      "chordIds": [
+        "c010",
+        "c011",
+        "c012",
+        "c013",
+        "c014",
+        "c015",
+        "c016",
+        "c017",
+        "c018"
+      ],
+      "layout": "breakdown",
+      "overlays": {
+        "hookText": false,
+        "chordLabel": true,
+        "chordSmall": false,
+        "noteLabels": true,
+        "keyBpm": true,
+        "quiz": false,
+        "countdown": false,
+        "roman": true,
+        "commonTones": false,
+        "movement": false,
+        "timeline": true
+      },
+      "texts": [
+        {
+          "role": "title",
+          "text": "+ the original guitar riff",
+          "start": 15.232051,
+          "end": 17.832051,
+          "layer": "s2"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m** — home.",
+          "start": 15.232051,
+          "end": 15.946053,
+          "chordId": "c010"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m11** — home.",
+          "start": 15.946053,
+          "end": 19.040064,
+          "chordId": "c011"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m11** — home.",
+          "start": 19.040064,
+          "end": 19.754066,
+          "chordId": "c012"
+        },
+        {
+          "role": "caption",
+          "text": "**Amaj7/C♯** — a warm move away from home, a soft major 7th on top, C♯ in the bass.",
+          "start": 19.754066,
+          "end": 22.848076,
+          "chordId": "c013"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m** — home.",
+          "start": 22.848076,
+          "end": 23.562079,
+          "chordId": "c014"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m11** — home.",
+          "start": 23.562079,
+          "end": 26.656089,
+          "chordId": "c015"
+        },
+        {
+          "role": "caption",
+          "text": "**A** — a warm move away from home.",
+          "start": 26.656089,
+          "end": 27.370091,
+          "chordId": "c016"
+        },
+        {
+          "role": "caption",
+          "text": "**B** — a whole step below home.",
+          "start": 27.370091,
+          "end": 28.084094,
+          "chordId": "c017"
+        },
+        {
+          "role": "caption",
+          "text": "**F♯** — borrowed from C♯ major: the A♯ darkens it.",
+          "start": 28.084094,
+          "end": 30.464102,
+          "chordId": "c018"
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "note labels and chord functions fade in; captions per chord",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "progressive reveal of the harmony (never the song name): chord names, notes, functions",
+      "audioEvents": [
+        "15.232s chord C♯m (5 notes)",
+        "15.946s chord C♯m11 (5 notes)",
+        "19.040s chord C♯m11 (5 notes)",
+        "19.754s chord Amaj7/C♯ (5 notes)",
+        "22.848s chord C♯m (5 notes)",
+        "23.562s chord C♯m11 (5 notes)",
+        "26.656s chord A (5 notes)",
+        "27.370s chord B (5 notes)",
+        "28.084s chord F♯ (5 notes)"
+      ]
+    },
+    {
+      "id": "scene04-voice-leading",
+      "type": "voice-leading",
+      "start": 30.464102,
+      "end": 45.696152,
+      "musicalBasis": "C♯m → C♯m11 → C♯m11 → Amaj7/C♯ → C♯m → C♯m11 → A → B → F♯",
+      "chordIds": [
+        "c019",
+        "c020",
+        "c021",
+        "c022",
+        "c023",
+        "c024",
+        "c025",
+        "c026",
+        "c027"
+      ],
+      "layout": "focus",
+      "overlays": {
+        "hookText": false,
+        "chordLabel": true,
+        "chordSmall": false,
+        "noteLabels": true,
+        "keyBpm": true,
+        "quiz": false,
+        "countdown": false,
+        "roman": false,
+        "commonTones": true,
+        "movement": true,
+        "timeline": true
+      },
+      "texts": [
+        {
+          "role": "title",
+          "text": "+ the original drums & band",
+          "start": 30.464102,
+          "end": 33.064102,
+          "layer": "s3"
+        },
+        {
+          "role": "caption",
+          "text": "**F♯ → C♯m**: 1 note stays, 3 move by step.",
+          "start": 30.464102,
+          "end": 31.178104,
+          "chordId": "c019"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m → C♯m11**: 2 notes stay, 2 move by step.",
+          "start": 31.178104,
+          "end": 34.272115,
+          "chordId": "c020"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m11 → C♯m11**: nothing moves but the name.",
+          "start": 34.272115,
+          "end": 34.986117,
+          "chordId": "c021"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m11 → Amaj7/C♯**: 2 notes stay, 2 move.",
+          "start": 34.986117,
+          "end": 38.080127,
+          "chordId": "c022"
+        },
+        {
+          "role": "caption",
+          "text": "**Amaj7/C♯ → C♯m**: 3 notes stay. A3 slides down a half step.",
+          "start": 38.080127,
+          "end": 38.79413,
+          "chordId": "c023"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m → C♯m11**: 2 notes stay, 2 move.",
+          "start": 38.79413,
+          "end": 41.88814,
+          "chordId": "c024"
+        },
+        {
+          "role": "caption",
+          "text": "**C♯m11 → A**: 2 notes stay, 2 move.",
+          "start": 41.88814,
+          "end": 42.602142,
+          "chordId": "c025"
+        },
+        {
+          "role": "caption",
+          "text": "**A → B**: every upper voice moves.",
+          "start": 42.602142,
+          "end": 43.316145,
+          "chordId": "c026"
+        },
+        {
+          "role": "caption",
+          "text": "**B → F♯**: 2 notes stay, 2 move by step.",
+          "start": 43.316145,
+          "end": 45.696152,
+          "chordId": "c027"
+        }
+      ],
+      "camera": {
+        "zoom": 1.18
+      },
+      "animation": "zoom into the lines; common-tone rings and semitone movement labels",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "perspective change: closer view of moving lines, common tones",
+      "audioEvents": [
+        "30.464s chord C♯m (5 notes)",
+        "31.178s chord C♯m11 (5 notes)",
+        "34.272s chord C♯m11 (5 notes)",
+        "34.986s chord Amaj7/C♯ (5 notes)",
+        "38.080s chord C♯m (5 notes)",
+        "38.794s chord C♯m11 (5 notes)",
+        "41.888s chord A (5 notes)",
+        "42.602s chord B (5 notes)",
+        "43.316s chord F♯ (5 notes)"
+      ]
+    },
+    {
+      "id": "scene05-highlight",
+      "type": "highlight",
+      "start": 45.696152,
+      "end": 60.928203,
+      "musicalBasis": "C♯m → C♯m11 → C♯m11 → Amaj7/C♯ → C♯m → C♯m11 → A → B → F♯",
+      "chordIds": [
+        "c028",
+        "c029",
+        "c030",
+        "c031",
+        "c032",
+        "c033",
+        "c034",
+        "c035",
+        "c036"
+      ],
+      "layout": "focus",
+      "overlays": {
+        "hookText": false,
+        "chordLabel": true,
+        "chordSmall": false,
+        "noteLabels": true,
+        "keyBpm": true,
+        "quiz": false,
+        "countdown": false,
+        "roman": true,
+        "commonTones": true,
+        "movement": false,
+        "timeline": true,
+        "intervalRoles": true
+      },
+      "texts": [
+        {
+          "role": "title",
+          "text": "+ the original vocals",
+          "start": 45.696152,
+          "end": 48.296152,
+          "layer": "s4"
+        },
+        {
+          "role": "title",
+          "text": "The turnaround: VI – VII – IV in C♯ minor",
+          "start": 48.296152,
+          "end": 60.928203
+        }
+      ],
+      "camera": {
+        "zoom": 1.12
+      },
+      "animation": "chord built note by note (marked didactic), then resolution",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "one aha-moment, built step by step",
+      "audioEvents": [
+        "45.696s chord C♯m (5 notes)",
+        "46.410s chord C♯m11 (5 notes)",
+        "49.504s chord C♯m11 (5 notes)",
+        "50.218s chord Amaj7/C♯ (5 notes)",
+        "53.312s chord C♯m (5 notes)",
+        "54.026s chord C♯m11 (5 notes)",
+        "57.120s chord A (5 notes)",
+        "57.834s chord B (5 notes)",
+        "58.548s chord F♯ (5 notes)"
+      ]
+    },
+    {
+      "id": "scene06-loop",
+      "type": "loop",
+      "start": 60.928203,
+      "end": 62.832209,
+      "musicalBasis": "C♯m → C♯m11",
+      "chordIds": [
+        "c037",
+        "c038"
+      ],
+      "layout": "hook",
+      "overlays": {
+        "hookText": true,
+        "chordLabel": true,
+        "chordSmall": true,
+        "noteLabels": false,
+        "keyBpm": false,
+        "quiz": false,
+        "countdown": false,
+        "roman": false,
+        "commonTones": false,
+        "movement": false,
+        "timeline": false
+      },
+      "texts": [
+        {
+          "role": "hook",
+          "text": "How many layers until you know the song?",
+          "start": 60.928203,
+          "end": 62.832209
+        }
+      ],
+      "camera": {
+        "zoom": 1.0
+      },
+      "animation": "overlays return to the opening state; timeline is cyclic so frame 0 continues the last frame",
+      "palette": "emotional",
+      "transitionIn": "layout morph 0.6 s (eased)",
+      "retention": "overlays return to the opening state for a seamless loop",
+      "audioEvents": [
+        "60.928s chord C♯m (5 notes)",
+        "61.642s chord C♯m11 (5 notes)"
+      ]
+    }
+  ],
+  "quiz": {
+    "question": "Which song is it? Guess in the comments.",
+    "answerMode": "comments",
+    "options": [],
+    "difficulty": "medium",
+    "revealAt": null,
+    "countdown": null,
+    "melody": false,
+    "scoring": false
+  },
+  "specialMoves": []
+}

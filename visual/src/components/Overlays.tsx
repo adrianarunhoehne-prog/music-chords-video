@@ -228,12 +228,15 @@ export const KeyBpmDisplay: React.FC<{m: Manifest; opacity: number}> = ({m, opac
 };
 
 // uppercase=false for text that contains Roman numerals (VI – i – VII): capitals would erase their case.
-export const Pill: React.FC<{text: string; color: string; x: 'left' | 'center' | 'right'; y: number; m: Manifest; opacity?: number; uppercase?: boolean}> = ({text, color, x, y, m, opacity = 1, uppercase = true}) => {
+// size 'large': a layer title (a new part of the music comes in) – as large as the band between the
+// safe-zone top and the big chord name allows (~50 px high).
+export const Pill: React.FC<{text: string; color: string; x: 'left' | 'center' | 'right'; y: number; m: Manifest; opacity?: number; uppercase?: boolean; size?: 'normal' | 'large'}> = ({text, color, x, y, m, opacity = 1, uppercase = true, size = 'normal'}) => {
   const safe = safeBox(m.safeZone);
   const style: React.CSSProperties = {position: 'absolute', top: y, opacity, display: 'flex', justifyContent: x === 'center' ? 'center' : x === 'left' ? 'flex-start' : 'flex-end', left: safe.left, width: safe.width};
+  const large = size === 'large';
   return (
     <div style={style}>
-      <span style={{padding: '7px 16px', borderRadius: 999, border: `1px solid ${color}88`, color, fontFamily: MONO, fontWeight: 500, fontSize: 20, letterSpacing: uppercase ? '0.12em' : '0.04em', textTransform: uppercase ? 'uppercase' : 'none', background: `${color}14`}}>
+      <span style={{padding: large ? '7px 22px' : '7px 16px', borderRadius: 999, border: `${large ? 2 : 1}px solid ${color}${large ? 'CC' : '88'}`, color: large ? '#F5F5F7' : color, fontFamily: MONO, fontWeight: large ? 700 : 500, fontSize: large ? 28 : 20, lineHeight: large ? 1.2 : undefined, letterSpacing: uppercase ? '0.12em' : '0.04em', textTransform: uppercase ? 'uppercase' : 'none', background: `${color}${large ? '33' : '14'}`, boxShadow: large ? `0 0 24px ${color}40` : undefined}}>
         <MusicText text={text} />
       </span>
     </div>

@@ -54,9 +54,14 @@ export const EpisodeVideo: React.FC<{manifest: Manifest}> = ({manifest: m}) => {
   const firstQuiz = useMemo(() => m.scenes.find((s) => s.overlays.quiz), [m]);
   const hookTextStr = m.scenes[0].texts.find((x) => x.role === 'hook')?.text ?? '';
   const captions = scene.texts.filter((x) => x.role === 'caption');
-  const title = scene.texts.find((x) => x.role === 'title');
+  // A scene can hold several titles in turn (e.g. a short layer title, then the highlight title):
+  // the active one fades in over 0.4 s and, if it ends before the scene, fades out over 0.4 s.
+  const title = scene.texts.find((x) => x.role === 'title' && t >= x.start - 1e-6 && t < x.end);
   const badge = scene.texts.find((x) => x.role === 'badge' && t >= x.start && t < x.end);
-  const titleK = title ? easeOutCubic((t - title.start) / 0.4) : 0;
+  const titleK = title
+    ? Math.min(easeOutCubic((t - title.start) / 0.4),
+        title.end < scene.end - 1e-3 ? 1 - easeInOutCubic((t - (title.end - 0.4)) / 0.4) : 1)
+    : 0;
   // The reveal title lives in the reveal scene and fades out over FADE_OUT_SEC after it
   // (it used to vanish in one frame).
   const revealScene = m.scenes.find((s) => s.type === 'reveal');
@@ -88,7 +93,7 @@ export const EpisodeVideo: React.FC<{manifest: Manifest}> = ({manifest: m}) => {
         {/* The scene title pill sits on the key/BPM line: key/BPM gives way while a title is shown. */}
         {ov('keyBpm') * (1 - titleK) > 0.001 ? <KeyBpmDisplay m={m} opacity={ov('keyBpm') * (1 - titleK)} /> : null}
         {m.internalTest ? <Pill m={m} text="Internal engine test · not for publishing" color="#FFB547" x="center" y={safe.top - 56} opacity={0.8} /> : null}
-        {title ? <Pill m={m} text={title.text} color={m.palette.accent} x="center" y={safe.top} opacity={titleK} uppercase={false} /> : null}
+        {title ? <Pill m={m} text={title.text} color={m.palette.accent} x="center" y={safe.top} opacity={titleK} uppercase={false} size={title.layer ? 'large' : 'normal'} /> : null}
 
         {ov('chordLabel') > 0 ? (
           <div style={{opacity: ov('chordLabel')}}>

@@ -18,3 +18,6 @@ description: Write English hooks, quiz questions, 2–4 answer options, difficul
   reveal in the 10–15 s window, breakdown, voice-leading focus, highlight, loop back to the hook.
 - Explanations: `engine/lbe/storyboard/explainer.py` (chord captions, special moves such as
   backdoor, minor iv, sus resolution). Keep them short, accurate, no jargon without meaning.
+- Arranged loops with layers (e.g. a build-up pass by pass): creative.json `sceneStarts` ({scene type: section id
+  or seconds}) puts scene changes on the section starts, `layerTitles` ({section id: English text}, `layerTitleSec`)
+  shows a short large title where a layer comes in; a scene title overlapping it starts after it.

@@ -61,3 +61,28 @@ def test_comment_mode_storyboard_never_names_the_song():
     assert not any(s["type"] in ("quiz", "countdown", "reveal") for s in sb["scenes"])
     assert sb["quiz"]["options"] == [] and sb["quiz"]["revealAt"] is None
     assert "Secret Title" not in json.dumps(sb["scenes"])
+
+
+def test_scene_starts_and_layer_titles_follow_the_sections():
+    from lbe.arrangement import build_from_progression
+    from lbe.storyboard import build_storyboard
+    spec = {"id": "t", "title": "T", "kind": "test", "bpm": 120.0, "beatsPerBar": 4, "key": "C major",
+            "progression": [{"symbol": s, "beats": 4} for s in ["C", "Am", "F", "G"] * 8],
+            "form": [{"label": "x", "slice": [0, 32]}], "loop": True}
+    music = build_from_progression(spec)
+    dur = music["timebase"]["durationSec"]                      # 32 bars x 2 s = 64 s
+    music["sections"] = [{"id": f"s{i + 1}", "label": f"pass {i + 1}", "start": i * 16.0, "end": (i + 1) * 16.0}
+                         for i in range(4)]
+    creative = {"answerMode": "comments", "hook": "How many layers until you know the song?",
+                "question": "Which song is it? Guess in the comments.", "difficulty": "medium", "options": [],
+                "highlight": {"title": "The loop", "chords": ["F", "G"]},
+                "sceneStarts": {"chord-breakdown": "s2", "voice-leading": "s3", "highlight": "s4", "loop": dur - 2.0},
+                "layerTitles": {"s2": "+ layer two", "s4": "+ layer four"}, "layerTitleSec": 2.5}
+    sb = build_storyboard(music, {"id": "t", "format": "guess-the-song"}, creative)
+    starts = {s["type"]: s["start"] for s in sb["scenes"]}
+    assert (starts["chord-breakdown"], starts["voice-leading"], starts["highlight"], starts["loop"]) == (16.0, 32.0, 48.0, dur - 2.0)
+    hl = next(s for s in sb["scenes"] if s["type"] == "highlight")
+    titles = [(t["text"], t["start"], t["end"]) for t in hl["texts"] if t["role"] == "title"]
+    assert titles == [("+ layer four", 48.0, 50.5), ("The loop", 50.5, dur - 2.0)]   # scene title waits
+    br = next(s for s in sb["scenes"] if s["type"] == "chord-breakdown")
+    assert [t["text"] for t in br["texts"] if t["role"] == "title"] == ["+ layer two"]

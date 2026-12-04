@@ -16,10 +16,14 @@
   "soundPreset": "electric_guitar",
   "instruments": [],
   "status": {
-    "phase": "analysis-ready-for-approval",
+    "phase": "analysis-approved",
     "created": "2026-12-04T13:22:41+00:00",
     "analysisApproval": {
-      "approved": false
+      "approved": true,
+      "by": "Owner (no name given in chat)",
+      "at": "2026-12-04T14:00:16+00:00",
+      "note": "chat 2026-12-04, verbatim: 'Passt so, Akkorde freigegeben, bau das Video' (after the chord chart of 33 bars incl. the weakly supported Amaj7/C#, and the 4-pass listening file; 'Passt so' also confirms the electric-guitar sound and the levels of the original layers)",
+      "musicSha256": "d3a6dca7e345359fca41532b68165af91529bee03cf5accba52f8ea051881a86"
     },
     "previewApproval": {
       "approved": false
@@ -57,7 +61,7 @@
       "+ drums & band",
       "+ vocals"
     ],
-    "set": "2026-12-04T13:54:18+00:00"
+    "set": "2026-12-04T14:00:16+00:00"
   },
   "layerSections": {
     "bass": [
