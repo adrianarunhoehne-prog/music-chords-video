@@ -16,7 +16,7 @@
   "soundPreset": "analog_pop",
   "instruments": [],
   "status": {
-    "phase": "preview-approved",
+    "phase": "packaged",
     "created": "2026-12-04T05:39:36+00:00",
     "analysisApproval": {
       "approved": true,
@@ -31,6 +31,11 @@
       "at": "2026-12-04T07:48:57+00:00",
       "note": "chat 2026-12-04, verbatim: 'Okay, so ist gut. Kannst du mir das jetzt in einer 1080p Qualität rendern, damit ich das gut auf TikTok posten kann?' – approves preview v2 (original vocals from the second chorus)",
       "previewVideoSha256": "37a24dac5ff277dbf80ab51cee83875c1495576207e6ff04ed00f2288d3bedf9"
+    },
+    "package": {
+      "dir": "exports/housewife",
+      "at": "2026-12-04T07:54:55+00:00",
+      "qaOverall": "WARNING"
     }
   },
   "rights": {
