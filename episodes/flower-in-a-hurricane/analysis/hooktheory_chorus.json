@@ -1,0 +1,183 @@
+{
+ "source": {
+  "kind": "owner screenshots of the Hooktheory TheoryTab 'Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)' by Justice, Chorus tab (a human transcription on Hooktheory; transcriber not shown)",
+  "date": "2026-12-04",
+  "screenshotsKeptLocally": "episodes/flower-in-a-hurricane/work/crosscheck/IMG_0519-0523 (gitignored)",
+  "clipboardPaste": "the owner's 'Copy' paste held the melody only (41 notes, C# minor, 30.5 beats) and an empty chord list; summary in work/crosscheck/hooktheory_chorus_paste_1.json. The melody is used only to place the screenshots on the beat grid, never in the audio",
+  "reading": [
+   "Beat grid from the melody: each screenshot shows melody notes whose beats are known from the paste (e.g. G# at beat 1.5, F# at 3.5, E at 5.5, C# at 7.5); one bar = about 308 px, one beat = about 77 px; chord box edges read to about +-0.25 beat",
+   "IMG_0520 (bars 1-2): c#m (i) beats 1-2.5, c#m11 (i11) 2.5-9; guitar shape C#3 G#3 C#4 E4 G#4 shown while c#m plays",
+   "IMG_0521 (bars 3-4): c#m11 (i11) 9-10.5, Amaj7/C# (VI 6/5) 10.5-17; guitar shape C#3 G#3 C#4 E4 A4",
+   "IMG_0522 (bars 5-6): c#m (i) 17-18.5, c#m11 (i11) 18.5-25, A (VI) from 25; guitar shape for c#m11 C#3 F#3 B3 E4 G#4",
+   "IMG_0523 (bars 7-8): A (VI) 25-26.5, B (VII) 26.5-28, F# (IV, marked 'maj') 28-33 = end of the section; guitar shape F#2 C#3 F#3 A#3 C#4 F#4",
+   "IMG_0519 (first screenshot) shows the same bars 6-8: c#m11, A at 25, B at 26.5, a yellow chord from 28 (= F# in IMG_0523)"
+  ],
+  "beats": "Hooktheory numbers beats from 1; startBeat here is from 0 (Hooktheory beat - 1). Several changes fall 1.5 beats into a bar (anticipations, or a different bar grid than the record): the audio decides",
+  "notUsed": "melody notes (no melody in the video)"
+ },
+ "format": "manual-chords-v1",
+ "key": "C# minor",
+ "tonic": "C#",
+ "mode": "minor",
+ "chords": [
+  {
+   "startBeat": 0.0,
+   "durationBeats": 1.5,
+   "symbol": "C#m",
+   "notes": [
+    "C#",
+    "E",
+    "G#"
+   ],
+   "roman": "i",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0520"
+   ]
+  },
+  {
+   "startBeat": 1.5,
+   "durationBeats": 6.5,
+   "symbol": "C#m11",
+   "notes": [
+    "C#",
+    "E",
+    "G#",
+    "B",
+    "D#",
+    "F#"
+   ],
+   "roman": "i11",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0520"
+   ]
+  },
+  {
+   "startBeat": 8.0,
+   "durationBeats": 1.5,
+   "symbol": "C#m11",
+   "notes": [
+    "C#",
+    "E",
+    "G#",
+    "B",
+    "D#",
+    "F#"
+   ],
+   "roman": "i11",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0521"
+   ]
+  },
+  {
+   "startBeat": 9.5,
+   "durationBeats": 6.5,
+   "symbol": "Amaj7/C#",
+   "notes": [
+    "C#",
+    "E",
+    "G#",
+    "A"
+   ],
+   "roman": "VImaj7 (first inversion, 6/5)",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0521"
+   ]
+  },
+  {
+   "startBeat": 16.0,
+   "durationBeats": 1.5,
+   "symbol": "C#m",
+   "notes": [
+    "C#",
+    "E",
+    "G#"
+   ],
+   "roman": "i",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0522"
+   ]
+  },
+  {
+   "startBeat": 17.5,
+   "durationBeats": 6.5,
+   "symbol": "C#m11",
+   "notes": [
+    "C#",
+    "E",
+    "G#",
+    "B",
+    "D#",
+    "F#"
+   ],
+   "roman": "i11",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0522",
+    "IMG_0519"
+   ]
+  },
+  {
+   "startBeat": 24.0,
+   "durationBeats": 1.5,
+   "symbol": "A",
+   "notes": [
+    "A",
+    "C#",
+    "E"
+   ],
+   "roman": "VI",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0522",
+    "IMG_0523",
+    "IMG_0519"
+   ]
+  },
+  {
+   "startBeat": 25.5,
+   "durationBeats": 1.5,
+   "symbol": "B",
+   "notes": [
+    "B",
+    "D#",
+    "F#"
+   ],
+   "roman": "VII",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0523",
+    "IMG_0519"
+   ]
+  },
+  {
+   "startBeat": 27.0,
+   "durationBeats": 5.0,
+   "symbol": "F#",
+   "notes": [
+    "F#",
+    "A#",
+    "C#"
+   ],
+   "roman": "IV (major IV in minor)",
+   "rest": false,
+   "unsupported": [],
+   "screenshots": [
+    "IMG_0523"
+   ]
+  }
+ ],
+ "lengthBeats": 32.0
+}
