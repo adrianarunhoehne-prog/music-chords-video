@@ -1,133 +1,142 @@
 {
- "schemaVersion": "1.0.0",
- "id": "flower-in-a-hurricane",
- "internalTest": false,
- "artist": "Justice",
- "title": "Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)",
- "section": {
-  "label": "chorus",
-  "start": 65.038,
-  "end": 97.409
- },
- "format": "guess-the-song",
- "difficulty": "medium",
- "mood": "emotional",
- "moodWords": [],
- "soundPreset": "rock_guitar",
- "instruments": [],
- "status": {
-  "phase": "analysis-approved",
-  "created": "2026-12-04T13:22:41+00:00",
-  "analysisApproval": {
-   "approved": true,
-   "by": "Owner (no name given in chat)",
-   "at": "2026-12-04T14:00:16+00:00",
-   "note": "chat 2026-12-04, verbatim: 'Passt so, Akkorde freigegeben, bau das Video' (after the chord chart of 33 bars incl. the weakly supported Amaj7/C#, and the 4-pass listening file; 'Passt so' also confirms the electric-guitar sound and the levels of the original layers)",
-   "musicSha256": "d3a6dca7e345359fca41532b68165af91529bee03cf5accba52f8ea051881a86"
+  "schemaVersion": "1.0.0",
+  "id": "flower-in-a-hurricane",
+  "internalTest": false,
+  "artist": "Justice",
+  "title": "Flower In A Hurricane (feat. Tame Impala, SZA, and King Gizzard & the Lizard Wizard)",
+  "section": {
+    "label": "chorus",
+    "start": 65.038,
+    "end": 97.409
   },
-  "previewApproval": {
-   "approved": false
-  }
- },
- "rights": {
-  "audioSource": "MP3 (320 kb/s) provided by the owner; the file name '..._-_Vibe_Music.mp3' indicates a conversion of a YouTube upload (channel name). Not verified as a purchased download.",
-  "musicalMaterial": "Chorus chords (Hooktheory, cross-checked against the audio) re-synthesised on a modelled electric guitar + synth bass. ORIGINAL AUDIO by the owner's concept: the original guitar riff (separated) in passes 2-4, original drums and instrumental in passes 3-4, original vocals in pass 4.",
-  "images": "none",
-  "risk": "Large parts of the video audio are the original recording (stems and in pass 4 practically the full mix): Content ID matching is very likely (mute, block, or revenue to the rights holder). The source is a stream conversion of doubtful lawfulness. No legal clearance; use NOT cleared. Whether it is published is decided by the owner at the preview approval.",
-  "note": "fill in before publishing; no automatic legal clearance"
- },
- "arrangement": {
-  "bars": [
-   [
-    1,
-    8
-   ],
-   [
-    1,
-    8
-   ],
-   [
-    1,
-    8
-   ],
-   [
-    1,
-    9
-   ]
-  ],
-  "labels": [
-   "Chorus: our chords",
-   "+ original riff",
-   "+ drums & band",
-   "+ vocals"
-  ],
-  "set": "2026-12-04T14:00:16+00:00"
- },
- "layerSections": {
-  "bass": [
-   "s1",
-   "s2",
-   [
-    60.928203,
-    62.832209
-   ]
-  ],
-  "_why": "our bass rests where the original bass plays (passes 3-4, so the two do not double) and returns in the fade-out bar, so the loop seam joins the pass-1 sound (guitar + our bass)"
- },
- "originalLayers": {
-  "decision": "Owner, 2026-12-04 (episode concept, verbatim): \"Ok ich will das diesmal anders machen also erstmal wie gewohnt die Akkorde aber diesmal in e gitarre was zum lied passt und dann 1 mal die chorus damit danach nochmal dann kommt das original gitarrenriff bon dem lied was du dann loosen kannst und ausftern kannst der sample beginnt im song bei sekunde 34 und danach halt damit 1 mal mit deiner Gitarre und der original 1 chorus durchlaufen und danach dann die beiden plus die drums des Liedes und die rest instrumental und zu aller letzt dann. auch mit stimme und alles ist dann zu hören\"",
-  "interpretation": "4 chorus passes (song bars 35-42 each): 1 our chords on electric guitar (+ our bass); 2 + the original guitar riff (song 34.617-49.850 s = bars 19-26, separated, looped); 3 + original drums and the rest of the instrumental; 4 + original vocals (everything). One extra bar (song bar 43) where all original audio fades out, so the loop restarts with our guitar alone (4 x 8 bars = 60.9 s is below the 61 s minimum).",
-  "separation": "Demucs 4.1.0 (MIT) htdemucs_6s (5c90dfd2) on the whole local source, scripts/separate_stems.py; stems in the git-ignored work/stems6/, in song time",
-  "fadeOutSec": 1.9,
-  "crossfadeSec": 0.01,
-  "layers": [
-   {
-    "id": "riff",
-    "stems": [
-     "work/stems6/guitar.wav"
-    ],
-    "block": {
-     "songStart": 34.572,
-     "songEnd": 49.805
+  "format": "guess-the-song",
+  "difficulty": "medium",
+  "mood": "emotional",
+  "moodWords": [],
+  "soundPreset": "rock_guitar",
+  "instruments": [],
+  "status": {
+    "phase": "packaged",
+    "created": "2026-12-04T13:22:41+00:00",
+    "analysisApproval": {
+      "approved": true,
+      "by": "Owner (no name given in chat)",
+      "at": "2026-12-04T14:00:16+00:00",
+      "note": "chat 2026-12-04, verbatim: 'Passt so, Akkorde freigegeben, bau das Video' (after the chord chart of 33 bars incl. the weakly supported Amaj7/C#, and the 4-pass listening file; 'Passt so' also confirms the electric-guitar sound and the levels of the original layers)",
+      "musicSha256": "d3a6dca7e345359fca41532b68165af91529bee03cf5accba52f8ea051881a86"
     },
-    "sections": [
-     "s2",
-     "s3",
-     "s4"
+    "previewApproval": {
+      "approved": true,
+      "by": "Owner (no name given in chat)",
+      "at": "2026-12-04T14:34:59+00:00",
+      "note": "chat 2026-12-04, verbatim: 'Ja mach das Video' – answer to preview v2 (rock_guitar sound) after Claude asked 'Wie gefällt dir der Sound jetzt? ... Wenn es passt: Vorschau freigegeben, dann rendere ich die 1080p-Endversion'; approves preview v2 including the original layers (riff, band, vocals; use not cleared, publication risk stated before: 'ob du es so veröffentlichst, entscheidest du mit der Freigabe')",
+      "previewVideoSha256": "ffd62da052046fc9bbb8f40522a36da1a0710c377de7bc509a7cb529c0ecec51"
+    },
+    "package": {
+      "dir": "exports/flower-in-a-hurricane",
+      "at": "2026-12-04T14:40:21+00:00",
+      "qaOverall": "WARNING"
+    }
+  },
+  "rights": {
+    "audioSource": "MP3 (320 kb/s) provided by the owner; the file name '..._-_Vibe_Music.mp3' indicates a conversion of a YouTube upload (channel name). Not verified as a purchased download.",
+    "musicalMaterial": "Chorus chords (Hooktheory, cross-checked against the audio) re-synthesised on a modelled electric guitar + synth bass. ORIGINAL AUDIO by the owner's concept: the original guitar riff (separated) in passes 2-4, original drums and instrumental in passes 3-4, original vocals in pass 4.",
+    "images": "none",
+    "risk": "Large parts of the video audio are the original recording (stems and in pass 4 practically the full mix): Content ID matching is very likely (mute, block, or revenue to the rights holder). The source is a stream conversion of doubtful lawfulness. No legal clearance; use NOT cleared. Whether it is published is decided by the owner at the preview approval.",
+    "note": "fill in before publishing; no automatic legal clearance"
+  },
+  "arrangement": {
+    "bars": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        9
+      ]
     ],
-    "levelVsBedLu": -1.0
-   },
-   {
-    "id": "band",
-    "stems": [
-     "work/stems6/drums.wav",
-     "work/stems6/bass.wav",
-     "work/stems6/other.wav",
-     "work/stems6/piano.wav",
-     "work/stems6/guitar.wav"
+    "labels": [
+      "Chorus: our chords",
+      "+ original riff",
+      "+ drums & band",
+      "+ vocals"
     ],
-    "follow": true,
-    "sections": [
-     "s3",
-     "s4"
+    "set": "2026-12-04T14:00:16+00:00"
+  },
+  "layerSections": {
+    "bass": [
+      "s1",
+      "s2",
+      [
+        60.928203,
+        62.832209
+      ]
     ],
-    "levelVsBedLu": 2.0,
-    "gainGroup": "original"
-   },
-   {
-    "id": "vocals",
-    "stems": [
-     "work/stems6/vocals.wav"
+    "_why": "our bass rests where the original bass plays (passes 3-4, so the two do not double) and returns in the fade-out bar, so the loop seam joins the pass-1 sound (guitar + our bass)"
+  },
+  "originalLayers": {
+    "decision": "Owner, 2026-12-04 (episode concept, verbatim): \"Ok ich will das diesmal anders machen also erstmal wie gewohnt die Akkorde aber diesmal in e gitarre was zum lied passt und dann 1 mal die chorus damit danach nochmal dann kommt das original gitarrenriff bon dem lied was du dann loosen kannst und ausftern kannst der sample beginnt im song bei sekunde 34 und danach halt damit 1 mal mit deiner Gitarre und der original 1 chorus durchlaufen und danach dann die beiden plus die drums des Liedes und die rest instrumental und zu aller letzt dann. auch mit stimme und alles ist dann zu hören\"",
+    "interpretation": "4 chorus passes (song bars 35-42 each): 1 our chords on electric guitar (+ our bass); 2 + the original guitar riff (song 34.617-49.850 s = bars 19-26, separated, looped); 3 + original drums and the rest of the instrumental; 4 + original vocals (everything). One extra bar (song bar 43) where all original audio fades out, so the loop restarts with our guitar alone (4 x 8 bars = 60.9 s is below the 61 s minimum).",
+    "separation": "Demucs 4.1.0 (MIT) htdemucs_6s (5c90dfd2) on the whole local source, scripts/separate_stems.py; stems in the git-ignored work/stems6/, in song time",
+    "fadeOutSec": 1.9,
+    "crossfadeSec": 0.01,
+    "layers": [
+      {
+        "id": "riff",
+        "stems": [
+          "work/stems6/guitar.wav"
+        ],
+        "block": {
+          "songStart": 34.572,
+          "songEnd": 49.805
+        },
+        "sections": [
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "levelVsBedLu": -1.0
+      },
+      {
+        "id": "band",
+        "stems": [
+          "work/stems6/drums.wav",
+          "work/stems6/bass.wav",
+          "work/stems6/other.wav",
+          "work/stems6/piano.wav",
+          "work/stems6/guitar.wav"
+        ],
+        "follow": true,
+        "sections": [
+          "s3",
+          "s4"
+        ],
+        "levelVsBedLu": 2.0,
+        "gainGroup": "original"
+      },
+      {
+        "id": "vocals",
+        "stems": [
+          "work/stems6/vocals.wav"
+        ],
+        "follow": true,
+        "sections": [
+          "s4"
+        ],
+        "gainGroup": "original",
+        "pickupBeats": 0.25
+      }
     ],
-    "follow": true,
-    "sections": [
-     "s4"
-    ],
-    "gainGroup": "original",
-    "pickupBeats": 0.25
-   }
-  ],
-  "levelBasis": "riff 1 LU below our guitar and bass; band 2 LU above our guitar + riff; vocals share the band's gain (the original balance of the record)",
-  "alignment": "all original layers on the drum-aligned grid: the separated drums lie a median 44.7 ms before the 126.04 BPM grid (downbeat 0.342 s) in the chorus (n=69) and 51.8 ms in the riff bars (n=5; riff guitar onsets -35 ms median, n=51); excerpt and riff block both start 45 ms before the grid (65.038 s and 34.572 s)"
- }
+    "levelBasis": "riff 1 LU below our guitar and bass; band 2 LU above our guitar + riff; vocals share the band's gain (the original balance of the record)",
+    "alignment": "all original layers on the drum-aligned grid: the separated drums lie a median 44.7 ms before the 126.04 BPM grid (downbeat 0.342 s) in the chorus (n=69) and 51.8 ms in the riff bars (n=5; riff guitar onsets -35 ms median, n=51); excerpt and riff block both start 45 ms before the grid (65.038 s and 34.572 s)"
+  }
 }

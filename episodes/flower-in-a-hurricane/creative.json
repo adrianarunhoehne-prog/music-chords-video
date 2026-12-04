@@ -26,5 +26,23 @@
   "s3": "+ the original drums & band",
   "s4": "+ the original vocals"
  },
- "layerTitleSec": 2.6
+ "layerTitleSec": 2.6,
+ "social": {
+  "tiktok": "Layer by layer: rock guitar chords, then the original riff, the drums, the vocals. How many layers until you know the song? 🎸 Drop your guess in the comments 👇",
+  "hashtags": [
+   "#guessthesong",
+   "#musictheory",
+   "#chords",
+   "#voiceleading",
+   "#rockguitar",
+   "#musicquiz"
+  ],
+  "titles": [
+   "How many layers until you know the song?",
+   "Chords first, then the original layers: which song is it?"
+  ],
+  "reels": "Rock guitar chords first, then the original riff, drums and vocals come in one by one. How many layers do you need? Guess in the comments 👇",
+  "shortsTitle": "How many layers until you know the song?",
+  "shortsDescription": "Chorus chords re-played on a rock guitar and visualised as horizontal voice leading by letsbreakdown.adrian; then the original guitar riff, drums & band and vocals come in layer by layer. Guess the song in the comments."
+ }
 }
