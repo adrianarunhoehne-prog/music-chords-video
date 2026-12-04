@@ -16,10 +16,14 @@
   "soundPreset": "analog_pop",
   "instruments": [],
   "status": {
-    "phase": "analysis-ready-for-approval",
+    "phase": "analysis-approved",
     "created": "2026-12-04T05:39:36+00:00",
     "analysisApproval": {
-      "approved": false
+      "approved": true,
+      "by": "Owner (no name given in chat)",
+      "at": "2026-12-04T07:16:57+00:00",
+      "note": "chat 2026-12-04, verbatim: 'Version 4 freigegeben' (after comparison v4: chorus x2 + ending, 36 bars, 64.96 s)",
+      "musicSha256": "a73628b24df0579b3d87c1f6665c2d174adac95d758725ce2034ad9c93d7d511"
     },
     "previewApproval": {
       "approved": false
