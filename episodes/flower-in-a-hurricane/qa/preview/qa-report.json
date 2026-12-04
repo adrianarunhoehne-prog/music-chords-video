@@ -2,28 +2,29 @@
   "episode": "flower-in-a-hurricane",
   "preset": "preview",
   "video": "episodes/flower-in-a-hurricane/exports/flower-in-a-hurricane_preview.mp4",
-  "videoSha256": "f5637f5b7dc864d1b66665c9cf895935f47ee704df8d484c4f97992c6d37e782",
+  "videoSha256": "ffd62da052046fc9bbb8f40522a36da1a0710c377de7bc509a7cb529c0ecec51",
   "render": {
     "episode": "flower-in-a-hurricane",
     "preset": "preview",
     "output": "episodes/flower-in-a-hurricane/exports/flower-in-a-hurricane_preview.mp4",
     "manifest": "episodes/flower-in-a-hurricane/build/manifest.preview.json",
     "musicSha256": "d3a6dca7e345359fca41532b68165af91529bee03cf5accba52f8ea051881a86",
-    "audioSha256": "cbb7e8d11721016ed62b2002eaa46308983956559da06e7939e25b1855d3ec8b",
+    "audioSha256": "c18eecc07485abeee1cead414127c0139eed61c2f5b7e928ada7e94d18b375b5",
     "videoSeconds": 60.5,
-    "muxSeconds": 3.7,
+    "muxSeconds": 3.3,
     "frames": 1885,
     "fps": 30,
     "size": [
       540,
       960
     ],
-    "log": "logs/render_flower-in-a-hurricane_preview.log"
+    "log": "logs/render_flower-in-a-hurricane_preview.log",
+    "remuxed": true
   },
   "overall": "WARNING",
   "counts": {
-    "PASS": 38,
-    "WARNING": 5,
+    "PASS": 39,
+    "WARNING": 4,
     "FAIL": 0,
     "NOT TESTED": 5
   },
@@ -200,7 +201,7 @@
       "id": "audio_match.similarity",
       "name": "MP4 audio is the approved reconstruction",
       "status": "PASS",
-      "value": 0.9996,
+      "value": 0.9977,
       "threshold": "> 0.98 normalised correlation",
       "detail": ""
     },
@@ -208,7 +209,7 @@
       "id": "audio_master.loudness",
       "name": "Integrated loudness after AAC",
       "status": "PASS",
-      "value": -14.07,
+      "value": -14.11,
       "threshold": "-14 ± 1 LUFS",
       "detail": ""
     },
@@ -216,7 +217,7 @@
       "id": "audio_master.true_peak",
       "name": "True peak after AAC",
       "status": "PASS",
-      "value": -1.1,
+      "value": -1.37,
       "threshold": "≤ -1.0 dBTP",
       "detail": "AAC encoding can raise inter-sample peaks above the WAV master"
     },
@@ -330,7 +331,7 @@
       "name": "WAV master: dcOffset",
       "status": "PASS",
       "value": {
-        "value": 1.1e-05
+        "value": 9e-06
       },
       "threshold": null,
       "detail": ""
@@ -340,8 +341,8 @@
       "name": "WAV master: monoCompatibility",
       "status": "PASS",
       "value": {
-        "lrCorrelation": 0.849,
-        "monoLoudnessDeltaDb": -0.49
+        "lrCorrelation": 0.677,
+        "monoLoudnessDeltaDb": -1.25
       },
       "threshold": null,
       "detail": ""
@@ -351,11 +352,11 @@
       "name": "WAV master: frequencyBalance",
       "status": "PASS",
       "value": {
-        "sub_20_60": 0.1185,
-        "bass_60_250": 0.4367,
-        "lowmid_250_1k": 0.261,
-        "mid_1k_4k": 0.1745,
-        "high_4k_16k": 0.0094
+        "sub_20_60": 0.14,
+        "bass_60_250": 0.498,
+        "lowmid_250_1k": 0.1697,
+        "mid_1k_4k": 0.1776,
+        "high_4k_16k": 0.0147
       },
       "threshold": null,
       "detail": ""
@@ -363,9 +364,9 @@
     {
       "id": "audio_wav.clicks",
       "name": "WAV master: clicks",
-      "status": "WARNING",
+      "status": "PASS",
       "value": {
-        "count": 1
+        "count": 0
       },
       "threshold": null,
       "detail": "heuristic HF-burst detector; confirm by listening"
@@ -385,13 +386,13 @@
       "name": "WAV master: loopSeam",
       "status": "PASS",
       "value": {
-        "seamLevelDeltaDb": 6.4,
-        "seamMaxStep": 0.0985,
+        "seamLevelDeltaDb": 4.1,
+        "seamMaxStep": 0.099,
         "interiorRange": [
-          1.13,
-          8.99
+          -0.04,
+          10.08
         ],
-        "interiorMaxStep": 0.3081
+        "interiorMaxStep": 0.3193
       },
       "threshold": null,
       "detail": "seam level change within interior range ± 1 dB; seam max sample step ≤ 1.25 × interior max"
@@ -401,7 +402,7 @@
       "name": "WAV master: phoneSpeaker",
       "status": "PASS",
       "value": {
-        "bassDeficitDb": 14.04,
+        "bassDeficitDb": 15.94,
         "threshold": 18.0
       },
       "threshold": null,

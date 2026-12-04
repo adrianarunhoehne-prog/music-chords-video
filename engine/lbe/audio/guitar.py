@@ -11,6 +11,8 @@ Pattern Chords from music.json are strummed, not held: a full downstroke on ever
         change, then eighth-note strokes on the grid (downstrokes on the beat, lighter
         upstrokes on the off-beat over the top strings), each stroke damping the previous one.
         Same notes and chord times as the visualization; only the articulation is added.
+        Rock option (upStrokes false, muteOffbeats true): downstrokes only, full chord, the
+        off-beat strokes palm-muted (shorter, darker strings via the layer's muteParams).
         Strum spread and humanising only delay a stroke (never early, timing contract §21).
 Amp and cabinet are layer effects (effects.amp / effects.cabinet), applied to the summed chord so
 the drive intermodulates like a real amp.
@@ -89,6 +91,8 @@ def strum(notes: list[dict], *, bpm: float, offset: float, duration: float, p: d
     strum_s = float(p.get("strumMs", 9.0)) / 1000.0
     jitter = float(p.get("jitterMs", 3.0)) / 1000.0
     up_strings = int(p.get("upStrings", 3))
+    upstrokes = bool(p.get("upStrokes", True))        # False: every stroke is a downstroke (rock)
+    mute_off = bool(p.get("muteOffbeats", False))     # palm-muted off-beat strokes (rendered with muteParams)
     acc_change, acc_beat, acc_off = (float(p.get("accentChange", 1.0)), float(p.get("accentBeat", 0.85)),
                                      float(p.get("accentOffbeat", 0.6)))
     min_gap = float(p.get("minGapBeats", 0.3)) * beat
@@ -107,7 +111,7 @@ def strum(notes: list[dict], *, bpm: float, offset: float, duration: float, p: d
     for t, kind in strokes:
         sounding = sorted((n for n in notes if n["start"] <= t + 1e-6 and n["end"] > t + 1e-6), key=lambda n: n["midi"])
         if sounding:
-            plan.append((t, kind, sounding[-up_strings:][::-1] if kind == "off" else sounding))
+            plan.append((t, kind, sounding[-up_strings:][::-1] if kind == "off" and upstrokes else sounding))
     out = []
     for i, (t, kind, struck) in enumerate(plan):
         acc = acc_off if kind == "off" else (acc_change if kind == "change" else acc_beat)
@@ -122,5 +126,6 @@ def strum(notes: list[dict], *, bpm: float, offset: float, duration: float, p: d
                 continue
             vel = int(np.clip(round(n.get("velocity", 90) * acc * (1 + 0.06 * float(rng.uniform(-1, 1)))), 1, 127))
             out.append({**n, "start": round(st, 6), "end": round(stop, 6), "velocity": vel,
-                        "tiedFromPrevious": False, "stroke": "up" if kind == "off" else "down"})
+                        "tiedFromPrevious": False, "stroke": "up" if kind == "off" and upstrokes else "down",
+                        **({"palmMute": True} if kind == "off" and mute_off else {})})
     return out

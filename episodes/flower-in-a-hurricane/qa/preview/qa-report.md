@@ -1,9 +1,9 @@
 # QA report – flower-in-a-hurricane (preview)
 
 Video: `episodes/flower-in-a-hurricane/exports/flower-in-a-hurricane_preview.mp4`  
-SHA-256: `f5637f5b7dc864d1b66665c9cf895935f47ee704df8d484c4f97992c6d37e782`  
-Render time: 60.5 s video + 3.7 s mux  
-**Overall (tested checks): WARNING** – PASS: 38, WARNING: 5, FAIL: 0, NOT TESTED: 5
+SHA-256: `ffd62da052046fc9bbb8f40522a36da1a0710c377de7bc509a7cb529c0ecec51`  
+Render time: 60.5 s video + 3.3 s mux  
+**Overall (tested checks): WARNING** – PASS: 39, WARNING: 4, FAIL: 0, NOT TESTED: 5
 
 | Check | Status | Measured | Threshold | Note |
 |---|---|---|---|---|
@@ -28,9 +28,9 @@ Render time: 60.5 s video + 3.7 s mux
 | Song title / artist spelling, release year, plausibility of wrong answers | NOT TESTED |  |  | needs a human check against reliable sources |
 | Correctness of on-screen explanations | NOT TESTED |  |  | captions are generated from the chord functions; wording needs human review |
 | MP4 audio offset vs. approved WAV | PASS | 0.0 | |offset| ≤ 2 ms | cross-correlation, first 12 s |
-| MP4 audio is the approved reconstruction | PASS | 0.9996 | > 0.98 normalised correlation |  |
-| Integrated loudness after AAC | PASS | -14.07 | -14 ± 1 LUFS |  |
-| True peak after AAC | PASS | -1.1 | ≤ -1.0 dBTP | AAC encoding can raise inter-sample peaks above the WAV master |
+| MP4 audio is the approved reconstruction | PASS | 0.9977 | > 0.98 normalised correlation |  |
+| Integrated loudness after AAC | PASS | -14.11 | -14 ± 1 LUFS |  |
+| True peak after AAC | PASS | -1.37 | ≤ -1.0 dBTP | AAC encoding can raise inter-sample peaks above the WAV master |
 | Chord label switch frame vs. expected frame | PASS | measured=31, exact=31, maxErrorFrames=0 | 0 frames | 2 changes not measurable (label moves with a layout morph, is hidden, or changes too little); the label logic itself is unit-tested (visual/tests/time.test.ts) |
 | Note-onset flash at playhead vs. expected frame | PASS | measured=30, exact=28, maxErrorFrames=1 | ≤ 1 frame (dot snap animation spans several frames) | 3 changes excluded: within 0.7 s of a layout morph (stage moves) or too little contrast |
 | Worst-case A/V offset (frame quantisation + label error + MP4 audio offset) | PASS | 32.47 | ≤ 1 frame (33.3 ms) + 2 ms; WARNING ≤ 45 ms | visuals appear on the first frame at or after the audio event (≤ 1 frame late by design); 45 ms = audio-lead detectability in ITU-R BT.1359 |
@@ -42,13 +42,13 @@ Render time: 60.5 s video + 3.7 s mux
 | WAV master: clipping | PASS | samplePeakDb=-1.21, clippedSamples=0 |  |  |
 | WAV master: truePeak | PASS | dbTP=-1.2, limit=-1.0 |  |  |
 | WAV master: loudness | PASS | integratedLufs=-14.0, target=-14.0 |  |  |
-| WAV master: dcOffset | PASS | value=1.1e-05 |  |  |
-| WAV master: monoCompatibility | PASS | lrCorrelation=0.849, monoLoudnessDeltaDb=-0.49 |  |  |
-| WAV master: frequencyBalance | PASS | sub_20_60=0.1185, bass_60_250=0.4367, lowmid_250_1k=0.261, mid_1k_4k=0.1745, high_4k_16k=0.0094 |  |  |
-| WAV master: clicks | WARNING | count=1 |  | heuristic HF-burst detector; confirm by listening |
+| WAV master: dcOffset | PASS | value=9e-06 |  |  |
+| WAV master: monoCompatibility | PASS | lrCorrelation=0.677, monoLoudnessDeltaDb=-1.25 |  |  |
+| WAV master: frequencyBalance | PASS | sub_20_60=0.14, bass_60_250=0.498, lowmid_250_1k=0.1697, mid_1k_4k=0.1776, high_4k_16k=0.0147 |  |  |
+| WAV master: clicks | PASS | count=0 |  | heuristic HF-burst detector; confirm by listening |
 | WAV master: immediateStart | PASS | firstSignalSec=0.0 |  |  |
-| WAV master: loopSeam | PASS | seamLevelDeltaDb=6.4, seamMaxStep=0.0985, interiorRange=[1.13, 8.99], interiorMaxStep=0.3081 |  | seam level change within interior range ± 1 dB; seam max sample step ≤ 1.25 × interior max |
-| WAV master: phoneSpeaker | PASS | bassDeficitDb=14.04, threshold=18.0 |  | simulated phone speaker (HPF 250 Hz / LPF 9 kHz); confirm on a real phone |
+| WAV master: loopSeam | PASS | seamLevelDeltaDb=4.1, seamMaxStep=0.099, interiorRange=[-0.04, 10.08], interiorMaxStep=0.3193 |  | seam level change within interior range ± 1 dB; seam max sample step ≤ 1.25 × interior max |
+| WAV master: phoneSpeaker | PASS | bassDeficitDb=15.94, threshold=18.0 |  | simulated phone speaker (HPF 250 Hz / LPF 9 kHz); confirm on a real phone |
 | Video audio contains original recorded audio | WARNING | riff (stems work/stems6/guitar.wav) 15.23–62.83 s | none | owner decision recorded in episode.json originalLayers; use NOT cleared (Content ID: mute / block / revenue to the rights holder possible) |
 | Video audio contains original recorded audio | WARNING | band (stems work/stems6/drums.wav, work/stems6/bass.wav, work/stems6/other.wav, work/stems6/piano.wav, work/stems6/guitar.wav) 30.46–62.83 s | none | owner decision recorded in episode.json originalLayers; use NOT cleared (Content ID: mute / block / revenue to the rights holder possible) |
 | Video audio contains original recorded audio | WARNING | vocals (stems work/stems6/vocals.wav) 45.58–62.83 s | none | owner decision recorded in episode.json originalLayers; use NOT cleared (Content ID: mute / block / revenue to the rights holder possible) |

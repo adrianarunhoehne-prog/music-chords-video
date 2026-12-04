@@ -29,6 +29,14 @@ def _select(notes: list[dict], which: str, music: dict) -> list[dict]:
         return [n for n in notes if roles.get(n["voiceId"]) == "bass"]
     if which == "build":
         return [n for n in notes if n.get("articulation") == "build" and roles.get(n["voiceId"]) == "harmony"]
+    if which == "upper_bass8va":
+        # the chord plus the bass note an octave up on the guitar's low strings (a doubling of a
+        # visible note, as guitar shapes put the root low; no new pitch class)
+        up = [n for n in notes if roles.get(n["voiceId"]) == "harmony"]
+        low = [{**n, "midi": n["midi"] + 12, "voiceId": "bass8va", "doubling": "bass +8va"}
+               for n in notes if roles.get(n["voiceId"]) == "bass"]
+        low = [n for n in low if not any(u["midi"] == n["midi"] and u["start"] < n["end"] and u["end"] > n["start"] for u in up)]
+        return low + up
     if which == "melody":
         return [n for n in notes if roles.get(n["voiceId"]) == "melody"]
     raise ValueError(which)
@@ -36,8 +44,11 @@ def _select(notes: list[dict], which: str, music: dict) -> list[dict]:
 
 def _in_sections(sel: list[dict], music: dict, ids: list[str], tied_pairs: list, dur: float) -> list[dict]:
     """Notes of a layer that plays only in some sections (e.g. our bass rests where the original
-    band plays): notes are cut to the active sections' time ranges."""
-    spans = [(s["start"], s["end"]) for s in music.get("sections") or [] if s["id"] in ids]
+    band plays): notes are cut to the active sections' time ranges. An entry is a section id
+    or a [start, end] range in seconds."""
+    by_id = {s["id"]: (s["start"], s["end"]) for s in music.get("sections") or []}
+    spans = sorted(tuple(map(float, x)) if isinstance(x, (list, tuple)) else by_id[x]
+                   for x in ids if isinstance(x, (list, tuple)) or x in by_id)
     if not spans:
         raise ValueError(f"layer sections {ids} not found in music.json")
     out = []
@@ -52,6 +63,39 @@ def _in_sections(sel: list[dict], music: dict, ids: list[str], tied_pairs: list,
             if spans[0][0] <= 1e-6:
                 out.append(dict(first, tiedFromPrevious=False))
     return out
+
+
+def _render_synth_layer(sel: list[dict], layer: dict, music: dict, cfg: dict, sr: int, total: int, dur: float) -> np.ndarray:
+    """One synth layer. Palm-muted strokes use the layer's muteParams; doubleTrack renders the
+    (strummed) part twice with other humanising seeds, panned left and right (double-tracked
+    rhythm guitars), so each side gets its own amp in the layer fx."""
+    params = layer.get("params", {})
+
+    def render(notes: list[dict], pan: dict | None, seed_off: int = 0) -> np.ndarray:
+        p = {**params, "seed": int(params.get("seed", 0)) + seed_off}
+        mp = {**p, **layer.get("muteParams", {})}
+        buf = synth.render_notes([n for n in notes if not n.get("palmMute")], layer["synth"], p, sr, total, pan=pan)
+        muted = [n for n in notes if n.get("palmMute")]
+        if muted:
+            buf = buf + synth.render_notes(muted, layer["synth"], mp, sr, total, pan=pan)
+        return buf
+
+    dt = layer.get("doubleTrack")
+    if not dt:
+        return render(sel, cfg.get("pan"))
+    if not layer.get("pattern"):
+        raise ValueError("doubleTrack needs a strum pattern (the two takes differ in their humanising)")
+    from .guitar import strum
+    t = music["tempo"]
+    raw = layer["_raw_sel"]
+    side = float(dt.get("pan", 0.9))
+    voices = {n["voiceId"] for n in raw}
+    takes = []
+    for k, sgn in enumerate((-1.0, 1.0)):
+        pat = {**layer["pattern"], "seed": int(layer["pattern"].get("seed", 0)) + k * int(dt.get("seedOffset", 101))}
+        notes = strum(raw, bpm=t["bpm"], offset=t.get("offsetSec", 0.0), duration=dur, p=pat)
+        takes.append(render(notes, {v: sgn * side for v in voices}, seed_off=k * 7919))
+    return (takes[0] + takes[1]) / np.sqrt(2)
 
 
 def _interior_changes(music: dict) -> list[float]:
@@ -111,11 +155,12 @@ def render_audio(music: dict, out_dir: str | Path, *, preset: str = "signature_e
         if layer.get("pattern"):
             from .guitar import strum
             t = music["tempo"]
+            layer = {**layer, "_raw_sel": sel}
             sel = strum(sel, bpm=t["bpm"], offset=t.get("offsetSec", 0.0), duration=dur, p=layer["pattern"])
         if not sel:
             continue
         if layer["type"] == "synth":
-            buf = synth.render_notes(sel, layer["synth"], layer.get("params", {}), sr, total, pan=cfg.get("pan"))
+            buf = _render_synth_layer(sel, layer, music, cfg, sr, total, dur)
         else:
             buf = fluid.render_program(sel, layer["program"], sr, total, gain=layer.get("fluidGain", 0.5))
         buf = effects.layer_fx(buf, sr, layer.get("fx"), loop_len=dur if loop else None)

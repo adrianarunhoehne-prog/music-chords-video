@@ -182,6 +182,16 @@ stream conversion; publication is decided at the preview approval.
   −12.8 LUFS (a build-up). The audio click heuristic flags one strong snare-like hit of the original drum stem
   (song 1:19.56, masked in the full mix): a recorded hit, not an edit; WARNING stays until heard.
 * `layerSections` (episode.json) lets a preset layer play only in some sections (our bass in passes 1–2).
+* Rock guitar (owner after preview v1, 2026-12-04: "Mir gefällt der Akkorde-Sound nicht. Das hört sich nicht an wie so
+  eine richtige Rockgitarre."): new preset `rock_guitar` replaces `electric_guitar` for this episode. Double-tracked
+  (two strums with other humanising seeds, hard left/right, each into its own amp; L/R correlation 0.10, mono check
+  PASS), `highgain_amp` (mid-hump booster before two asymmetric tanh stages, 4x oversampled: aliasing 18x lower than
+  without), 4x12-style cabinet (low resonance, low-mid dip, presence, 8th-order roll-off at 5.2 kHz), downstrokes
+  only with palm-muted off-beats, bridge-pickup string settings. Voices `upper_bass8va`: the chord plus the visible
+  bass note an octave up on the low strings (a doubling as in Hooktheory's guitar shapes; no new pitch class; a
+  unison with an upper voice is dropped). Our bass now also returns in the fade-out bar, so the loop seam joins
+  the pass-1 sound (with the palm-muted last stroke the seam was 18.8 dB quieter before than after; now 4.2 dB,
+  PASS). Guitar vs original layers: 0–8 ms.
 * Video: creative.json `sceneStarts` puts the scene changes on the pass starts (0:15.2 breakdown, 0:30.5 voice
   leading, 0:45.7 highlight, 1:00.9 loop) and `layerTitles` shows "+ the original guitar riff / drums & band /
   vocals" for 2.6 s where each layer comes in (a larger pill, as large as the band between the safe-zone top and the

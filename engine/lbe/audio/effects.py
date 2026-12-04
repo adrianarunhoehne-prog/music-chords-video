@@ -100,25 +100,69 @@ def amp(x: np.ndarray, sr: int, *, drive: float = 2.0, bias: float = 0.08, pre_h
     return y * rms_in / (np.sqrt(np.mean(y ** 2)) + 1e-12)
 
 
+def peaking(x: np.ndarray, sr: int, hz: float, db: float, q: float = 1.0) -> np.ndarray:
+    """RBJ peaking EQ (boost or cut)."""
+    if not db:
+        return x
+    A = 10 ** (db / 40)
+    w = 2 * np.pi * hz / sr
+    al = np.sin(w) / (2 * q)
+    b = np.array([1 + al * A, -2 * np.cos(w), 1 - al * A])
+    a = np.array([1 + al / A, -2 * np.cos(w), 1 - al / A])
+    return lfilter(b / a[0], a / a[0], x, axis=0)
+
+
 def cabinet(x: np.ndarray, sr: int, *, highpass_hz: float = 85.0, lowpass_hz: float = 4200.0,
-            presence_hz: float = 2200.0, presence_db: float = 3.0) -> np.ndarray:
-    """Speaker-cabinet filter: 2nd-order high-pass, presence peak, 4th-order low-pass (a closed
-    1x12 speaker rolls off steeply above a few kHz)."""
+            presence_hz: float = 2200.0, presence_db: float = 3.0, lowpass_order: int = 4,
+            resonance_hz: float = 110.0, resonance_db: float = 0.0, dip_hz: float = 450.0,
+            dip_db: float = 0.0) -> np.ndarray:
+    """Speaker-cabinet filter: 2nd-order high-pass, optional low resonance and low-mid dip (a
+    closed 4x12 box), presence peak, steep low-pass (guitar speakers roll off above a few kHz)."""
     from scipy.signal import iirpeak
     x = highpass(x, sr, highpass_hz)
+    x = peaking(x, sr, resonance_hz, resonance_db, 1.3)
+    x = peaking(x, sr, dip_hz, dip_db, 0.9)
     if presence_db:
         b, a = iirpeak(presence_hz, 1.2, fs=sr)
         x = x + (10 ** (presence_db / 20) - 1) * lfilter(b, a, x, axis=0)
-    return sosfilt(butter(4, lowpass_hz, "low", fs=sr, output="sos"), x, axis=0)
+    return sosfilt(butter(lowpass_order, lowpass_hz, "low", fs=sr, output="sos"), x, axis=0)
+
+
+def highgain_amp(x: np.ndarray, sr: int, *, tight_hz: float = 600.0, tight_db: float = 6.0, gain1: float = 12.0,
+                 gain2: float = 4.0, bias: float = 0.15, fizz_hz: float = 7000.0, bass_db: float = 2.0,
+                 mid_hz: float = 650.0, mid_db: float = -2.0, presence_hz: float = 2800.0,
+                 presence_db: float = 4.0, oversample: int = 4) -> np.ndarray:
+    """High-gain guitar amp: a mid-hump booster in front (cuts the lows before the clipping, so
+    chords stay tight), two asymmetric tanh gain stages with a low-pass between them, then a
+    tone stack (bass, mid, presence). The clipping runs oversampled (less aliasing fizz); the
+    output RMS is matched to the input, so the gain changes the colour, not the loudness."""
+    rms_in = np.sqrt(np.mean(x ** 2)) + 1e-12
+    y = highpass(x, sr, 0.35 * tight_hz, order=1)
+    y = peaking(y, sr, tight_hz, tight_db, 0.7)
+    y = y / (np.max(np.abs(y)) + 1e-12)
+    os_sr = sr * oversample
+    y = resample_poly(y, oversample, 1, axis=0)
+    y = np.tanh(gain1 * y + bias) - np.tanh(bias)
+    y = sosfilt(butter(1, fizz_hz, "low", fs=os_sr, output="sos"), y, axis=0)
+    y = highpass(y, os_sr, 40.0, order=1)
+    y = np.tanh(gain2 * y + 0.5 * bias) - np.tanh(0.5 * bias)
+    y = resample_poly(y, 1, oversample, axis=0)[: len(x)]
+    y = highpass(y, sr, 25.0)
+    y = peaking(y, sr, 120.0, bass_db, 0.8)
+    y = peaking(y, sr, mid_hz, mid_db, 0.8)
+    y = peaking(y, sr, presence_hz, presence_db, 1.0)
+    return y * rms_in / (np.sqrt(np.mean(y ** 2)) + 1e-12)
 
 
 def layer_fx(x: np.ndarray, sr: int, fx: dict | None, *, loop_len: float | None = None) -> np.ndarray:
-    """Per-layer processing from the preset: amp, cabinet, highpass, lowpass, ensemble, chorus
-    (in that order)."""
+    """Per-layer processing from the preset: amp, highgainAmp, cabinet, highpass, lowpass,
+    ensemble, chorus (in that order)."""
     if not fx:
         return x
     if fx.get("amp"):
         x = amp(x, sr, **fx["amp"])
+    if fx.get("highgainAmp"):
+        x = highgain_amp(x, sr, **fx["highgainAmp"])
     if fx.get("cabinet"):
         x = cabinet(x, sr, **fx["cabinet"])
     if fx.get("highpassHz"):

@@ -43,3 +43,36 @@ def test_joined_placements_crossfade_without_a_gap():
     mid = out[int(0.9 * SR):int(1.1 * SR), 0]
     assert mid.min() > 0.99 and mid.max() < 1.42                                  # equal-power joint, no dip
     assert out[0, 0] == 0.0 and out[int(0.01 * SR), 0] == 1.0                     # free start: short fade-in
+
+
+def test_highgain_amp_keeps_level_and_adds_harmonics_without_aliasing():
+    from lbe.audio.effects import highgain_amp
+    t = np.arange(SR) / SR
+    x = 0.3 * np.sin(2 * np.pi * 220 * t)
+    x = np.stack([x, x], axis=1)
+    y = highgain_amp(x, SR)
+    assert np.all(np.isfinite(y))
+    assert abs(20 * np.log10(np.sqrt(np.mean(y ** 2)) / np.sqrt(np.mean(x ** 2)))) < 0.1
+    spec = np.abs(np.fft.rfft(y[:, 0] * np.hanning(SR))) ** 2
+    f = np.fft.rfftfreq(SR, 1 / SR)
+    harm = sum(spec[(f > k * 220 - 5) & (f < k * 220 + 5)].sum() for k in range(2, 12))
+    # a clean sine has ~0 % of its energy in harmonics, a fully clipped one (square) ~19 %
+    assert harm / spec.sum() > 0.08                    # clearly distorted
+    # aliasing folds harmonics above Nyquist onto frequencies that are no multiple of 220 Hz
+    near = np.abs(f / 220 - np.round(f / 220)) * 220 < 6
+    inharmonic = spec[(~near) & (f > 100)].sum() / spec.sum()
+    assert inharmonic < 1e-3                           # oversampled clipping: little aliasing
+
+
+def test_double_tracked_rock_guitar_is_wide_and_mono_safe():
+    from lbe.audio import _render_synth_layer
+    music = {"tempo": {"bpm": 120.0, "offsetSec": 0.0}}
+    notes = [{"voiceId": v, "midi": m, "start": 0.0, "end": 2.0, "velocity": 90} for v, m in (("v1", 52), ("v2", 59), ("v3", 64))]
+    layer = {"id": "g", "synth": "electric_guitar", "params": P, "_raw_sel": notes,
+             "pattern": {"gridBeats": 0.5, "upStrokes": False, "muteOffbeats": True, "seed": 3},
+             "muteParams": {"decay": 0.35}, "doubleTrack": {"pan": 0.9, "seedOffset": 101}}
+    buf = _render_synth_layer([], layer, music, {}, SR, 3 * SR, 2.0)
+    corr = np.corrcoef(buf[:, 0], buf[:, 1])[0, 1]
+    assert corr < 0.8                                  # two takes, not one copied
+    mono = buf.mean(axis=1)
+    assert np.sqrt(np.mean(mono ** 2)) > 0.5 * np.sqrt(np.mean(buf ** 2))   # no cancellation in mono
