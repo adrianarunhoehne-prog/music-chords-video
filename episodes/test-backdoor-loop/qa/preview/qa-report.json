@@ -2,7 +2,7 @@
   "episode": "test-backdoor-loop",
   "preset": "preview",
   "video": "episodes/test-backdoor-loop/exports/test-backdoor-loop_preview.mp4",
-  "videoSha256": "e94f5adbf6e18478f84202f06aab7a95ba4049c4b2a0a758f22e3c7c5c235e03",
+  "videoSha256": "a4a841399aab9608d9deafc356c4cc853539377af9d2dd7faefb5ee615bbd90d",
   "render": {
     "episode": "test-backdoor-loop",
     "preset": "preview",
@@ -10,8 +10,8 @@
     "manifest": "episodes/test-backdoor-loop/build/manifest.preview.json",
     "musicSha256": "e2539ca08ffd659f025a51d9271b206df633b1d34f2c1ae06dd34bffe758e372",
     "audioSha256": "037ecd04d98865bc6ccff713ee5357d821fe495fb9d350c70037aaa81b0a5f05",
-    "videoSeconds": 56.9,
-    "muxSeconds": 2.0,
+    "videoSeconds": 54.2,
+    "muxSeconds": 2.1,
     "frames": 2000,
     "fps": 30,
     "size": [
@@ -230,7 +230,7 @@
       "status": "PASS",
       "value": {
         "measured": 18,
-        "exact": 8,
+        "exact": 7,
         "maxErrorFrames": 1
       },
       "threshold": "≤ 1 frame (dot snap animation spans several frames)",
@@ -264,8 +264,8 @@
       "id": "loop_seam",
       "name": "Last → first frame difference",
       "status": "PASS",
-      "value": 1.17,
-      "threshold": "≤ 1.5 × median difference at chord changes (2.227)",
+      "value": 1.166,
+      "threshold": "≤ 1.5 × median difference at chord changes (2.226)",
       "detail": "the seam is a chord change (Bb9 → Cmaj7)"
     },
     {
@@ -433,8 +433,8 @@
         "measuredFrame": 100,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 14.005,
-        "contrast": 53.8,
+        "peak": 13.594,
+        "contrast": 52.1,
         "region": 1,
         "layoutMorph": true,
         "labelMoves": false
@@ -446,8 +446,8 @@
         "measuredFrame": 200,
         "errorFrames": 0,
         "quantisationMs": -0.0,
-        "peak": 10.915,
-        "contrast": 40.8,
+        "peak": 10.845,
+        "contrast": 39.7,
         "region": 1,
         "layoutMorph": false,
         "labelMoves": false
@@ -460,7 +460,7 @@
         "errorFrames": 0,
         "quantisationMs": 0.0,
         "peak": 16.67,
-        "contrast": 55.1,
+        "contrast": 54.8,
         "region": 1,
         "layoutMorph": false,
         "labelMoves": false
@@ -472,8 +472,8 @@
         "measuredFrame": 350,
         "errorFrames": 0,
         "quantisationMs": -0.0,
-        "peak": 16.179,
-        "contrast": 59.4,
+        "peak": 16.153,
+        "contrast": 59.2,
         "region": 1,
         "layoutMorph": false,
         "labelMoves": false
@@ -485,8 +485,8 @@
         "measuredFrame": 400,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 8.542,
-        "contrast": 33.0,
+        "peak": 8.642,
+        "contrast": 33.3,
         "region": 1,
         "layoutMorph": false,
         "labelMoves": false
@@ -511,8 +511,8 @@
         "measuredFrame": 600,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 27.502,
-        "contrast": 110.0,
+        "peak": 27.437,
+        "contrast": 109.7,
         "region": 0,
         "layoutMorph": false,
         "labelMoves": false
@@ -524,8 +524,8 @@
         "measuredFrame": 700,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 21.216,
-        "contrast": 79.1,
+        "peak": 21.245,
+        "contrast": 76.3,
         "region": 0,
         "layoutMorph": false,
         "labelMoves": false
@@ -602,8 +602,8 @@
         "measuredFrame": 1200,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 15.008,
-        "contrast": 58.9,
+        "peak": 15.079,
+        "contrast": 59.3,
         "region": 0,
         "layoutMorph": false,
         "labelMoves": false
@@ -708,8 +708,8 @@
         "measuredFrame": 107,
         "errorFrames": 7,
         "quantisationMs": 0.0,
-        "peak": 7.529,
-        "contrast": 4.4,
+        "peak": 7.703,
+        "contrast": 4.5,
         "region": 0,
         "layoutMorph": true
       },
@@ -717,11 +717,11 @@
         "chord": "Dm9",
         "start": 6.666667,
         "expectedFrame": 200,
-        "measuredFrame": 200,
-        "errorFrames": 0,
+        "measuredFrame": 201,
+        "errorFrames": 1,
         "quantisationMs": -0.0,
-        "peak": 4.272,
-        "contrast": 10.8,
+        "peak": 4.243,
+        "contrast": 11.1,
         "region": 0,
         "layoutMorph": false
       },
@@ -732,7 +732,7 @@
         "measuredFrame": 300,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 8.603,
+        "peak": 8.676,
         "contrast": 15.0,
         "region": 0,
         "layoutMorph": false
@@ -744,8 +744,8 @@
         "measuredFrame": 350,
         "errorFrames": 0,
         "quantisationMs": -0.0,
-        "peak": 2.207,
-        "contrast": 21.6,
+        "peak": 2.328,
+        "contrast": 23.9,
         "region": 0,
         "layoutMorph": false
       },
@@ -756,8 +756,8 @@
         "measuredFrame": 400,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 7.206,
-        "contrast": 24.8,
+        "peak": 7.237,
+        "contrast": 24.6,
         "region": 0,
         "layoutMorph": false
       },
@@ -768,7 +768,7 @@
         "measuredFrame": 500,
         "errorFrames": 0,
         "quantisationMs": -0.0,
-        "peak": 7.767,
+        "peak": 7.787,
         "contrast": 5.9,
         "region": 0,
         "layoutMorph": true
@@ -780,7 +780,7 @@
         "measuredFrame": 600,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 5.502,
+        "peak": 5.486,
         "contrast": 4.0,
         "region": 0,
         "layoutMorph": false
@@ -792,8 +792,8 @@
         "measuredFrame": 701,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 6.204,
-        "contrast": 3.7,
+        "peak": 6.274,
+        "contrast": 3.6,
         "region": 0,
         "layoutMorph": false
       },
@@ -804,8 +804,8 @@
         "measuredFrame": 801,
         "errorFrames": 1,
         "quantisationMs": -0.0,
-        "peak": 8.133,
-        "contrast": 4.6,
+        "peak": 8.128,
+        "contrast": 4.5,
         "region": 0,
         "layoutMorph": false
       },
@@ -816,7 +816,7 @@
         "measuredFrame": 901,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 6.096,
+        "peak": 6.069,
         "contrast": 4.9,
         "region": 0,
         "layoutMorph": false
@@ -828,8 +828,8 @@
         "measuredFrame": 1001,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 7.101,
-        "contrast": 3.2,
+        "peak": 7.076,
+        "contrast": 3.1,
         "region": 0,
         "layoutMorph": true
       },
@@ -840,8 +840,8 @@
         "measuredFrame": 1101,
         "errorFrames": 1,
         "quantisationMs": -0.0,
-        "peak": 10.249,
-        "contrast": 4.7,
+        "peak": 10.171,
+        "contrast": 4.8,
         "region": 0,
         "layoutMorph": false
       },
@@ -852,7 +852,7 @@
         "measuredFrame": 1150,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 3.598,
+        "peak": 3.508,
         "contrast": 4.1,
         "region": 0,
         "layoutMorph": false
@@ -864,7 +864,7 @@
         "measuredFrame": 1201,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 6.522,
+        "peak": 6.584,
         "contrast": 4.3,
         "region": 0,
         "layoutMorph": false
@@ -876,7 +876,7 @@
         "measuredFrame": 1301,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 6.366,
+        "peak": 6.402,
         "contrast": 4.2,
         "region": 0,
         "layoutMorph": false
@@ -888,8 +888,8 @@
         "measuredFrame": 1400,
         "errorFrames": 0,
         "quantisationMs": -0.0,
-        "peak": 5.437,
-        "contrast": 4.9,
+        "peak": 5.414,
+        "contrast": 4.8,
         "region": 0,
         "layoutMorph": false
       },
@@ -900,8 +900,8 @@
         "measuredFrame": 1501,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 4.87,
-        "contrast": 2.9,
+        "peak": 4.862,
+        "contrast": 3.0,
         "region": 0,
         "layoutMorph": false
       },
@@ -912,8 +912,8 @@
         "measuredFrame": 1601,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 10.985,
-        "contrast": 6.7,
+        "peak": 11.013,
+        "contrast": 6.6,
         "region": 0,
         "layoutMorph": false
       },
@@ -924,8 +924,8 @@
         "measuredFrame": 1701,
         "errorFrames": 1,
         "quantisationMs": -0.0,
-        "peak": 5.134,
-        "contrast": 3.9,
+        "peak": 5.14,
+        "contrast": 3.8,
         "region": 0,
         "layoutMorph": false
       },
@@ -936,8 +936,8 @@
         "measuredFrame": 1800,
         "errorFrames": 0,
         "quantisationMs": 0.0,
-        "peak": 1.987,
-        "contrast": 2.6,
+        "peak": 2.107,
+        "contrast": 3.0,
         "region": 0,
         "layoutMorph": false
       },
@@ -948,8 +948,8 @@
         "measuredFrame": 1901,
         "errorFrames": 1,
         "quantisationMs": 0.0,
-        "peak": 6.448,
-        "contrast": 4.1,
+        "peak": 6.312,
+        "contrast": 4.0,
         "region": 0,
         "layoutMorph": false
       }

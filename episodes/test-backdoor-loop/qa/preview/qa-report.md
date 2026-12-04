@@ -1,8 +1,8 @@
 # QA report – test-backdoor-loop (preview)
 
 Video: `episodes/test-backdoor-loop/exports/test-backdoor-loop_preview.mp4`  
-SHA-256: `e94f5adbf6e18478f84202f06aab7a95ba4049c4b2a0a758f22e3c7c5c235e03`  
-Render time: 56.9 s video + 2.0 s mux  
+SHA-256: `a4a841399aab9608d9deafc356c4cc853539377af9d2dd7faefb5ee615bbd90d`  
+Render time: 54.2 s video + 2.1 s mux  
 **Overall (tested checks): PASS** – PASS: 39, WARNING: 0, FAIL: 0, NOT TESTED: 5
 
 | Check | Status | Measured | Threshold | Note |
@@ -31,11 +31,11 @@ Render time: 56.9 s video + 2.0 s mux
 | Integrated loudness after AAC | PASS | -14.05 | -14 ± 1 LUFS |  |
 | True peak after AAC | PASS | -3.92 | ≤ -1.0 dBTP | AAC encoding can raise inter-sample peaks above the WAV master |
 | Chord label switch frame vs. expected frame | PASS | measured=20, exact=20, maxErrorFrames=0 | 0 frames | 1 changes not measurable (label moves with a layout morph, is hidden, or changes too little); the label logic itself is unit-tested (visual/tests/time.test.ts) |
-| Note-onset flash at playhead vs. expected frame | PASS | measured=18, exact=8, maxErrorFrames=1 | ≤ 1 frame (dot snap animation spans several frames) | 3 changes excluded: within 0.7 s of a layout morph (stage moves) or too little contrast |
+| Note-onset flash at playhead vs. expected frame | PASS | measured=18, exact=7, maxErrorFrames=1 | ≤ 1 frame (dot snap animation spans several frames) | 3 changes excluded: within 0.7 s of a layout morph (stage moves) or too little contrast |
 | Worst-case A/V offset (frame quantisation + label error + MP4 audio offset) | PASS | 0.0 | ≤ 1 frame (33.3 ms) + 2 ms; WARNING ≤ 45 ms | visuals appear on the first frame at or after the audio event (≤ 1 frame late by design); 45 ms = audio-lead detectability in ITU-R BT.1359 |
 | Visually empty frames (all frames) | PASS | 0 | 0 | min content ratio 0.0074 |
 | Frozen video ≥ 1 s (no pixel changes > 3 levels) | PASS | 0 | 0 | the stage scrolls continuously |
-| Last → first frame difference | PASS | 1.17 | ≤ 1.5 × median difference at chord changes (2.227) | the seam is a chord change (Bb9 → Cmaj7) |
+| Last → first frame difference | PASS | 1.166 | ≤ 1.5 × median difference at chord changes (2.226) | the seam is a chord change (Bb9 → Cmaj7) |
 | Bright content in bottom UI band | PASS | 0.0 | < 0.2 % of band pixels | heuristic, not a platform preview |
 | Bright content in top UI band | PASS | 0.0 | < 0.2 % of band pixels | internal-test marker rows excluded (never published) |
 | WAV master: clipping | PASS | samplePeakDb=-3.96, clippedSamples=0 |  |  |
@@ -59,27 +59,27 @@ Contrast = peak / median of the ±0.25 s window. Morph = a layout change moves t
 
 | t (s) | Chord | Expected | Quant. ms | Label frame | Label error | Label contrast | Onset frame | Onset error | Onset contrast | Morph |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 3.333 | Am7 | 100 | 0.0 | 100 | 0 | 53.8 | 107 | 7 | 4.4 | yes |
-| 6.667 | Dm9 | 200 | -0.0 | 200 | 0 | 40.8 | 200 | 0 | 10.8 |  |
-| 10.000 | G7sus4 | 300 | 0.0 | 300 | 0 | 55.1 | 300 | 0 | 15.0 |  |
-| 11.667 | G7 | 350 | -0.0 | 350 | 0 | 59.4 | 350 | 0 | 21.6 |  |
-| 13.333 | C/E | 400 | 0.0 | 400 | 0 | 33.0 | 400 | 0 | 24.8 |  |
+| 3.333 | Am7 | 100 | 0.0 | 100 | 0 | 52.1 | 107 | 7 | 4.5 | yes |
+| 6.667 | Dm9 | 200 | -0.0 | 200 | 0 | 39.7 | 201 | 1 | 11.1 |  |
+| 10.000 | G7sus4 | 300 | 0.0 | 300 | 0 | 54.8 | 300 | 0 | 15.0 |  |
+| 11.667 | G7 | 350 | -0.0 | 350 | 0 | 59.2 | 350 | 0 | 23.9 |  |
+| 13.333 | C/E | 400 | 0.0 | 400 | 0 | 33.3 | 400 | 0 | 24.6 |  |
 | 16.667 | Fmaj7 | 500 | -0.0 | 506 | 6 | 4.6 | 500 | 0 | 5.9 | yes, label moves (not measurable) |
-| 20.000 | Fm6 | 600 | 0.0 | 600 | 0 | 110.0 | 600 | 0 | 4.0 |  |
-| 23.333 | Bb9 | 700 | 0.0 | 700 | 0 | 79.1 | 701 | 1 | 3.7 |  |
-| 26.667 | Cmaj7 | 800 | -0.0 | 800 | 0 | 80.4 | 801 | 1 | 4.6 |  |
+| 20.000 | Fm6 | 600 | 0.0 | 600 | 0 | 109.7 | 600 | 0 | 4.0 |  |
+| 23.333 | Bb9 | 700 | 0.0 | 700 | 0 | 76.3 | 701 | 1 | 3.6 |  |
+| 26.667 | Cmaj7 | 800 | -0.0 | 800 | 0 | 80.4 | 801 | 1 | 4.5 |  |
 | 30.000 | Am7 | 900 | 0.0 | 900 | 0 | 104.4 | 901 | 1 | 4.9 |  |
-| 33.333 | Dm9 | 1000 | 0.0 | 1000 | 0 | 73.4 | 1001 | 1 | 3.2 | yes |
-| 36.667 | G7sus4 | 1100 | -0.0 | 1100 | 0 | 118.8 | 1101 | 1 | 4.7 |  |
+| 33.333 | Dm9 | 1000 | 0.0 | 1000 | 0 | 73.4 | 1001 | 1 | 3.1 | yes |
+| 36.667 | G7sus4 | 1100 | -0.0 | 1100 | 0 | 118.8 | 1101 | 1 | 4.8 |  |
 | 38.333 | G7 | 1150 | 0.0 | 1150 | 0 | 122.4 | 1150 | 0 | 4.1 |  |
-| 40.000 | C/E | 1200 | 0.0 | 1200 | 0 | 58.9 | 1201 | 1 | 4.3 |  |
+| 40.000 | C/E | 1200 | 0.0 | 1200 | 0 | 59.3 | 1201 | 1 | 4.3 |  |
 | 43.333 | Fmaj7 | 1300 | 0.0 | 1300 | 0 | 92.7 | 1301 | 1 | 4.2 |  |
-| 46.667 | Fm6 | 1400 | -0.0 | 1400 | 0 | 96.5 | 1400 | 0 | 4.9 |  |
-| 50.000 | Bb9 | 1500 | 0.0 | 1500 | 0 | 59.9 | 1501 | 1 | 2.9 |  |
-| 53.333 | C/E | 1600 | 0.0 | 1600 | 0 | 70.1 | 1601 | 1 | 6.7 |  |
-| 56.667 | Fmaj7 | 1700 | -0.0 | 1700 | 0 | 98.0 | 1701 | 1 | 3.9 |  |
-| 60.000 | Fm6 | 1800 | 0.0 | 1800 | 0 | 87.4 | 1800 | 0 | 2.6 |  |
-| 63.333 | Bb9 | 1900 | 0.0 | 1900 | 0 | 97.5 | 1901 | 1 | 4.1 |  |
+| 46.667 | Fm6 | 1400 | -0.0 | 1400 | 0 | 96.5 | 1400 | 0 | 4.8 |  |
+| 50.000 | Bb9 | 1500 | 0.0 | 1500 | 0 | 59.9 | 1501 | 1 | 3.0 |  |
+| 53.333 | C/E | 1600 | 0.0 | 1600 | 0 | 70.1 | 1601 | 1 | 6.6 |  |
+| 56.667 | Fmaj7 | 1700 | -0.0 | 1700 | 0 | 98.0 | 1701 | 1 | 3.8 |  |
+| 60.000 | Fm6 | 1800 | 0.0 | 1800 | 0 | 87.4 | 1800 | 0 | 3.0 |  |
+| 63.333 | Bb9 | 1900 | 0.0 | 1900 | 0 | 97.5 | 1901 | 1 | 4.0 |  |
 
 ## Contact sheets
 
