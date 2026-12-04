@@ -43,3 +43,15 @@ def test_borrowed_chords_in_c_major():
 def test_secondary_dominant():
     ctx = harmonic_context(parse_key("C major"), parse_chord("E7"))
     assert ctx["secondaryDominant"]
+
+
+def test_minor_key_numerals_and_functions():
+    """Minor keys are analysed against natural minor (VI, VII, III are the key's own chords),
+    the harmonic-minor V7 is not 'borrowed', and roman numerals keep their case."""
+    from lbe.theory import chord_context, roman_display
+    ctx = {s: chord_context(s, "G# minor") for s in ("Emaj7", "G#m7", "F#", "C#m7", "D#7", "F##dim7")}
+    assert [ctx[s]["roman"] for s in ctx] == ["VImaj7", "i7", "VII", "iv7", "V7", "vii°7"]
+    assert [ctx[s]["function"] for s in ctx] == ["submediant", "tonic", "subtonic", "subdominant", "dominant", "leading tone"]
+    assert not ctx["D#7"]["borrowed"] and ctx["D#7"]["status"].startswith("harmonic minor")
+    assert all(ctx[s]["diatonic"] for s in ("Emaj7", "G#m7", "F#", "C#m7"))
+    assert roman_display("bVII9") == "♭VII9" and roman_display("V7b9") == "V7♭9"

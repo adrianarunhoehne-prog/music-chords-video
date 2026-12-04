@@ -74,10 +74,8 @@ def render_episode(ep_dir: str | Path, *, preset: str = "preview", frames: str |
     if png:
         cmd += ["--png"]
     t_video = _run(cmd, log)
-    # mux: video stream copied untouched; audio = approved WAV -> AAC, starts at t=0
-    mux = ["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0",
-           "-c:v", "copy", "-c:a", "aac", "-b:a", rp["audioBitrate"], "-ar", "48000",
-           "-movflags", "+faststart", "-shortest", str(final)]
+    loop = bool(read_json(music_path)["timebase"].get("loop"))
+    mux = _mux_cmd(silent, wav, final, rp, loop=loop, whole=not frames)
     t_mux = _run(mux, log)
     info = {"episode": episode["id"], "preset": preset, "output": str(final.relative_to(ROOT)),
             "manifest": str(mpath.relative_to(ROOT)), "musicSha256": sha256_file(music_path),
@@ -87,6 +85,33 @@ def render_episode(ep_dir: str | Path, *, preset: str = "preview", frames: str |
     write_json(build / f"render-info.{preset}.json", info)
     silent.unlink(missing_ok=True)
     return info
+
+
+def _video_seconds(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets",
+                          "-show_entries", "stream=nb_read_packets,r_frame_rate", "-of", "json", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    st = json.loads(out)["streams"][0]
+    num, den = (int(x) for x in st["r_frame_rate"].split("/"))
+    return int(st["nb_read_packets"]) * den / num
+
+
+def _mux_cmd(video: Path, wav: Path, out: Path, rp: dict, *, loop: bool, whole: bool) -> list[str]:
+    """ffmpeg mux: video stream copied untouched; audio = approved WAV -> AAC from t=0.
+
+    The output is cut to exactly the video's length (all frames kept). `-shortest` is not used:
+    when the audio is a few ms shorter than the last frame (frames are whole 1/fps steps, the
+    loop is sample-accurate), it cut 3 frames off the end. For a loop the audio input repeats, so
+    that last fraction of a frame continues seamlessly with the loop's start; otherwise it is
+    padded with silence. Partial renders (--frames) keep -shortest."""
+    head = ["ffmpeg", "-v", "error", "-y", "-i", str(video)]
+    tail = ["-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", rp["audioBitrate"], "-ar", "48000",
+            "-movflags", "+faststart"]
+    if not whole:
+        return head + ["-i", str(wav)] + tail + ["-shortest", str(out)]
+    secs = _video_seconds(video)
+    audio_in = (["-stream_loop", "1", "-i", str(wav)] if loop else ["-i", str(wav)])
+    return head + audio_in + tail + ([] if loop else ["-af", "apad"]) + ["-t", f"{secs:.6f}", str(out)]
 
 
 def remux_episode(ep_dir: str | Path, *, preset: str = "preview") -> dict:
@@ -109,9 +134,8 @@ def remux_episode(ep_dir: str | Path, *, preset: str = "preview") -> dict:
     wav = ep / "build" / "audio" / "reconstruction.wav"
     tmp = src.with_suffix(".remux.mp4")
     log = LOGS_DIR / f"render_{episode['id']}_{preset}.log"
-    mux = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0",
-           "-c:v", "copy", "-c:a", "aac", "-b:a", rp["audioBitrate"], "-ar", "48000",
-           "-movflags", "+faststart", "-shortest", str(tmp)]
+    loop = bool(read_json(music_path)["timebase"].get("loop"))
+    mux = _mux_cmd(src, wav, tmp, rp, loop=loop, whole=isinstance(info.get("frames"), int))
     t_mux = _run(mux, log)
     tmp.replace(src)
     info.update({"audioSha256": sha256_file(wav), "muxSeconds": round(t_mux, 1), "remuxed": True})

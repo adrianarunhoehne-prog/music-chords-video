@@ -81,12 +81,26 @@ def parse_key(text: str) -> Key:
 
 
 def _degree_and_alteration(key: Key, chord: Chord) -> tuple[int, int]:
-    """Scale degree (0-6) by letter distance and chromatic alteration relative to the
-    major scale of the tonic (so bVII, bVI, bIII come out as flat degrees)."""
+    """Scale degree (0-6) by letter distance and chromatic alteration relative to the key's
+    own scale: the major scale in a major key (so borrowed bVII, bVI, bIII come out as flat
+    degrees), the natural minor scale in a minor key (so its own VI, VII and III are plain
+    degrees, as in minor-key analysis and Hooktheory's minor mode)."""
     steps = (LETTERS.index(chord.root.letter) - LETTERS.index(key.tonic.letter)) % 7
-    major_pc = (key.tonic.pc + INTERVALS[MAJOR_SCALE[steps]][1]) % 12
-    alteration = (chord.root.pc - major_pc + 6) % 12 - 6
+    scale = MAJOR_SCALE if key.mode == "major" else MINOR_SCALE
+    degree_pc = (key.tonic.pc + INTERVALS[scale[steps]][1]) % 12
+    alteration = (chord.root.pc - degree_pc + 6) % 12 - 6
     return steps, alteration
+
+
+def _raised_leading_tone(key: Key, steps: int, alt: int) -> bool:
+    """Minor key, root on the raised 7th (harmonic minor's leading tone, e.g. F## in G# minor)."""
+    return key.mode == "minor" and steps == 6 and alt == 1
+
+
+def harmonic_minor_pcs(key: Key) -> list[int]:
+    pcs = key.scale_pcs("minor")
+    pcs[6] = (pcs[6] + 1) % 12
+    return pcs
 
 
 def roman_numeral(key: Key, chord: Chord) -> str:
@@ -95,7 +109,8 @@ def roman_numeral(key: Key, chord: Chord) -> str:
     fam = chord.quality.family
     if fam in ("minor", "diminished"):
         numeral = numeral.lower()
-    prefix = {-2: "bb", -1: "b", 0: "", 1: "#", 2: "##"}[alt]
+    # minor-key convention: the raised leading-tone chord is written vii° (not #vii°)
+    prefix = "" if _raised_leading_tone(key, steps, alt) else {-2: "bb", -1: "b", 0: "", 1: "#", 2: "##"}[alt]
     q = chord.quality.key
     suffix = {
         "dim": "°", "aug": "+", "hdim7": "ø7", "dim7": "°7", "maj7": "maj7", "dom7": "7",
@@ -114,8 +129,11 @@ def harmonic_context(key: Key, chord: Chord) -> dict:
     steps, alt = _degree_and_alteration(key, chord)
     pcs = set(chord.pitch_classes)
     diatonic = pcs <= set(key.scale_pcs())
+    # in a minor key, chords of the harmonic minor scale (major V, V7, vii°7 with the raised
+    # 7th) belong to the key's own harmony: they are not borrowed from the parallel major
+    harmonic_minor = key.mode == "minor" and not diatonic and pcs <= set(harmonic_minor_pcs(key))
     other_mode = "minor" if key.mode == "major" else "major"
-    borrowed = (not diatonic) and pcs <= set(key.scale_pcs(other_mode))
+    borrowed = (not diatonic) and not harmonic_minor and pcs <= set(key.scale_pcs(other_mode))
     # secondary dominant: major-third dominant-family chord a 5th above a diatonic,
     # non-tonic chord root (e.g. A7 -> Dm in C major = V/ii)
     secondary = None
@@ -126,11 +144,14 @@ def harmonic_context(key: Key, chord: Chord) -> dict:
             idx = scale.index(target_pc)
             secondary = "V/" + DIATONIC_TRIAD_NUMERALS[key.mode][idx]
     function = FUNCTION_NAMES.get((key.mode, steps), "")
-    if alt != 0:
+    if _raised_leading_tone(key, steps, alt):
+        function = "leading tone"
+    elif alt != 0:
         function = "chromatic"
     status = "diatonic" if diatonic else (
-        f"borrowed from {key.tonic.ascii} {other_mode}" if borrowed else (
-            f"secondary dominant ({secondary})" if secondary else "chromatic"))
+        "harmonic minor (raised 7th)" if harmonic_minor else (
+            f"borrowed from {key.tonic.ascii} {other_mode}" if borrowed else (
+                f"secondary dominant ({secondary})" if secondary else "chromatic")))
     return {
         "roman": roman_numeral(key, chord),
         "function": function,
@@ -141,3 +162,20 @@ def harmonic_context(key: Key, chord: Chord) -> dict:
         "status": status,
         "inversionName": INVERSION_NAMES.get(chord.inversion, str(chord.inversion)),
     }
+
+
+def chord_context(symbol: str, key_text: str) -> dict:
+    """harmonic_context for a stored chord symbol and key text ('G# minor'). Display code uses
+    this instead of the `function` snapshot stored in music.json, which was written when the
+    data was arranged and is not updated when these rules improve."""
+    from .chords import parse_chord
+    return harmonic_context(parse_key(key_text), parse_chord(symbol))
+
+
+def roman_display(roman: str) -> str:
+    """'bVImaj7' -> '♭VImaj7', '#iv°' -> '♯iv°', 'V7b9' -> 'V7♭9' (on-screen text)."""
+    import re
+    from .pitch import to_display
+    head = re.match(r"^(bb|b|##|#)?", roman).group(0)
+    acc = {"bb": "𝄫", "b": "♭", "##": "𝄪", "#": "♯", "": ""}[head]
+    return acc + to_display(roman[len(head):])

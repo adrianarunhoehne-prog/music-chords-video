@@ -35,14 +35,14 @@ Format: guess-the-song · duration 64.96 s · loop True
 - Retention: progressive reveal of the harmony (never the song name): chord names, notes, functions
 - Palette: emotional
 - Overlays: chordLabel, noteLabels, keyBpm, roman, timeline
-- Text [caption] 14.44–16.24: **Emaj7** — a soft major 7th on top.
+- Text [caption] 14.44–16.24: **Emaj7** — a warm move away from home, a soft major 7th on top.
 - Text [caption] 16.24–18.05: **C♯m7** — lifts away from home, mellow minor 7th colour.
 - Text [caption] 18.05–19.85: **G♯m7** — home, mellow minor 7th colour.
-- Text [caption] 19.85–21.65: **F♯** — major.
-- Text [caption] 21.65–23.46: **Emaj7** — a soft major 7th on top.
+- Text [caption] 19.85–21.65: **F♯** — a whole step below home.
+- Text [caption] 21.65–23.46: **Emaj7** — a warm move away from home, a soft major 7th on top.
 - Text [caption] 23.46–25.26: **G♯m7** — home, mellow minor 7th colour.
-- Text [caption] 25.26–27.63: **F♯** — major.
-- Text [caption] 28.87–30.68: **Emaj7** — a soft major 7th on top.
+- Text [caption] 25.26–27.63: **F♯** — a whole step below home.
+- Text [caption] 28.87–30.68: **Emaj7** — a warm move away from home, a soft major 7th on top.
 - Text [caption] 30.68–32.48: **G♯m7** — home, mellow minor 7th colour.
 - Audio events: 14.436s chord Emaj7 (5 notes); 16.241s chord C♯m7 (5 notes); 18.045s chord G♯m7 (5 notes); 19.850s chord F♯ (5 notes); 21.654s chord Emaj7 (5 notes); 23.459s chord G♯m7 (5 notes); 25.263s chord F♯ (5 notes); 28.872s chord Emaj7 (5 notes); 30.677s chord G♯m7 (5 notes)
 

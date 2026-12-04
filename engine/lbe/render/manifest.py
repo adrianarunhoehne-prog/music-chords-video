@@ -10,7 +10,7 @@ import json
 import math
 
 from ..paths import CONFIG_DIR
-from ..theory import to_display
+from ..theory import chord_context, roman_display, to_display
 
 INTERVAL_DISPLAY = {"1": "R", "b2": "♭2", "2": "2", "#2": "♯2", "b3": "♭3", "3": "3", "4": "4", "#4": "♯4",
                     "b5": "♭5", "5": "5", "#5": "♯5", "b6": "♭6", "6": "6", "bb7": "°7", "b7": "♭7", "7": "7",
@@ -29,7 +29,9 @@ def _cfg(*parts: str) -> dict:
 
 
 def _function_line(fn: dict, key_name: str) -> tuple[str, bool]:
-    roman = to_display(fn.get("roman", ""))
+    """'VImaj7 · submediant'. The Roman numeral comes first; the renderer keeps its letter case
+    (i7 vs I7) and sets only the words after ' · ' in capitals."""
+    roman = roman_display(fn.get("roman", ""))
     if fn.get("borrowed"):
         return f"{roman} · borrowed from {to_display(fn['borrowedFrom'])}", True
     if fn.get("secondaryDominant"):
@@ -47,6 +49,7 @@ def build_manifest(music: dict, storyboard: dict, episode: dict, *, preset: str 
     dur = music["timebase"]["durationSec"]
     fps = rp["fps"]
     key_name = f"{to_display(music['key']['tonic'])} {music['key']['mode']}"
+    key_text = f"{music['key']['tonic']} {music['key']['mode']}"
 
     tones_by_chord = {}
     chords = []
@@ -56,12 +59,14 @@ def build_manifest(music: dict, storyboard: dict, episode: dict, *, preset: str 
             from ..theory import parse_spelling
             iv_of_pc[parse_spelling(t["name"]).pc] = t["interval"]
         tones_by_chord[c["id"]] = iv_of_pc
-        line, accent = _function_line(c.get("function", {}), key_name)
+        # derived from the approved key + chord symbol with the current theory rules (the stored
+        # `function` is a snapshot from arrangement time); music.json itself is not changed
+        line, accent = _function_line(chord_context(c["symbol"], key_text), key_name)
         chords.append({
             "id": c["id"], "start": c["start"], "end": c["end"], "symbol": c["symbol"],
             "display": to_display(c["symbol"]), "functionLine": line, "functionAccent": accent,
             "bassDisplay": to_display(c["bass"]), "isSlash": "/" in c["symbol"],
-            "inversionName": c.get("function", {}).get("inversionName", ""),
+            "inversionName": chord_context(c["symbol"], key_text)["inversionName"],
             "classification": c["classification"],
             "voicing": [{"voiceId": v["voiceId"], "midi": v["midi"], "display": v.get("display", to_display(v["name"])),
                          "interval": INTERVAL_DISPLAY.get(iv_of_pc.get(v["midi"] % 12, ""), ""),

@@ -135,7 +135,7 @@
       "texts": [
         {
           "role": "caption",
-          "text": "**Emaj7** — a soft major 7th on top.",
+          "text": "**Emaj7** — a warm move away from home, a soft major 7th on top.",
           "start": 14.43609,
           "end": 16.240601,
           "chordId": "c008"
@@ -156,14 +156,14 @@
         },
         {
           "role": "caption",
-          "text": "**F♯** — major.",
+          "text": "**F♯** — a whole step below home.",
           "start": 19.849624,
           "end": 21.654135,
           "chordId": "c011"
         },
         {
           "role": "caption",
-          "text": "**Emaj7** — a soft major 7th on top.",
+          "text": "**Emaj7** — a warm move away from home, a soft major 7th on top.",
           "start": 21.654135,
           "end": 23.458646,
           "chordId": "c012"
@@ -177,14 +177,14 @@
         },
         {
           "role": "caption",
-          "text": "**F♯** — major.",
+          "text": "**F♯** — a whole step below home.",
           "start": 25.263158,
           "end": 27.631579,
           "chordId": "c014"
         },
         {
           "role": "caption",
-          "text": "**Emaj7** — a soft major 7th on top.",
+          "text": "**Emaj7** — a warm move away from home, a soft major 7th on top.",
           "start": 28.872181,
           "end": 30.676692,
           "chordId": "c015"

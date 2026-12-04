@@ -56,6 +56,7 @@ export const EpisodeVideo: React.FC<{manifest: Manifest}> = ({manifest: m}) => {
   const captions = scene.texts.filter((x) => x.role === 'caption');
   const title = scene.texts.find((x) => x.role === 'title');
   const badge = scene.texts.find((x) => x.role === 'badge' && t >= x.start && t < x.end);
+  const titleK = title ? easeOutCubic((t - title.start) / 0.4) : 0;
   // The reveal title lives in the reveal scene and fades out over FADE_OUT_SEC after it
   // (it used to vanish in one frame).
   const revealScene = m.scenes.find((s) => s.type === 'reveal');
@@ -84,9 +85,10 @@ export const EpisodeVideo: React.FC<{manifest: Manifest}> = ({manifest: m}) => {
           />
         </svg>
 
-        {ov('keyBpm') > 0 ? <KeyBpmDisplay m={m} opacity={ov('keyBpm')} /> : null}
+        {/* The scene title pill sits on the key/BPM line: key/BPM gives way while a title is shown. */}
+        {ov('keyBpm') * (1 - titleK) > 0.001 ? <KeyBpmDisplay m={m} opacity={ov('keyBpm') * (1 - titleK)} /> : null}
         {m.internalTest ? <Pill m={m} text="Internal engine test · not for publishing" color="#FFB547" x="center" y={safe.top - 56} opacity={0.8} /> : null}
-        {title ? <Pill m={m} text={title.text} color={m.palette.accent} x="center" y={safe.top} opacity={easeOutCubic((t - title.start) / 0.4)} /> : null}
+        {title ? <Pill m={m} text={title.text} color={m.palette.accent} x="center" y={safe.top} opacity={titleK} uppercase={false} /> : null}
 
         {ov('chordLabel') > 0 ? (
           <div style={{opacity: ov('chordLabel')}}>

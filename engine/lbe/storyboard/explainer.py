@@ -6,7 +6,7 @@ characters per line, max two lines) for vertical video.
 """
 from __future__ import annotations
 
-from ..theory import parse_chord, parse_key, to_display
+from ..theory import chord_context, parse_chord, parse_key, to_display
 
 FUNCTION_PHRASE = {
     "tonic": "home",
@@ -17,6 +17,13 @@ FUNCTION_PHRASE = {
     "submediant": "home's minor relative",
     "leading tone": "tension, leaning home",
     "subtonic": "a step below home",
+}
+# In a minor key the 3rd, 6th and 7th degrees carry major chords: different words.
+FUNCTION_PHRASE_MINOR = {
+    **FUNCTION_PHRASE,
+    "mediant": "home's major relative",
+    "submediant": "a warm move away from home",
+    "subtonic": "a whole step below home",
 }
 QUALITY_PHRASE = {
     "maj7": "a soft major 7th on top",
@@ -44,7 +51,7 @@ def _d(s: str) -> str:
 def chord_caption(chord_ev: dict, key_text: str) -> str:
     ch = parse_chord(chord_ev["symbol"])
     key = parse_key(key_text)
-    fn = chord_ev.get("function", {})
+    fn = chord_context(chord_ev["symbol"], key_text)  # current rules, not the stored snapshot
     parts = []
     if fn.get("borrowed"):
         outside = [t for t in ch.tones if t.pc not in key.scale_pcs()]
@@ -53,7 +60,7 @@ def chord_caption(chord_ev: dict, key_text: str) -> str:
     elif fn.get("secondaryDominant"):
         parts.append(f"a secondary dominant ({fn['secondaryDominant']})")
     else:
-        phrase = FUNCTION_PHRASE.get(fn.get("function", ""), "")
+        phrase = (FUNCTION_PHRASE_MINOR if key.mode == "minor" else FUNCTION_PHRASE).get(fn.get("function", ""), "")
         if phrase:
             parts.append(phrase)
     q = QUALITY_PHRASE.get(ch.quality.key)
@@ -106,8 +113,8 @@ def special_moves(chords: list[dict], key_text: str) -> list[dict]:
     for i in range(1, len(chords)):
         a, b = chords[i - 1], chords[i]
         ca, cb = parse_chord(a["symbol"]), parse_chord(b["symbol"])
-        ra = a.get("function", {}).get("roman", "")
-        rb = b.get("function", {}).get("roman", "")
+        ra = chord_context(a["symbol"], key_text)["roman"]
+        rb = chord_context(b["symbol"], key_text)["roman"]
         if ca.root.pc == cb.root.pc and ca.quality.key in ("sus4", "dom7sus4") and cb.quality.key in ("maj", "dom7"):
             out.append({"type": "sus-resolution", "index": i, "text": f"The suspended 4th of {_d(ca.symbol)} falls to the 3rd of {_d(cb.symbol)}."})
         if ra.startswith("bVII") and cb.root.pc == key.tonic.pc and key.mode == "major":

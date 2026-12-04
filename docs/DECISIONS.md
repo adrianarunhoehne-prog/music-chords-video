@@ -116,6 +116,17 @@ hook, prompt, chord breakdown, voice leading, highlight, loop. The default (`opt
 Explanation texts describe the actual voicing: "only the bass moves" is written only when every upper
 voice keeps its note; otherwise the caption names the notes that stay.
 
+Roman numerals in minor keys (2026-12-04, found in the Housewife preview before sending it): numerals are now
+relative to the key's own scale. In a minor key that is natural minor, so G♯ minor's Emaj7 | G♯m7 | F♯ | C♯m7 read
+VImaj7 · submediant | i7 · tonic | VII · subtonic | iv7 · subdominant (as in minor-key analysis and Hooktheory's
+minor mode; before: ♭VImaj7 · chromatic and ♭VII · chromatic, although both chords belong to the key). A major
+V/V7 and vii°7 with the raised 7th count as the key's harmonic-minor chords, not "borrowed from the major". Major
+keys are unchanged (♭VII, ♭VI, iv stay borrowed). On screen, the numeral keeps its letter case (i7, not I7) and
+title pills with numerals are not set in capitals; the key/BPM line gives way while a scene title is shown (the
+two overlapped). The manifest and the explainer derive these labels from the approved key + chord symbol at build
+time (`theory.chord_context`); the `function` snapshot stored in music.json is not rewritten, so the approved
+music.json (hash) stays unchanged. It is refreshed with the next approved revision.
+
 ## QA-method decisions
 * A/V sync is measured on the delivered MP4: label region frame differences per chord change
   (two regions, contrast floor 0.25) plus MP4-vs-WAV audio cross-correlation. Global brightness

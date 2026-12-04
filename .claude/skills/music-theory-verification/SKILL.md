@@ -13,6 +13,9 @@ description: Verify detected chords against independent evidence, name keys, Rom
 - Theory helpers (`engine/lbe/theory`): `parse_chord`, `identify(pcs, bass_pc)`,
   `parse_key`, `harmonic_context(key, chord)` → roman, function, borrowed (from the parallel
   key), secondary dominant, inversion name. Spelling follows the key (`Key.spell_pc`).
+  Minor keys count from natural minor (VI, VII, III; harmonic-minor V7/vii°7 are the key's own);
+  major keys from major (♭VII, ♭VI borrowed). Display code uses `chord_context(symbol, key)`,
+  not the `function` snapshot in music.json; `roman_display` turns b/# into ♭/♯.
 - On conflict (§10): re-run with alternatives (`--no-essentia` etc.), check bass and notes
   separately, list alternative names, render audible alternatives (`lbe audio` on a copy),
   mark uncertainty, pause the episode until the owner confirms.

@@ -162,7 +162,10 @@ def check_music_and_quiz(ep: Path, rinfo: dict, manifest: dict) -> list[dict]:
     quiz = manifest.get("quiz") or {}
     if quiz:
         errs, warns = validate_quiz(quiz, fmt=episode.get("format", "guess-the-song"), music=music)
-        res.append(_check("quiz.validation", "Quiz rules (2–4 options, one correct, reveal 10–15 s, no melody, no scoring, banned phrasing)",
+        quiz_rules = ("Quiz rules, comments mode (no options, no reveal, a question, no melody, no scoring, banned phrasing)"
+                      if quiz.get("answerMode", "options") != "options" else
+                      "Quiz rules (2–4 options, one correct, reveal 10–15 s, no melody, no scoring, banned phrasing)")
+        res.append(_check("quiz.validation", quiz_rules,
                           "FAIL" if errs else ("WARNING" if warns else "PASS"), len(errs), "0 errors", "; ".join(errs + warns)[:300]))
         audio_voices = {n["voiceId"] for n in music["noteEvents"]}
         roles = {v["id"]: v["role"] for v in music["voices"]}

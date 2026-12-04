@@ -36,8 +36,15 @@ export const ChordLabel: React.FC<{m: Manifest; chords: ChordEv[]; idx: number; 
         <MusicText text={cur.display} accScale={1.12} />
       </div>
       {showRoman ? (
-        <div style={{position: 'absolute', width: '100%', top: size * 1.12, fontFamily: MONO, fontWeight: 500, fontSize: 27, letterSpacing: '0.08em', textTransform: 'uppercase', color: cur.functionAccent ? m.palette.accent : 'rgba(245,245,247,0.62)', opacity: 0.55 + 0.45 * k}}>
-          <MusicText text={cur.functionLine} />
+        <div style={{position: 'absolute', width: '100%', top: size * 1.12, fontFamily: MONO, fontWeight: 500, fontSize: 27, letterSpacing: '0.08em', color: cur.functionAccent ? m.palette.accent : 'rgba(245,245,247,0.62)', opacity: 0.55 + 0.45 * k}}>
+          {/* The Roman numeral keeps its letter case (i7 = minor, I7 = major); only the words after it are capitals. */}
+          <MusicText text={cur.functionLine.split(' · ')[0]} />
+          {cur.functionLine.includes(' · ') ? (
+            <span style={{textTransform: 'uppercase'}}>
+              {' · '}
+              <MusicText text={cur.functionLine.split(' · ').slice(1).join(' · ')} />
+            </span>
+          ) : null}
           {cur.isSlash ? (
             <span style={{marginLeft: 18, padding: '3px 12px', border: '1px solid rgba(255,255,255,0.22)', borderRadius: 999, color: m.music.voices[0]?.color ?? TEXT}}>
               BASS <MusicText text={cur.bassDisplay} />
@@ -220,12 +227,13 @@ export const KeyBpmDisplay: React.FC<{m: Manifest; opacity: number}> = ({m, opac
   );
 };
 
-export const Pill: React.FC<{text: string; color: string; x: 'left' | 'center' | 'right'; y: number; m: Manifest; opacity?: number}> = ({text, color, x, y, m, opacity = 1}) => {
+// uppercase=false for text that contains Roman numerals (VI – i – VII): capitals would erase their case.
+export const Pill: React.FC<{text: string; color: string; x: 'left' | 'center' | 'right'; y: number; m: Manifest; opacity?: number; uppercase?: boolean}> = ({text, color, x, y, m, opacity = 1, uppercase = true}) => {
   const safe = safeBox(m.safeZone);
   const style: React.CSSProperties = {position: 'absolute', top: y, opacity, display: 'flex', justifyContent: x === 'center' ? 'center' : x === 'left' ? 'flex-start' : 'flex-end', left: safe.left, width: safe.width};
   return (
     <div style={style}>
-      <span style={{padding: '7px 16px', borderRadius: 999, border: `1px solid ${color}88`, color, fontFamily: MONO, fontWeight: 500, fontSize: 20, letterSpacing: '0.12em', textTransform: 'uppercase', background: `${color}14`}}>
+      <span style={{padding: '7px 16px', borderRadius: 999, border: `1px solid ${color}88`, color, fontFamily: MONO, fontWeight: 500, fontSize: 20, letterSpacing: uppercase ? '0.12em' : '0.04em', textTransform: uppercase ? 'uppercase' : 'none', background: `${color}14`}}>
         <MusicText text={text} />
       </span>
     </div>
